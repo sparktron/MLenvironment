@@ -107,14 +107,22 @@ fell in 5/5 seeds (pooled 336 → 131 of 500), and both held-out conditions
 improved in 5/5 (240 N: 475 → 325; 90-step schedule: 395 → 174). Flat falls
 (31 → 34) and displacement (−7.6% to +4.6%) stayed within the retention bounds.
 H-balance was refuted: forced-lift falls at dose 0.4 improved in 0/5 seeds, and
-seed 25 got significantly worse. Flat return fell 3–14% in all seeds (not
-scored). 3 cm and 10 cm obstacles remain at 98–100% falls. The pre-registration
-names no follow-up for this outcome, so **the next target is the owner's
-call**. Per-component telemetry (2026-11-27) traced the flat return drop: 68%
-comes from small charges that are consistent across seeds. Velocity is 41% of
-the drop, more of it from speed clipped outside 0–1 m/s (5/5 seeds) than from
-lost distance. The rest is flight, orientation, action rate, action size and
-touchdown rate. v14's flat gait uses 10–23% larger actions and more flight. Checkpoints are in
+seed 25 got significantly worse. Flat return was not scored. As evaluated it
+fell 3–14% in all seeds, but see the scoring artefact below. 3 cm and 10 cm
+obstacles remain at 98–100% falls. The pre-registration names no follow-up for
+this outcome, so **the next target is the owner's call**.
+
+**Return-scoring artefact (found 2026-11-27).** The evaluation env scores v9,
+and every config whose `velocity_target_ramp` start differs from its end, at
+the ramp's *start* target (v9: 0.15 m/s, not 1.0). Falls, displacement and gait
+metrics are unaffected; return comparisons are not like-for-like. The tooling
+is not fixed yet. Rescored at a common 1 m/s target, v14's flat return is
+0.6–12% below v9's, which is significant in 3/5 seeds. Per-step velocity
+telemetry shows that backward motion is negligible. v14 overspeeds *less* than
+v9 in 4/5 seeds, so the earlier "speed clipped outside 0–1 m/s" share was
+entirely the artefact. 38% of the corrected gap is consistent charges for
+flight, orientation, action rate, action size and touchdown rate. The rest is
+seed-specific. v14's flat gait uses 10–23% larger actions and more flight. Checkpoints are in
 `outputs/walker_reward_v14_push_continuation/seed_<s>/checkpoints/final_model.zip`;
 evidence is in `docs/experiments/v14_push_2026-11-27/`.
 
@@ -150,7 +158,7 @@ None identified from repository evidence.
 | `ruff check src tests scripts` | Passed locally. |
 | `python scripts/check_repo_policy.py` | Passed locally. |
 | `mypy src --ignore-missing-imports` | Clean; **blocking** in CI since 2026-11-14. |
-| Learning results | Multi-seed evidence recorded through the v14 result (2026-11-27): adopted, H-balance refuted. |
+| Learning results | Multi-seed evidence recorded through the v14 result (2026-11-27): adopted, H-balance refuted. Return comparisons against ramped configs (v9 and earlier) are mis-scored by the evaluation tooling; falls and displacement are not. |
 
 Full evidence breakdown, including why "tests pass" is not "the hypothesis
 held": [`VALIDATION.md`](VALIDATION.md).
