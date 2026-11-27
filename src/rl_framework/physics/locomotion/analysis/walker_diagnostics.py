@@ -12,7 +12,7 @@ import numpy as np
 from stable_baselines3 import PPO, SAC, TD3
 from stable_baselines3.common.vec_env import DummyVecEnv, VecEnv, VecNormalize
 
-from rl_framework.core.registry import make_env
+from rl_framework.core.registry import evaluation_env_config, make_env
 from rl_framework.core.training.statistics import wilson_interval
 from rl_framework.core.training.evaluation_workers import (
     EpisodeSeedWrapper,
@@ -81,7 +81,9 @@ def _evaluation_env(
     model_path: str | Path,
     episodes: int,
 ) -> VecEnv:
-    env_cfg = deepcopy(cfg["environment"])
+    env_cfg = deepcopy(
+        evaluation_env_config(cfg["environment"], cfg.get("training", {}))
+    )
     workers = resolve_evaluation_workers(cfg, episodes)
     vec_env: VecEnv = make_seeded_vec_env(
         "walker_bullet",
@@ -729,7 +731,9 @@ def _fall_telemetry_env(
     if render_dir is None:
         return _evaluation_env(cfg, model_path, 1)
 
-    env_cfg = deepcopy(cfg["environment"])
+    env_cfg = deepcopy(
+        evaluation_env_config(cfg["environment"], cfg.get("training", {}))
+    )
     env_cfg["render_mode"] = "rgb_array"
     raw_env = make_env("walker_bullet", env_cfg)
     seeded_env: gym.Env = EpisodeSeedWrapper(raw_env, 0, 1)

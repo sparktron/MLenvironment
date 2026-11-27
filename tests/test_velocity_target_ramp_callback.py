@@ -71,3 +71,55 @@ def test_velocity_ramp_omits_sigma_when_not_requested() -> None:
     callback._on_rollout_end()
 
     assert env.calls == [{"reward.target_velocity": 1.0}]
+
+
+def test_ramp_end_env_config_scores_at_ramp_end() -> None:
+    from rl_framework.physics.locomotion.velocity_target_ramp_callback import (
+        ramp_end_env_config,
+    )
+
+    env_cfg = {"type": "walker_bullet", "reward": {"target_velocity": 0.15}}
+    plain = ramp_end_env_config(env_cfg, {})
+    assert plain is env_cfg
+
+    ramp = {"velocity_target_ramp": {"start": 0.15, "end": 1.0, "ramp_steps": 10}}
+    scored = ramp_end_env_config(env_cfg, ramp)
+    assert scored["reward"] == {"target_velocity": 1.0}
+    assert env_cfg["reward"] == {"target_velocity": 0.15}
+
+    ramp["velocity_target_ramp"]["sigma_fraction"] = 0.2
+    assert ramp_end_env_config(env_cfg, ramp)["reward"]["velocity_sigma"] == 0.2
+
+
+def test_evaluation_env_config_hook_dispatches_by_task() -> None:
+    from rl_framework.core.registry import evaluation_env_config
+
+    ramp = {"velocity_target_ramp": {"start": 0.15, "end": 1.0, "ramp_steps": 10}}
+    walker = {"type": "walker_bullet", "reward": {"target_velocity": 0.15}}
+    assert evaluation_env_config(walker, ramp)["reward"]["target_velocity"] == 1.0
+    assert evaluation_env_config(walker, None) is walker
+    arena = {"type": "organism_arena_parallel"}
+    assert evaluation_env_config(arena, ramp) is arena
+
+
+def test_walker_evaluation_env_reports_ramp_end_target(tmp_path) -> None:
+    import numpy as np
+
+    from rl_framework.core.config.config import (
+        DEFAULT_CONFIG_DIR,
+        load_config,
+        to_container,
+    )
+    from rl_framework.physics.locomotion.analysis import walker_diagnostics as wd
+
+    cfg = to_container(load_config("walker_reward_v9_flight_cost", str(DEFAULT_CONFIG_DIR)))
+    assert cfg["environment"]["reward"]["target_velocity"] == 0.15
+    cfg.setdefault("evaluation", {})["workers"] = 1
+    env = wd._evaluation_env(cfg, tmp_path / "missing.zip", 1)
+    try:
+        env.reset()
+        _, _, _, infos = env.step(np.zeros((1, 10)))
+    finally:
+        env.close()
+    assert infos[0]["target_velocity"] == 1.0
+    assert cfg["environment"]["reward"]["target_velocity"] == 0.15

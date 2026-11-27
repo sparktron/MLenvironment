@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+from copy import deepcopy
+from typing import Any
+
 from stable_baselines3.common.callbacks import BaseCallback
 
 
@@ -65,3 +68,26 @@ class VelocityTargetRampCallback(BaseCallback):
         if self.sigma_fraction is not None:
             self.logger.record("walker/velocity_sigma", params["reward.velocity_sigma"])
         self._last_target = target
+
+
+def ramp_end_env_config(
+    env_cfg: dict[str, Any], training_cfg: dict[str, Any]
+) -> dict[str, Any]:
+    """Score a ramp-trained policy at the target its ramp ends at.
+
+    The YAML holds the ramp's *start* target, so an evaluation env built from
+    it alone pays a 0.15 m/s target to a policy trained up to 1.0 m/s. The
+    target only enters the reward, never the observation, so this changes
+    returns but not rollouts. ``sigma_fraction`` is applied as the callback
+    does. Configs without a ramp are returned unchanged.
+    """
+    ramp = training_cfg.get("velocity_target_ramp")
+    if ramp is None:
+        return env_cfg
+    end = float(ramp["end"])
+    scored = deepcopy(env_cfg)
+    reward = scored.setdefault("reward", {})
+    reward["target_velocity"] = end
+    if ramp.get("sigma_fraction") is not None:
+        reward["velocity_sigma"] = float(ramp["sigma_fraction"]) * end
+    return scored

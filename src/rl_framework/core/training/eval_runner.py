@@ -7,7 +7,7 @@ from stable_baselines3 import PPO, SAC, TD3
 from stable_baselines3.common.base_class import BaseAlgorithm
 from stable_baselines3.common.vec_env import VecNormalize
 
-from rl_framework.core.registry import get_task
+from rl_framework.core.registry import evaluation_env_config, get_task
 from rl_framework.core.training.evaluation_workers import (
     episode_quotas,
     make_seeded_vec_env,
@@ -35,7 +35,7 @@ def _was_truncated(infos: Any) -> bool:
 
 
 def evaluate(cfg: dict[str, Any], model_path: str) -> dict[str, float]:
-    env_cfg = cfg["environment"]
+    env_cfg = evaluation_env_config(cfg["environment"], cfg.get("training", {}))
     episodes = int(cfg.get("evaluation", {}).get("episodes", 5))
     paths = create_experiment_paths(
         cfg["output"]["base_dir"],
