@@ -3170,3 +3170,45 @@ states rather than a continuous gait phase. A zero-fall 20-episode cell still
 has a Wilson upper 95% bound of about 16%; an all-zero empirical bootstrap
 interval does not remove this uncertainty. These numbers are not directly
 comparable to the 800-step, repeated-push transfer-suite episode fall rates.
+
+## 2026-11-27 — v14 Step 0 repeated-push telemetry
+
+**Observed.** Ran 100 stochastic episodes per v9 checkpoint (seeds 21–25),
+using the production 180 N lateral schedule and the transfer suite's
+environment seed sets. The runner was committed before collecting the full
+sample (`da04095`). Each checkpoint used one local evaluation worker and a
+policy RNG seeded with the checkpoint seed. Stochastic actions can differ
+from the historical parallel transfer run. The raw records, exact configuration,
+reproduction command and pooled episode-bootstrap summary are in
+[the experiment directory](experiments/v14_step0_2026-11-27/README.md).
+
+| v9 seed | Falls / 100 | Before first push | After step 720 | Lag ≤ 60 / cycle falls | Toward last push by roll sign / post-push falls |
+|---|---:|---:|---:|---:|---:|
+| 21 | 54 | 0 | 5 | 20 / 49 | 10 / 54 |
+| 22 | 59 | 0 | 3 | 33 / 56 | 20 / 59 |
+| 23 | 71 | 2 | 9 | 31 / 60 | 11 / 69 |
+| 24 | 81 | 2 | 2 | 36 / 77 | 25 / 79 |
+| 25 | 70 | 0 | 0 | 20 / 70 | 28 / 70 |
+| **Pooled** | **335 / 500** | **4** | **19** | **140 / 312** | **94 / 331** |
+
+In complete push cycles, 44.9% of falls arrived within 60 steps of the last
+push (95% interval 39.3–50.5%), with a median lag of 64 steps (1.07 s).
+The body-roll sign agreed with the last push in 28.4% of post-push falls
+(23.6–33.1%), or 27.9% when restricted to complete cycles (22.9–33.0%).
+
+**Direction sensitivity.** The world-y component of the torso's up vector at
+termination agreed with the last push in 291/331 post-push falls, 87.9%
+(84.3–91.3%). This supplementary measure differs from the registered roll
+score in 241 episodes. The median absolute wrapped yaw change from reset was
+72°, and 120/331 changed by at least 90°. Body roll and world lateral tilt
+measure different quantities when the robot turns. Tilt direction at
+termination describes orientation and does not measure the direction of COM
+travel or establish which push caused a given fall.
+
+**Registered verdict: delayed/cumulative.** The timing interval does not lie
+entirely above 50%, so it fails the acute criterion regardless of direction
+measure. The experiment distinguishes timing relative to the last push. It
+cannot distinguish the delayed effect of a single push from accumulation over
+multiple cycles. The world-axis result indicates that a late fall can still
+be aligned with the last push. The separately registered v14 training and
+evaluation criteria remain applicable. This run completed telemetry only.

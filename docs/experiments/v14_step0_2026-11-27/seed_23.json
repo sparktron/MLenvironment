@@ -1,0 +1,3229 @@
+{
+  "commit": "da040950e017148975326c433af94b5a0a46115e",
+  "git_status": "",
+  "python": "3.11.16",
+  "versions": {
+    "numpy": "2.2.6",
+    "torch": "2.15.0",
+    "stable-baselines3": "2.8.0",
+    "pybullet": "3.2.7"
+  },
+  "config": {
+    "experiment_name": "walker_reward_v9_flight_cost",
+    "seed": 23,
+    "environment": {
+      "type": "walker_bullet",
+      "seed": 23,
+      "observation": {
+        "version": "v2",
+        "coordinate_free": true,
+        "include_gait_phase": true
+      },
+      "gait": {
+        "cycle_period_s": 0.55,
+        "stance_duty": 0.6
+      },
+      "sim": {
+        "gravity": -9.81,
+        "mass": 28.0,
+        "friction": 0.9,
+        "max_force": 35.0,
+        "timestep": 0.004166667,
+        "frame_skip": 4,
+        "settle_steps": 30,
+        "action_scale": 0.5,
+        "control": {
+          "mode": "pd",
+          "position_gain": 0.1,
+          "velocity_gain": 1.0
+        }
+      },
+      "terrain": {
+        "preset": "push_recovery",
+        "push_recovery": {
+          "interval_steps": 120,
+          "start_step": 60,
+          "force": 180.0
+        }
+      },
+      "reward": {
+        "alive_bonus": 0.1,
+        "forward_velocity_weight": 1.0,
+        "target_velocity": 0.15,
+        "velocity_mode": "clipped_linear",
+        "orientation_penalty_weight": 1.0,
+        "torque_penalty_weight": 0.02,
+        "fall_penalty": 2.0,
+        "action_rate_penalty_weight": 0.1,
+        "swing_clearance_weight": 0.0,
+        "bilateral_clearance_weight": 8.0,
+        "bilateral_clearance_target": 0.05,
+        "touchdown_rate_penalty_weight": 1.0,
+        "max_cycle_frequency_hz": 2.5,
+        "flight_penalty_weight": 1.0,
+        "gait_symmetry_penalty_weight": 0.5,
+        "double_support_reward_weight": 0.0,
+        "phase_contact_weight": 1.0,
+        "phase_double_support_reward_weight": 0.5,
+        "stance_slip_penalty_weight": 0.35,
+        "stance_slip_penalty_clip": 1.5
+      },
+      "termination": {
+        "min_height": 0.18,
+        "max_height": 1.5,
+        "max_steps": 800
+      },
+      "reset_randomization": {
+        "position_xy_noise": 0.02,
+        "yaw_noise": 0.08
+      },
+      "domain_randomization": {
+        "mass_scale_range": [
+          0.95,
+          1.05
+        ],
+        "friction_range": [
+          0.9,
+          1.1
+        ]
+      }
+    },
+    "training": {
+      "algorithm": "PPO",
+      "policy": "MlpPolicy",
+      "total_timesteps": 10000000,
+      "num_envs": 24,
+      "n_steps": 256,
+      "batch_size": 512,
+      "n_epochs": 10,
+      "learning_rate": 0.0003,
+      "gamma": 0.995,
+      "log_std_init": -1.0,
+      "ent_coef": 0.001,
+      "checkpoint_every": 2000000,
+      "normalize_observations": true,
+      "device": "cpu",
+      "velocity_target_ramp": {
+        "start": 0.15,
+        "end": 1.0,
+        "ramp_steps": 3000000
+      }
+    },
+    "evaluation": {
+      "episodes": 20,
+      "workers": 1
+    },
+    "output": {
+      "base_dir": "outputs"
+    }
+  },
+  "checkpoint_sha256": "1f942585796ac559c97c18faf840e1ad9f357076e41fa38885ac7b844ba8599c",
+  "rows": [
+    {
+      "end_step": 435,
+      "fell": true,
+      "reason": "torso_contact",
+      "roll_rad": 0.05509389190882967,
+      "torso_up_world_y": 0.37182167646519304,
+      "yaw_change_rad": 0.41550792977570594,
+      "pushes": [
+        [
+          121,
+          -1
+        ],
+        [
+          241,
+          -1
+        ],
+        [
+          361,
+          1
+        ]
+      ],
+      "episode_seed": 23,
+      "roll_sign": 1,
+      "lag_steps": 74,
+      "last_push_y_sign": 1,
+      "toward_last_push": false,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 800,
+      "fell": false,
+      "reason": "time_limit",
+      "roll_rad": 0.059157452528107245,
+      "torso_up_world_y": -0.059524186051762115,
+      "yaw_change_rad": 0.017909127144641518,
+      "pushes": [
+        [
+          121,
+          -1
+        ],
+        [
+          241,
+          -1
+        ],
+        [
+          361,
+          -1
+        ],
+        [
+          481,
+          -1
+        ],
+        [
+          601,
+          1
+        ],
+        [
+          721,
+          1
+        ]
+      ],
+      "episode_seed": 24,
+      "roll_sign": 1
+    },
+    {
+      "end_step": 403,
+      "fell": true,
+      "reason": "torso_contact",
+      "roll_rad": 1.3120920468251085,
+      "torso_up_world_y": 0.13835485367652894,
+      "yaw_change_rad": 1.5562094376849833,
+      "pushes": [
+        [
+          121,
+          -1
+        ],
+        [
+          241,
+          1
+        ],
+        [
+          361,
+          1
+        ]
+      ],
+      "episode_seed": 25,
+      "roll_sign": 1,
+      "lag_steps": 42,
+      "last_push_y_sign": 1,
+      "toward_last_push": false,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 414,
+      "fell": true,
+      "reason": "min_height",
+      "roll_rad": -0.7030455405285986,
+      "torso_up_world_y": -0.2862483729683448,
+      "yaw_change_rad": -1.0456111132748118,
+      "pushes": [
+        [
+          121,
+          1
+        ],
+        [
+          241,
+          -1
+        ],
+        [
+          361,
+          -1
+        ]
+      ],
+      "episode_seed": 26,
+      "roll_sign": -1,
+      "lag_steps": 53,
+      "last_push_y_sign": -1,
+      "toward_last_push": false,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 295,
+      "fell": true,
+      "reason": "torso_contact",
+      "roll_rad": -0.10933385204654739,
+      "torso_up_world_y": -0.10255375469350977,
+      "yaw_change_rad": -0.283031682093253,
+      "pushes": [
+        [
+          121,
+          1
+        ],
+        [
+          241,
+          -1
+        ]
+      ],
+      "episode_seed": 27,
+      "roll_sign": -1,
+      "lag_steps": 54,
+      "last_push_y_sign": -1,
+      "toward_last_push": false,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 317,
+      "fell": true,
+      "reason": "torso_contact",
+      "roll_rad": 0.5958540703515056,
+      "torso_up_world_y": 0.42591242465534096,
+      "yaw_change_rad": 1.1166297405122434,
+      "pushes": [
+        [
+          121,
+          -1
+        ],
+        [
+          241,
+          1
+        ]
+      ],
+      "episode_seed": 28,
+      "roll_sign": 1,
+      "lag_steps": 76,
+      "last_push_y_sign": 1,
+      "toward_last_push": false,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 301,
+      "fell": true,
+      "reason": "min_height",
+      "roll_rad": 0.992784128729064,
+      "torso_up_world_y": 0.6490365689740236,
+      "yaw_change_rad": 1.7750049361985423,
+      "pushes": [
+        [
+          121,
+          -1
+        ],
+        [
+          241,
+          1
+        ]
+      ],
+      "episode_seed": 29,
+      "roll_sign": 1,
+      "lag_steps": 60,
+      "last_push_y_sign": 1,
+      "toward_last_push": false,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 535,
+      "fell": true,
+      "reason": "torso_contact",
+      "roll_rad": 0.8060674480663592,
+      "torso_up_world_y": 0.7238280807524586,
+      "yaw_change_rad": 1.5879500290978408,
+      "pushes": [
+        [
+          121,
+          1
+        ],
+        [
+          241,
+          -1
+        ],
+        [
+          361,
+          1
+        ],
+        [
+          481,
+          1
+        ]
+      ],
+      "episode_seed": 30,
+      "roll_sign": 1,
+      "lag_steps": 54,
+      "last_push_y_sign": 1,
+      "toward_last_push": false,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 337,
+      "fell": true,
+      "reason": "torso_contact",
+      "roll_rad": 0.2847109076627466,
+      "torso_up_world_y": 0.4188104572971918,
+      "yaw_change_rad": 0.6927093723884359,
+      "pushes": [
+        [
+          121,
+          -1
+        ],
+        [
+          241,
+          1
+        ]
+      ],
+      "episode_seed": 31,
+      "roll_sign": 1,
+      "lag_steps": 96,
+      "last_push_y_sign": 1,
+      "toward_last_push": false,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 666,
+      "fell": true,
+      "reason": "torso_contact",
+      "roll_rad": 1.051526970391334,
+      "torso_up_world_y": 0.5911338220512645,
+      "yaw_change_rad": 1.6561532316553906,
+      "pushes": [
+        [
+          121,
+          1
+        ],
+        [
+          241,
+          -1
+        ],
+        [
+          361,
+          -1
+        ],
+        [
+          481,
+          -1
+        ],
+        [
+          601,
+          -1
+        ]
+      ],
+      "episode_seed": 32,
+      "roll_sign": 1,
+      "lag_steps": 65,
+      "last_push_y_sign": -1,
+      "toward_last_push": true,
+      "world_toward_last_push": false
+    },
+    {
+      "end_step": 800,
+      "fell": false,
+      "reason": "time_limit",
+      "roll_rad": 0.015298020285681117,
+      "torso_up_world_y": -0.015590298919343664,
+      "yaw_change_rad": 0.009406585413875436,
+      "pushes": [
+        [
+          121,
+          1
+        ],
+        [
+          241,
+          1
+        ],
+        [
+          361,
+          -1
+        ],
+        [
+          481,
+          -1
+        ],
+        [
+          601,
+          -1
+        ],
+        [
+          721,
+          -1
+        ]
+      ],
+      "episode_seed": 33,
+      "roll_sign": 1
+    },
+    {
+      "end_step": 800,
+      "fell": false,
+      "reason": "time_limit",
+      "roll_rad": 0.047152511207987094,
+      "torso_up_world_y": -0.045087042101441974,
+      "yaw_change_rad": 0.05334313390619302,
+      "pushes": [
+        [
+          121,
+          1
+        ],
+        [
+          241,
+          -1
+        ],
+        [
+          361,
+          1
+        ],
+        [
+          481,
+          -1
+        ],
+        [
+          601,
+          1
+        ],
+        [
+          721,
+          -1
+        ]
+      ],
+      "episode_seed": 34,
+      "roll_sign": 1
+    },
+    {
+      "end_step": 800,
+      "fell": true,
+      "reason": "min_height",
+      "roll_rad": 1.2834246551311441,
+      "torso_up_world_y": 0.12073734653510948,
+      "yaw_change_rad": 1.4796253979416354,
+      "pushes": [
+        [
+          121,
+          -1
+        ],
+        [
+          241,
+          1
+        ],
+        [
+          361,
+          1
+        ],
+        [
+          481,
+          1
+        ],
+        [
+          601,
+          1
+        ],
+        [
+          721,
+          -1
+        ]
+      ],
+      "episode_seed": 35,
+      "roll_sign": 1,
+      "lag_steps": 79,
+      "last_push_y_sign": -1,
+      "toward_last_push": true,
+      "world_toward_last_push": false
+    },
+    {
+      "end_step": 800,
+      "fell": false,
+      "reason": "time_limit",
+      "roll_rad": -0.019932128337283483,
+      "torso_up_world_y": 0.02049632829812251,
+      "yaw_change_rad": 0.1071893271544144,
+      "pushes": [
+        [
+          121,
+          1
+        ],
+        [
+          241,
+          -1
+        ],
+        [
+          361,
+          -1
+        ],
+        [
+          481,
+          -1
+        ],
+        [
+          601,
+          1
+        ],
+        [
+          721,
+          -1
+        ]
+      ],
+      "episode_seed": 36,
+      "roll_sign": -1
+    },
+    {
+      "end_step": 799,
+      "fell": true,
+      "reason": "torso_contact",
+      "roll_rad": 0.6817756700900115,
+      "torso_up_world_y": 0.3650110983135283,
+      "yaw_change_rad": 1.1117344831926401,
+      "pushes": [
+        [
+          121,
+          -1
+        ],
+        [
+          241,
+          1
+        ],
+        [
+          361,
+          -1
+        ],
+        [
+          481,
+          -1
+        ],
+        [
+          601,
+          1
+        ],
+        [
+          721,
+          1
+        ]
+      ],
+      "episode_seed": 37,
+      "roll_sign": 1,
+      "lag_steps": 78,
+      "last_push_y_sign": 1,
+      "toward_last_push": false,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 800,
+      "fell": false,
+      "reason": "time_limit",
+      "roll_rad": 0.009206450345366166,
+      "torso_up_world_y": -0.016919886187680176,
+      "yaw_change_rad": 0.15066131678024985,
+      "pushes": [
+        [
+          121,
+          1
+        ],
+        [
+          241,
+          1
+        ],
+        [
+          361,
+          -1
+        ],
+        [
+          481,
+          -1
+        ],
+        [
+          601,
+          -1
+        ],
+        [
+          721,
+          1
+        ]
+      ],
+      "episode_seed": 38,
+      "roll_sign": 1
+    },
+    {
+      "end_step": 531,
+      "fell": true,
+      "reason": "torso_contact",
+      "roll_rad": 1.301908243604857,
+      "torso_up_world_y": 0.6807075099319962,
+      "yaw_change_rad": 2.0917204811966013,
+      "pushes": [
+        [
+          121,
+          1
+        ],
+        [
+          241,
+          -1
+        ],
+        [
+          361,
+          -1
+        ],
+        [
+          481,
+          1
+        ]
+      ],
+      "episode_seed": 39,
+      "roll_sign": 1,
+      "lag_steps": 50,
+      "last_push_y_sign": 1,
+      "toward_last_push": false,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 92,
+      "fell": true,
+      "reason": "torso_contact",
+      "roll_rad": 0.7890617227652524,
+      "torso_up_world_y": 0.07526960342419982,
+      "yaw_change_rad": 0.8872972896442127,
+      "pushes": [],
+      "episode_seed": 40,
+      "roll_sign": 1
+    },
+    {
+      "end_step": 167,
+      "fell": true,
+      "reason": "torso_contact",
+      "roll_rad": 1.1642050500817909,
+      "torso_up_world_y": 0.4142040482426178,
+      "yaw_change_rad": 1.5634571569768438,
+      "pushes": [
+        [
+          121,
+          1
+        ]
+      ],
+      "episode_seed": 41,
+      "roll_sign": 1,
+      "lag_steps": 46,
+      "last_push_y_sign": 1,
+      "toward_last_push": false,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 800,
+      "fell": false,
+      "reason": "time_limit",
+      "roll_rad": 0.0116061347755324,
+      "torso_up_world_y": -0.01144714227588424,
+      "yaw_change_rad": 0.09850541786046475,
+      "pushes": [
+        [
+          121,
+          -1
+        ],
+        [
+          241,
+          -1
+        ],
+        [
+          361,
+          -1
+        ],
+        [
+          481,
+          -1
+        ],
+        [
+          601,
+          -1
+        ],
+        [
+          721,
+          -1
+        ]
+      ],
+      "episode_seed": 42,
+      "roll_sign": 1
+    },
+    {
+      "end_step": 415,
+      "fell": true,
+      "reason": "torso_contact",
+      "roll_rad": -1.5882119483390307,
+      "torso_up_world_y": -0.742699530538315,
+      "yaw_change_rad": -2.4358279123634508,
+      "pushes": [
+        [
+          121,
+          -1
+        ],
+        [
+          241,
+          1
+        ],
+        [
+          361,
+          -1
+        ]
+      ],
+      "episode_seed": 43,
+      "roll_sign": -1,
+      "lag_steps": 54,
+      "last_push_y_sign": -1,
+      "toward_last_push": false,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 523,
+      "fell": true,
+      "reason": "torso_contact",
+      "roll_rad": 1.011830385455907,
+      "torso_up_world_y": 0.34029577560071594,
+      "yaw_change_rad": 1.5069789302018846,
+      "pushes": [
+        [
+          121,
+          -1
+        ],
+        [
+          241,
+          -1
+        ],
+        [
+          361,
+          1
+        ],
+        [
+          481,
+          1
+        ]
+      ],
+      "episode_seed": 44,
+      "roll_sign": 1,
+      "lag_steps": 42,
+      "last_push_y_sign": 1,
+      "toward_last_push": false,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 698,
+      "fell": true,
+      "reason": "min_height",
+      "roll_rad": 0.2785936533414923,
+      "torso_up_world_y": -0.6611831175212185,
+      "yaw_change_rad": -0.460110148927774,
+      "pushes": [
+        [
+          121,
+          1
+        ],
+        [
+          241,
+          -1
+        ],
+        [
+          361,
+          -1
+        ],
+        [
+          481,
+          -1
+        ],
+        [
+          601,
+          -1
+        ]
+      ],
+      "episode_seed": 45,
+      "roll_sign": 1,
+      "lag_steps": 97,
+      "last_push_y_sign": -1,
+      "toward_last_push": true,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 800,
+      "fell": false,
+      "reason": "time_limit",
+      "roll_rad": 0.05235680100101988,
+      "torso_up_world_y": -0.05095872932084915,
+      "yaw_change_rad": 0.0174908131868705,
+      "pushes": [
+        [
+          121,
+          -1
+        ],
+        [
+          241,
+          1
+        ],
+        [
+          361,
+          -1
+        ],
+        [
+          481,
+          -1
+        ],
+        [
+          601,
+          -1
+        ],
+        [
+          721,
+          -1
+        ]
+      ],
+      "episode_seed": 46,
+      "roll_sign": 1
+    },
+    {
+      "end_step": 288,
+      "fell": true,
+      "reason": "torso_contact",
+      "roll_rad": 1.0339637878277306,
+      "torso_up_world_y": 0.543706897258588,
+      "yaw_change_rad": 1.5909392373148536,
+      "pushes": [
+        [
+          121,
+          1
+        ],
+        [
+          241,
+          1
+        ]
+      ],
+      "episode_seed": 47,
+      "roll_sign": 1,
+      "lag_steps": 47,
+      "last_push_y_sign": 1,
+      "toward_last_push": false,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 688,
+      "fell": true,
+      "reason": "torso_contact",
+      "roll_rad": 0.29985750705940895,
+      "torso_up_world_y": 0.7940729189372355,
+      "yaw_change_rad": 1.201406449735454,
+      "pushes": [
+        [
+          121,
+          -1
+        ],
+        [
+          241,
+          -1
+        ],
+        [
+          361,
+          -1
+        ],
+        [
+          481,
+          -1
+        ],
+        [
+          601,
+          1
+        ]
+      ],
+      "episode_seed": 48,
+      "roll_sign": 1,
+      "lag_steps": 87,
+      "last_push_y_sign": 1,
+      "toward_last_push": false,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 800,
+      "fell": false,
+      "reason": "time_limit",
+      "roll_rad": 0.023513899614124527,
+      "torso_up_world_y": -0.023288923193838764,
+      "yaw_change_rad": -0.06016081716839922,
+      "pushes": [
+        [
+          121,
+          -1
+        ],
+        [
+          241,
+          1
+        ],
+        [
+          361,
+          1
+        ],
+        [
+          481,
+          -1
+        ],
+        [
+          601,
+          1
+        ],
+        [
+          721,
+          -1
+        ]
+      ],
+      "episode_seed": 49,
+      "roll_sign": 1
+    },
+    {
+      "end_step": 286,
+      "fell": true,
+      "reason": "min_height",
+      "roll_rad": -1.4717467817892445,
+      "torso_up_world_y": -0.26084168301058586,
+      "yaw_change_rad": -1.6942816988490095,
+      "pushes": [
+        [
+          121,
+          1
+        ],
+        [
+          241,
+          -1
+        ]
+      ],
+      "episode_seed": 50,
+      "roll_sign": -1,
+      "lag_steps": 45,
+      "last_push_y_sign": -1,
+      "toward_last_push": false,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 455,
+      "fell": true,
+      "reason": "min_height",
+      "roll_rad": 0.4830235165291643,
+      "torso_up_world_y": 0.334376862478117,
+      "yaw_change_rad": 0.8087772518404871,
+      "pushes": [
+        [
+          121,
+          -1
+        ],
+        [
+          241,
+          1
+        ],
+        [
+          361,
+          1
+        ]
+      ],
+      "episode_seed": 51,
+      "roll_sign": 1,
+      "lag_steps": 94,
+      "last_push_y_sign": 1,
+      "toward_last_push": false,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 194,
+      "fell": true,
+      "reason": "torso_contact",
+      "roll_rad": 0.6919890346766655,
+      "torso_up_world_y": 0.5293864066513434,
+      "yaw_change_rad": 1.2987235988078112,
+      "pushes": [
+        [
+          121,
+          1
+        ]
+      ],
+      "episode_seed": 52,
+      "roll_sign": 1,
+      "lag_steps": 73,
+      "last_push_y_sign": 1,
+      "toward_last_push": false,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 419,
+      "fell": true,
+      "reason": "torso_contact",
+      "roll_rad": 1.4981093614609367,
+      "torso_up_world_y": 0.04420710369544645,
+      "yaw_change_rad": 1.6077973713008247,
+      "pushes": [
+        [
+          121,
+          1
+        ],
+        [
+          241,
+          -1
+        ],
+        [
+          361,
+          -1
+        ]
+      ],
+      "episode_seed": 53,
+      "roll_sign": 1,
+      "lag_steps": 58,
+      "last_push_y_sign": -1,
+      "toward_last_push": true,
+      "world_toward_last_push": false
+    },
+    {
+      "end_step": 587,
+      "fell": true,
+      "reason": "min_height",
+      "roll_rad": -0.5054613660654117,
+      "torso_up_world_y": -0.051005685115044004,
+      "yaw_change_rad": -0.4928042579646604,
+      "pushes": [
+        [
+          121,
+          -1
+        ],
+        [
+          241,
+          1
+        ],
+        [
+          361,
+          1
+        ],
+        [
+          481,
+          -1
+        ]
+      ],
+      "episode_seed": 54,
+      "roll_sign": -1,
+      "lag_steps": 106,
+      "last_push_y_sign": -1,
+      "toward_last_push": false,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 458,
+      "fell": true,
+      "reason": "torso_contact",
+      "roll_rad": 0.015523823628431948,
+      "torso_up_world_y": -0.9938330003410485,
+      "yaw_change_rad": -1.5216545713195349,
+      "pushes": [
+        [
+          121,
+          1
+        ],
+        [
+          241,
+          -1
+        ],
+        [
+          361,
+          -1
+        ]
+      ],
+      "episode_seed": 55,
+      "roll_sign": 1,
+      "lag_steps": 97,
+      "last_push_y_sign": -1,
+      "toward_last_push": true,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 800,
+      "fell": false,
+      "reason": "time_limit",
+      "roll_rad": 0.06103833934537847,
+      "torso_up_world_y": -0.05659181966841616,
+      "yaw_change_rad": 0.13218963070333567,
+      "pushes": [
+        [
+          121,
+          1
+        ],
+        [
+          241,
+          1
+        ],
+        [
+          361,
+          1
+        ],
+        [
+          481,
+          -1
+        ],
+        [
+          601,
+          1
+        ],
+        [
+          721,
+          1
+        ]
+      ],
+      "episode_seed": 56,
+      "roll_sign": 1
+    },
+    {
+      "end_step": 365,
+      "fell": true,
+      "reason": "torso_contact",
+      "roll_rad": 1.1425349601779473,
+      "torso_up_world_y": 0.919078635815464,
+      "yaw_change_rad": 2.393784769955583,
+      "pushes": [
+        [
+          121,
+          -1
+        ],
+        [
+          241,
+          1
+        ],
+        [
+          361,
+          1
+        ]
+      ],
+      "episode_seed": 57,
+      "roll_sign": 1,
+      "lag_steps": 4,
+      "last_push_y_sign": 1,
+      "toward_last_push": false,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 518,
+      "fell": true,
+      "reason": "torso_contact",
+      "roll_rad": 0.8475341322645237,
+      "torso_up_world_y": 0.5160909907588969,
+      "yaw_change_rad": 1.3828885762420584,
+      "pushes": [
+        [
+          121,
+          -1
+        ],
+        [
+          241,
+          1
+        ],
+        [
+          361,
+          1
+        ],
+        [
+          481,
+          1
+        ]
+      ],
+      "episode_seed": 58,
+      "roll_sign": 1,
+      "lag_steps": 37,
+      "last_push_y_sign": 1,
+      "toward_last_push": false,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 800,
+      "fell": false,
+      "reason": "time_limit",
+      "roll_rad": 0.01879912367293481,
+      "torso_up_world_y": -0.018326862575842845,
+      "yaw_change_rad": 0.08042072543873607,
+      "pushes": [
+        [
+          121,
+          1
+        ],
+        [
+          241,
+          1
+        ],
+        [
+          361,
+          -1
+        ],
+        [
+          481,
+          1
+        ],
+        [
+          601,
+          -1
+        ],
+        [
+          721,
+          -1
+        ]
+      ],
+      "episode_seed": 59,
+      "roll_sign": 1
+    },
+    {
+      "end_step": 800,
+      "fell": false,
+      "reason": "time_limit",
+      "roll_rad": -0.003874337383297221,
+      "torso_up_world_y": 0.0032776997976080788,
+      "yaw_change_rad": 0.007994431245400113,
+      "pushes": [
+        [
+          121,
+          -1
+        ],
+        [
+          241,
+          -1
+        ],
+        [
+          361,
+          1
+        ],
+        [
+          481,
+          -1
+        ],
+        [
+          601,
+          -1
+        ],
+        [
+          721,
+          -1
+        ]
+      ],
+      "episode_seed": 60,
+      "roll_sign": -1
+    },
+    {
+      "end_step": 726,
+      "fell": true,
+      "reason": "torso_contact",
+      "roll_rad": 1.335591052130931,
+      "torso_up_world_y": 0.958324991745073,
+      "yaw_change_rad": 2.679538782802826,
+      "pushes": [
+        [
+          121,
+          -1
+        ],
+        [
+          241,
+          -1
+        ],
+        [
+          361,
+          -1
+        ],
+        [
+          481,
+          -1
+        ],
+        [
+          601,
+          1
+        ],
+        [
+          721,
+          -1
+        ]
+      ],
+      "episode_seed": 61,
+      "roll_sign": 1,
+      "lag_steps": 5,
+      "last_push_y_sign": -1,
+      "toward_last_push": true,
+      "world_toward_last_push": false
+    },
+    {
+      "end_step": 791,
+      "fell": true,
+      "reason": "torso_contact",
+      "roll_rad": -1.5194724652015994,
+      "torso_up_world_y": -0.269208636552516,
+      "yaw_change_rad": -1.824172832472754,
+      "pushes": [
+        [
+          121,
+          -1
+        ],
+        [
+          241,
+          -1
+        ],
+        [
+          361,
+          1
+        ],
+        [
+          481,
+          -1
+        ],
+        [
+          601,
+          -1
+        ],
+        [
+          721,
+          -1
+        ]
+      ],
+      "episode_seed": 62,
+      "roll_sign": -1,
+      "lag_steps": 70,
+      "last_push_y_sign": -1,
+      "toward_last_push": false,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 526,
+      "fell": true,
+      "reason": "torso_contact",
+      "roll_rad": 1.3809371618759454,
+      "torso_up_world_y": 0.7023113327797321,
+      "yaw_change_rad": 2.302883814905596,
+      "pushes": [
+        [
+          121,
+          -1
+        ],
+        [
+          241,
+          1
+        ],
+        [
+          361,
+          1
+        ],
+        [
+          481,
+          1
+        ]
+      ],
+      "episode_seed": 63,
+      "roll_sign": 1,
+      "lag_steps": 45,
+      "last_push_y_sign": 1,
+      "toward_last_push": false,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 553,
+      "fell": true,
+      "reason": "min_height",
+      "roll_rad": -1.3857774991274088,
+      "torso_up_world_y": 0.07281779383730091,
+      "yaw_change_rad": -1.3853160038958585,
+      "pushes": [
+        [
+          121,
+          -1
+        ],
+        [
+          241,
+          1
+        ],
+        [
+          361,
+          1
+        ],
+        [
+          481,
+          -1
+        ]
+      ],
+      "episode_seed": 64,
+      "roll_sign": -1,
+      "lag_steps": 72,
+      "last_push_y_sign": -1,
+      "toward_last_push": false,
+      "world_toward_last_push": false
+    },
+    {
+      "end_step": 577,
+      "fell": true,
+      "reason": "min_height",
+      "roll_rad": -0.20276194153088664,
+      "torso_up_world_y": 0.5870047941340851,
+      "yaw_change_rad": 0.35605913516418775,
+      "pushes": [
+        [
+          121,
+          1
+        ],
+        [
+          241,
+          -1
+        ],
+        [
+          361,
+          1
+        ],
+        [
+          481,
+          1
+        ]
+      ],
+      "episode_seed": 65,
+      "roll_sign": -1,
+      "lag_steps": 96,
+      "last_push_y_sign": 1,
+      "toward_last_push": true,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 800,
+      "fell": false,
+      "reason": "time_limit",
+      "roll_rad": -0.021807435610307273,
+      "torso_up_world_y": 0.07232437630718086,
+      "yaw_change_rad": 0.27225817522375506,
+      "pushes": [
+        [
+          121,
+          -1
+        ],
+        [
+          241,
+          -1
+        ],
+        [
+          361,
+          -1
+        ],
+        [
+          481,
+          1
+        ],
+        [
+          601,
+          -1
+        ],
+        [
+          721,
+          1
+        ]
+      ],
+      "episode_seed": 66,
+      "roll_sign": -1
+    },
+    {
+      "end_step": 304,
+      "fell": true,
+      "reason": "min_height",
+      "roll_rad": 0.31337456562294075,
+      "torso_up_world_y": 0.11468131454928455,
+      "yaw_change_rad": 0.42206642185101007,
+      "pushes": [
+        [
+          121,
+          -1
+        ],
+        [
+          241,
+          1
+        ]
+      ],
+      "episode_seed": 67,
+      "roll_sign": 1,
+      "lag_steps": 63,
+      "last_push_y_sign": 1,
+      "toward_last_push": false,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 677,
+      "fell": true,
+      "reason": "min_height",
+      "roll_rad": 0.9257064623729762,
+      "torso_up_world_y": 0.6837120813718346,
+      "yaw_change_rad": 1.629076076860582,
+      "pushes": [
+        [
+          121,
+          -1
+        ],
+        [
+          241,
+          -1
+        ],
+        [
+          361,
+          1
+        ],
+        [
+          481,
+          1
+        ],
+        [
+          601,
+          1
+        ]
+      ],
+      "episode_seed": 68,
+      "roll_sign": 1,
+      "lag_steps": 76,
+      "last_push_y_sign": 1,
+      "toward_last_push": false,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 800,
+      "fell": false,
+      "reason": "time_limit",
+      "roll_rad": 0.013886955303477288,
+      "torso_up_world_y": -0.014366673132664175,
+      "yaw_change_rad": -0.06301845333580607,
+      "pushes": [
+        [
+          121,
+          -1
+        ],
+        [
+          241,
+          -1
+        ],
+        [
+          361,
+          -1
+        ],
+        [
+          481,
+          -1
+        ],
+        [
+          601,
+          -1
+        ],
+        [
+          721,
+          1
+        ]
+      ],
+      "episode_seed": 69,
+      "roll_sign": 1
+    },
+    {
+      "end_step": 643,
+      "fell": true,
+      "reason": "torso_contact",
+      "roll_rad": 1.6600737977734452,
+      "torso_up_world_y": 0.8725699294725089,
+      "yaw_change_rad": 2.683447219829724,
+      "pushes": [
+        [
+          121,
+          -1
+        ],
+        [
+          241,
+          1
+        ],
+        [
+          361,
+          1
+        ],
+        [
+          481,
+          1
+        ],
+        [
+          601,
+          -1
+        ]
+      ],
+      "episode_seed": 70,
+      "roll_sign": 1,
+      "lag_steps": 42,
+      "last_push_y_sign": -1,
+      "toward_last_push": true,
+      "world_toward_last_push": false
+    },
+    {
+      "end_step": 162,
+      "fell": true,
+      "reason": "torso_contact",
+      "roll_rad": 0.9326648860639067,
+      "torso_up_world_y": 0.4942588243082344,
+      "yaw_change_rad": 1.5600044635301735,
+      "pushes": [
+        [
+          121,
+          1
+        ]
+      ],
+      "episode_seed": 71,
+      "roll_sign": 1,
+      "lag_steps": 41,
+      "last_push_y_sign": 1,
+      "toward_last_push": false,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 438,
+      "fell": true,
+      "reason": "torso_contact",
+      "roll_rad": 1.0018049865723662,
+      "torso_up_world_y": 0.15201346394001758,
+      "yaw_change_rad": 1.1285324186936065,
+      "pushes": [
+        [
+          121,
+          -1
+        ],
+        [
+          241,
+          1
+        ],
+        [
+          361,
+          1
+        ]
+      ],
+      "episode_seed": 72,
+      "roll_sign": 1,
+      "lag_steps": 77,
+      "last_push_y_sign": 1,
+      "toward_last_push": false,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 800,
+      "fell": false,
+      "reason": "time_limit",
+      "roll_rad": 0.010745690399176626,
+      "torso_up_world_y": -0.011919959651661469,
+      "yaw_change_rad": 0.09843219295160283,
+      "pushes": [
+        [
+          121,
+          -1
+        ],
+        [
+          241,
+          1
+        ],
+        [
+          361,
+          1
+        ],
+        [
+          481,
+          -1
+        ],
+        [
+          601,
+          -1
+        ],
+        [
+          721,
+          1
+        ]
+      ],
+      "episode_seed": 73,
+      "roll_sign": 1
+    },
+    {
+      "end_step": 794,
+      "fell": true,
+      "reason": "torso_contact",
+      "roll_rad": -1.4084403196309419,
+      "torso_up_world_y": -0.4012362084770451,
+      "yaw_change_rad": -1.8314556897471326,
+      "pushes": [
+        [
+          121,
+          -1
+        ],
+        [
+          241,
+          -1
+        ],
+        [
+          361,
+          1
+        ],
+        [
+          481,
+          1
+        ],
+        [
+          601,
+          -1
+        ],
+        [
+          721,
+          -1
+        ]
+      ],
+      "episode_seed": 74,
+      "roll_sign": -1,
+      "lag_steps": 73,
+      "last_push_y_sign": -1,
+      "toward_last_push": false,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 197,
+      "fell": true,
+      "reason": "torso_contact",
+      "roll_rad": 0.5491300205417372,
+      "torso_up_world_y": 0.31920711357295384,
+      "yaw_change_rad": 0.8316921779397839,
+      "pushes": [
+        [
+          121,
+          1
+        ]
+      ],
+      "episode_seed": 75,
+      "roll_sign": 1,
+      "lag_steps": 76,
+      "last_push_y_sign": 1,
+      "toward_last_push": false,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 800,
+      "fell": false,
+      "reason": "time_limit",
+      "roll_rad": 0.016839143539588593,
+      "torso_up_world_y": -0.05449545827113753,
+      "yaw_change_rad": 0.3981503398277527,
+      "pushes": [
+        [
+          121,
+          1
+        ],
+        [
+          241,
+          1
+        ],
+        [
+          361,
+          1
+        ],
+        [
+          481,
+          -1
+        ],
+        [
+          601,
+          1
+        ],
+        [
+          721,
+          -1
+        ]
+      ],
+      "episode_seed": 76,
+      "roll_sign": 1
+    },
+    {
+      "end_step": 800,
+      "fell": false,
+      "reason": "time_limit",
+      "roll_rad": 0.01887230682180054,
+      "torso_up_world_y": -0.0011628611025480615,
+      "yaw_change_rad": 0.26736535898332486,
+      "pushes": [
+        [
+          121,
+          1
+        ],
+        [
+          241,
+          1
+        ],
+        [
+          361,
+          1
+        ],
+        [
+          481,
+          -1
+        ],
+        [
+          601,
+          1
+        ],
+        [
+          721,
+          1
+        ]
+      ],
+      "episode_seed": 77,
+      "roll_sign": 1
+    },
+    {
+      "end_step": 524,
+      "fell": true,
+      "reason": "torso_contact",
+      "roll_rad": 1.1904226525190997,
+      "torso_up_world_y": 0.6104054572388661,
+      "yaw_change_rad": 1.9782946688797847,
+      "pushes": [
+        [
+          121,
+          1
+        ],
+        [
+          241,
+          -1
+        ],
+        [
+          361,
+          1
+        ],
+        [
+          481,
+          1
+        ]
+      ],
+      "episode_seed": 78,
+      "roll_sign": 1,
+      "lag_steps": 43,
+      "last_push_y_sign": 1,
+      "toward_last_push": false,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 800,
+      "fell": false,
+      "reason": "time_limit",
+      "roll_rad": -0.08240955741076272,
+      "torso_up_world_y": 0.07487966995277787,
+      "yaw_change_rad": -0.002493839316884905,
+      "pushes": [
+        [
+          121,
+          -1
+        ],
+        [
+          241,
+          1
+        ],
+        [
+          361,
+          1
+        ],
+        [
+          481,
+          1
+        ],
+        [
+          601,
+          -1
+        ],
+        [
+          721,
+          1
+        ]
+      ],
+      "episode_seed": 79,
+      "roll_sign": -1
+    },
+    {
+      "end_step": 729,
+      "fell": true,
+      "reason": "min_height",
+      "roll_rad": 0.12269074581694836,
+      "torso_up_world_y": -0.5651634435932824,
+      "yaw_change_rad": -0.5066788534762252,
+      "pushes": [
+        [
+          121,
+          1
+        ],
+        [
+          241,
+          1
+        ],
+        [
+          361,
+          1
+        ],
+        [
+          481,
+          -1
+        ],
+        [
+          601,
+          -1
+        ],
+        [
+          721,
+          -1
+        ]
+      ],
+      "episode_seed": 80,
+      "roll_sign": 1,
+      "lag_steps": 8,
+      "last_push_y_sign": -1,
+      "toward_last_push": true,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 800,
+      "fell": false,
+      "reason": "time_limit",
+      "roll_rad": -0.005157057843453397,
+      "torso_up_world_y": 0.004833692759254598,
+      "yaw_change_rad": 0.19450202129713998,
+      "pushes": [
+        [
+          121,
+          1
+        ],
+        [
+          241,
+          -1
+        ],
+        [
+          361,
+          1
+        ],
+        [
+          481,
+          1
+        ],
+        [
+          601,
+          -1
+        ],
+        [
+          721,
+          1
+        ]
+      ],
+      "episode_seed": 81,
+      "roll_sign": -1
+    },
+    {
+      "end_step": 420,
+      "fell": true,
+      "reason": "torso_contact",
+      "roll_rad": -0.45361399049617684,
+      "torso_up_world_y": 0.18673646830361723,
+      "yaw_change_rad": -0.24961822942361223,
+      "pushes": [
+        [
+          121,
+          -1
+        ],
+        [
+          241,
+          -1
+        ],
+        [
+          361,
+          -1
+        ]
+      ],
+      "episode_seed": 82,
+      "roll_sign": -1,
+      "lag_steps": 59,
+      "last_push_y_sign": -1,
+      "toward_last_push": false,
+      "world_toward_last_push": false
+    },
+    {
+      "end_step": 800,
+      "fell": false,
+      "reason": "time_limit",
+      "roll_rad": 0.02239191405700471,
+      "torso_up_world_y": -0.02020869782378739,
+      "yaw_change_rad": 0.17894384098812932,
+      "pushes": [
+        [
+          121,
+          1
+        ],
+        [
+          241,
+          1
+        ],
+        [
+          361,
+          1
+        ],
+        [
+          481,
+          -1
+        ],
+        [
+          601,
+          1
+        ],
+        [
+          721,
+          1
+        ]
+      ],
+      "episode_seed": 83,
+      "roll_sign": 1
+    },
+    {
+      "end_step": 660,
+      "fell": true,
+      "reason": "torso_contact",
+      "roll_rad": 0.3150995947056778,
+      "torso_up_world_y": 0.46322314166144674,
+      "yaw_change_rad": 0.8701824862926971,
+      "pushes": [
+        [
+          121,
+          1
+        ],
+        [
+          241,
+          -1
+        ],
+        [
+          361,
+          1
+        ],
+        [
+          481,
+          -1
+        ],
+        [
+          601,
+          -1
+        ]
+      ],
+      "episode_seed": 84,
+      "roll_sign": 1,
+      "lag_steps": 59,
+      "last_push_y_sign": -1,
+      "toward_last_push": true,
+      "world_toward_last_push": false
+    },
+    {
+      "end_step": 553,
+      "fell": true,
+      "reason": "min_height",
+      "roll_rad": 0.32489788876593945,
+      "torso_up_world_y": 0.36202570078353613,
+      "yaw_change_rad": 0.6495227198104979,
+      "pushes": [
+        [
+          121,
+          -1
+        ],
+        [
+          241,
+          -1
+        ],
+        [
+          361,
+          1
+        ],
+        [
+          481,
+          1
+        ]
+      ],
+      "episode_seed": 85,
+      "roll_sign": 1,
+      "lag_steps": 72,
+      "last_push_y_sign": 1,
+      "toward_last_push": false,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 800,
+      "fell": false,
+      "reason": "time_limit",
+      "roll_rad": 0.00010911002203925316,
+      "torso_up_world_y": -0.014837378647007193,
+      "yaw_change_rad": 0.25835199005223963,
+      "pushes": [
+        [
+          121,
+          -1
+        ],
+        [
+          241,
+          -1
+        ],
+        [
+          361,
+          1
+        ],
+        [
+          481,
+          -1
+        ],
+        [
+          601,
+          1
+        ],
+        [
+          721,
+          1
+        ]
+      ],
+      "episode_seed": 86,
+      "roll_sign": 1
+    },
+    {
+      "end_step": 800,
+      "fell": false,
+      "reason": "time_limit",
+      "roll_rad": 0.07131169124471685,
+      "torso_up_world_y": -0.07002847068515201,
+      "yaw_change_rad": -0.030591190546138326,
+      "pushes": [
+        [
+          121,
+          1
+        ],
+        [
+          241,
+          1
+        ],
+        [
+          361,
+          -1
+        ],
+        [
+          481,
+          -1
+        ],
+        [
+          601,
+          -1
+        ],
+        [
+          721,
+          -1
+        ]
+      ],
+      "episode_seed": 87,
+      "roll_sign": 1
+    },
+    {
+      "end_step": 536,
+      "fell": true,
+      "reason": "torso_contact",
+      "roll_rad": 0.9725789601529182,
+      "torso_up_world_y": 0.6035094738654254,
+      "yaw_change_rad": 1.6133189833765833,
+      "pushes": [
+        [
+          121,
+          -1
+        ],
+        [
+          241,
+          1
+        ],
+        [
+          361,
+          -1
+        ],
+        [
+          481,
+          1
+        ]
+      ],
+      "episode_seed": 88,
+      "roll_sign": 1,
+      "lag_steps": 55,
+      "last_push_y_sign": 1,
+      "toward_last_push": false,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 800,
+      "fell": false,
+      "reason": "time_limit",
+      "roll_rad": 0.06685104390067192,
+      "torso_up_world_y": -0.068653430514468,
+      "yaw_change_rad": 0.08204015048183119,
+      "pushes": [
+        [
+          121,
+          1
+        ],
+        [
+          241,
+          -1
+        ],
+        [
+          361,
+          1
+        ],
+        [
+          481,
+          -1
+        ],
+        [
+          601,
+          1
+        ],
+        [
+          721,
+          -1
+        ]
+      ],
+      "episode_seed": 89,
+      "roll_sign": 1
+    },
+    {
+      "end_step": 190,
+      "fell": true,
+      "reason": "min_height",
+      "roll_rad": -1.2854787429058236,
+      "torso_up_world_y": -0.4176437932278527,
+      "yaw_change_rad": -1.7529354933110914,
+      "pushes": [
+        [
+          121,
+          -1
+        ]
+      ],
+      "episode_seed": 90,
+      "roll_sign": -1,
+      "lag_steps": 69,
+      "last_push_y_sign": -1,
+      "toward_last_push": false,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 169,
+      "fell": true,
+      "reason": "torso_contact",
+      "roll_rad": 1.4272590727792247,
+      "torso_up_world_y": 0.6347067237407567,
+      "yaw_change_rad": 2.0758647190791892,
+      "pushes": [
+        [
+          121,
+          1
+        ]
+      ],
+      "episode_seed": 91,
+      "roll_sign": 1,
+      "lag_steps": 48,
+      "last_push_y_sign": 1,
+      "toward_last_push": false,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 105,
+      "fell": true,
+      "reason": "torso_contact",
+      "roll_rad": 0.4589789195959181,
+      "torso_up_world_y": 0.11624269725694159,
+      "yaw_change_rad": 0.6512594043452167,
+      "pushes": [],
+      "episode_seed": 92,
+      "roll_sign": 1
+    },
+    {
+      "end_step": 667,
+      "fell": true,
+      "reason": "torso_contact",
+      "roll_rad": 1.3905393513907849,
+      "torso_up_world_y": 0.8523594201498171,
+      "yaw_change_rad": 2.4231492631666005,
+      "pushes": [
+        [
+          121,
+          -1
+        ],
+        [
+          241,
+          1
+        ],
+        [
+          361,
+          1
+        ],
+        [
+          481,
+          -1
+        ],
+        [
+          601,
+          1
+        ]
+      ],
+      "episode_seed": 93,
+      "roll_sign": 1,
+      "lag_steps": 66,
+      "last_push_y_sign": 1,
+      "toward_last_push": false,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 672,
+      "fell": true,
+      "reason": "torso_contact",
+      "roll_rad": 1.1838107034347567,
+      "torso_up_world_y": 0.6488278450802671,
+      "yaw_change_rad": 1.9366972083197802,
+      "pushes": [
+        [
+          121,
+          -1
+        ],
+        [
+          241,
+          1
+        ],
+        [
+          361,
+          -1
+        ],
+        [
+          481,
+          -1
+        ],
+        [
+          601,
+          1
+        ]
+      ],
+      "episode_seed": 94,
+      "roll_sign": 1,
+      "lag_steps": 71,
+      "last_push_y_sign": 1,
+      "toward_last_push": false,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 520,
+      "fell": true,
+      "reason": "torso_contact",
+      "roll_rad": 0.9589935830446578,
+      "torso_up_world_y": 0.5519831238253229,
+      "yaw_change_rad": 1.588163257984141,
+      "pushes": [
+        [
+          121,
+          1
+        ],
+        [
+          241,
+          1
+        ],
+        [
+          361,
+          1
+        ],
+        [
+          481,
+          1
+        ]
+      ],
+      "episode_seed": 95,
+      "roll_sign": 1,
+      "lag_steps": 39,
+      "last_push_y_sign": 1,
+      "toward_last_push": false,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 167,
+      "fell": true,
+      "reason": "torso_contact",
+      "roll_rad": 0.915946975055125,
+      "torso_up_world_y": 0.25857374787487175,
+      "yaw_change_rad": 1.2100038109065343,
+      "pushes": [
+        [
+          121,
+          1
+        ]
+      ],
+      "episode_seed": 96,
+      "roll_sign": 1,
+      "lag_steps": 46,
+      "last_push_y_sign": 1,
+      "toward_last_push": false,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 800,
+      "fell": false,
+      "reason": "time_limit",
+      "roll_rad": -0.004829440386349598,
+      "torso_up_world_y": 0.011942757344877215,
+      "yaw_change_rad": 0.17203422543508068,
+      "pushes": [
+        [
+          121,
+          -1
+        ],
+        [
+          241,
+          -1
+        ],
+        [
+          361,
+          1
+        ],
+        [
+          481,
+          1
+        ],
+        [
+          601,
+          -1
+        ],
+        [
+          721,
+          1
+        ]
+      ],
+      "episode_seed": 97,
+      "roll_sign": -1
+    },
+    {
+      "end_step": 306,
+      "fell": true,
+      "reason": "torso_contact",
+      "roll_rad": 1.330941463375542,
+      "torso_up_world_y": 0.6663292239920177,
+      "yaw_change_rad": 2.1647253155893633,
+      "pushes": [
+        [
+          121,
+          1
+        ],
+        [
+          241,
+          1
+        ]
+      ],
+      "episode_seed": 98,
+      "roll_sign": 1,
+      "lag_steps": 65,
+      "last_push_y_sign": 1,
+      "toward_last_push": false,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 174,
+      "fell": true,
+      "reason": "min_height",
+      "roll_rad": 1.806783133509914,
+      "torso_up_world_y": 0.27252449500973536,
+      "yaw_change_rad": 2.065392976362372,
+      "pushes": [
+        [
+          121,
+          1
+        ]
+      ],
+      "episode_seed": 99,
+      "roll_sign": 1,
+      "lag_steps": 53,
+      "last_push_y_sign": 1,
+      "toward_last_push": false,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 786,
+      "fell": true,
+      "reason": "min_height",
+      "roll_rad": -0.9259061208495143,
+      "torso_up_world_y": -0.7189717122642347,
+      "yaw_change_rad": -1.8147658695907736,
+      "pushes": [
+        [
+          121,
+          -1
+        ],
+        [
+          241,
+          -1
+        ],
+        [
+          361,
+          1
+        ],
+        [
+          481,
+          -1
+        ],
+        [
+          601,
+          -1
+        ],
+        [
+          721,
+          -1
+        ]
+      ],
+      "episode_seed": 100,
+      "roll_sign": -1,
+      "lag_steps": 65,
+      "last_push_y_sign": -1,
+      "toward_last_push": false,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 775,
+      "fell": true,
+      "reason": "torso_contact",
+      "roll_rad": 1.0551439206011364,
+      "torso_up_world_y": 0.5764870098372771,
+      "yaw_change_rad": 1.7292464303175645,
+      "pushes": [
+        [
+          121,
+          1
+        ],
+        [
+          241,
+          -1
+        ],
+        [
+          361,
+          -1
+        ],
+        [
+          481,
+          -1
+        ],
+        [
+          601,
+          1
+        ],
+        [
+          721,
+          1
+        ]
+      ],
+      "episode_seed": 101,
+      "roll_sign": 1,
+      "lag_steps": 54,
+      "last_push_y_sign": 1,
+      "toward_last_push": false,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 800,
+      "fell": false,
+      "reason": "time_limit",
+      "roll_rad": 0.02240342008045187,
+      "torso_up_world_y": -0.028280505318133267,
+      "yaw_change_rad": 0.08530896599102049,
+      "pushes": [
+        [
+          121,
+          -1
+        ],
+        [
+          241,
+          1
+        ],
+        [
+          361,
+          1
+        ],
+        [
+          481,
+          -1
+        ],
+        [
+          601,
+          -1
+        ],
+        [
+          721,
+          -1
+        ]
+      ],
+      "episode_seed": 102,
+      "roll_sign": 1
+    },
+    {
+      "end_step": 338,
+      "fell": true,
+      "reason": "torso_contact",
+      "roll_rad": 0.5596550283638825,
+      "torso_up_world_y": 0.29247246137662647,
+      "yaw_change_rad": 0.8053734098884263,
+      "pushes": [
+        [
+          121,
+          1
+        ],
+        [
+          241,
+          1
+        ]
+      ],
+      "episode_seed": 103,
+      "roll_sign": 1,
+      "lag_steps": 97,
+      "last_push_y_sign": 1,
+      "toward_last_push": false,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 187,
+      "fell": true,
+      "reason": "torso_contact",
+      "roll_rad": 1.13733020516278,
+      "torso_up_world_y": 0.6993834611845569,
+      "yaw_change_rad": 1.9763338783142004,
+      "pushes": [
+        [
+          121,
+          1
+        ]
+      ],
+      "episode_seed": 104,
+      "roll_sign": 1,
+      "lag_steps": 66,
+      "last_push_y_sign": 1,
+      "toward_last_push": false,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 775,
+      "fell": true,
+      "reason": "torso_contact",
+      "roll_rad": -1.421283811190444,
+      "torso_up_world_y": -0.2642451816737535,
+      "yaw_change_rad": -1.6721903889674017,
+      "pushes": [
+        [
+          121,
+          1
+        ],
+        [
+          241,
+          1
+        ],
+        [
+          361,
+          -1
+        ],
+        [
+          481,
+          -1
+        ],
+        [
+          601,
+          1
+        ],
+        [
+          721,
+          -1
+        ]
+      ],
+      "episode_seed": 105,
+      "roll_sign": -1,
+      "lag_steps": 54,
+      "last_push_y_sign": -1,
+      "toward_last_push": false,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 529,
+      "fell": true,
+      "reason": "torso_contact",
+      "roll_rad": 1.071259504322031,
+      "torso_up_world_y": 0.5302362752216769,
+      "yaw_change_rad": 1.59831788884806,
+      "pushes": [
+        [
+          121,
+          1
+        ],
+        [
+          241,
+          1
+        ],
+        [
+          361,
+          1
+        ],
+        [
+          481,
+          1
+        ]
+      ],
+      "episode_seed": 106,
+      "roll_sign": 1,
+      "lag_steps": 48,
+      "last_push_y_sign": 1,
+      "toward_last_push": false,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 702,
+      "fell": true,
+      "reason": "min_height",
+      "roll_rad": 0.43115914177566256,
+      "torso_up_world_y": 0.6486923893556076,
+      "yaw_change_rad": 1.1612438341731555,
+      "pushes": [
+        [
+          121,
+          1
+        ],
+        [
+          241,
+          1
+        ],
+        [
+          361,
+          1
+        ],
+        [
+          481,
+          1
+        ],
+        [
+          601,
+          1
+        ]
+      ],
+      "episode_seed": 107,
+      "roll_sign": 1,
+      "lag_steps": 101,
+      "last_push_y_sign": 1,
+      "toward_last_push": false,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 616,
+      "fell": true,
+      "reason": "min_height",
+      "roll_rad": 1.2708232412519667,
+      "torso_up_world_y": -0.5439454542087665,
+      "yaw_change_rad": -0.6525819931221721,
+      "pushes": [
+        [
+          121,
+          -1
+        ],
+        [
+          241,
+          1
+        ],
+        [
+          361,
+          1
+        ],
+        [
+          481,
+          1
+        ],
+        [
+          601,
+          1
+        ]
+      ],
+      "episode_seed": 108,
+      "roll_sign": 1,
+      "lag_steps": 15,
+      "last_push_y_sign": 1,
+      "toward_last_push": false,
+      "world_toward_last_push": false
+    },
+    {
+      "end_step": 305,
+      "fell": true,
+      "reason": "torso_contact",
+      "roll_rad": 0.977501902859918,
+      "torso_up_world_y": 0.3783192791603364,
+      "yaw_change_rad": 1.386594938840331,
+      "pushes": [
+        [
+          121,
+          1
+        ],
+        [
+          241,
+          1
+        ]
+      ],
+      "episode_seed": 109,
+      "roll_sign": 1,
+      "lag_steps": 64,
+      "last_push_y_sign": 1,
+      "toward_last_push": false,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 800,
+      "fell": false,
+      "reason": "time_limit",
+      "roll_rad": 0.09243003287671094,
+      "torso_up_world_y": -0.08179330793919641,
+      "yaw_change_rad": -0.19642600383901979,
+      "pushes": [
+        [
+          121,
+          1
+        ],
+        [
+          241,
+          -1
+        ],
+        [
+          361,
+          -1
+        ],
+        [
+          481,
+          1
+        ],
+        [
+          601,
+          -1
+        ],
+        [
+          721,
+          -1
+        ]
+      ],
+      "episode_seed": 110,
+      "roll_sign": 1
+    },
+    {
+      "end_step": 800,
+      "fell": false,
+      "reason": "time_limit",
+      "roll_rad": 0.011663847411995639,
+      "torso_up_world_y": -0.012341297120799228,
+      "yaw_change_rad": 0.05156344465299443,
+      "pushes": [
+        [
+          121,
+          -1
+        ],
+        [
+          241,
+          1
+        ],
+        [
+          361,
+          1
+        ],
+        [
+          481,
+          -1
+        ],
+        [
+          601,
+          1
+        ],
+        [
+          721,
+          -1
+        ]
+      ],
+      "episode_seed": 111,
+      "roll_sign": 1
+    },
+    {
+      "end_step": 800,
+      "fell": false,
+      "reason": "time_limit",
+      "roll_rad": 0.05107296405593374,
+      "torso_up_world_y": -0.07465403990649282,
+      "yaw_change_rad": 0.3082144133012393,
+      "pushes": [
+        [
+          121,
+          1
+        ],
+        [
+          241,
+          1
+        ],
+        [
+          361,
+          -1
+        ],
+        [
+          481,
+          -1
+        ],
+        [
+          601,
+          -1
+        ],
+        [
+          721,
+          1
+        ]
+      ],
+      "episode_seed": 112,
+      "roll_sign": 1
+    },
+    {
+      "end_step": 165,
+      "fell": true,
+      "reason": "torso_contact",
+      "roll_rad": 1.21009405360494,
+      "torso_up_world_y": 0.6861006890146111,
+      "yaw_change_rad": 2.0240786560288693,
+      "pushes": [
+        [
+          121,
+          1
+        ]
+      ],
+      "episode_seed": 113,
+      "roll_sign": 1,
+      "lag_steps": 44,
+      "last_push_y_sign": 1,
+      "toward_last_push": false,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 530,
+      "fell": true,
+      "reason": "torso_contact",
+      "roll_rad": 1.1337980455678816,
+      "torso_up_world_y": 0.8034140131087515,
+      "yaw_change_rad": 2.116927445019579,
+      "pushes": [
+        [
+          121,
+          1
+        ],
+        [
+          241,
+          -1
+        ],
+        [
+          361,
+          -1
+        ],
+        [
+          481,
+          1
+        ]
+      ],
+      "episode_seed": 114,
+      "roll_sign": 1,
+      "lag_steps": 49,
+      "last_push_y_sign": 1,
+      "toward_last_push": false,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 328,
+      "fell": true,
+      "reason": "torso_contact",
+      "roll_rad": 1.033924985679246,
+      "torso_up_world_y": 0.8554122837840052,
+      "yaw_change_rad": 2.2168136171134316,
+      "pushes": [
+        [
+          121,
+          1
+        ],
+        [
+          241,
+          1
+        ]
+      ],
+      "episode_seed": 115,
+      "roll_sign": 1,
+      "lag_steps": 87,
+      "last_push_y_sign": 1,
+      "toward_last_push": false,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 526,
+      "fell": true,
+      "reason": "torso_contact",
+      "roll_rad": 1.1506976686125434,
+      "torso_up_world_y": 0.6580025648989772,
+      "yaw_change_rad": 1.9384468759578093,
+      "pushes": [
+        [
+          121,
+          1
+        ],
+        [
+          241,
+          -1
+        ],
+        [
+          361,
+          1
+        ],
+        [
+          481,
+          1
+        ]
+      ],
+      "episode_seed": 116,
+      "roll_sign": 1,
+      "lag_steps": 45,
+      "last_push_y_sign": 1,
+      "toward_last_push": false,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 800,
+      "fell": false,
+      "reason": "time_limit",
+      "roll_rad": 0.002099171129835069,
+      "torso_up_world_y": 0.00013998953420716058,
+      "yaw_change_rad": 0.22781199952362147,
+      "pushes": [
+        [
+          121,
+          1
+        ],
+        [
+          241,
+          1
+        ],
+        [
+          361,
+          -1
+        ],
+        [
+          481,
+          -1
+        ],
+        [
+          601,
+          1
+        ],
+        [
+          721,
+          1
+        ]
+      ],
+      "episode_seed": 117,
+      "roll_sign": 1
+    },
+    {
+      "end_step": 190,
+      "fell": true,
+      "reason": "torso_contact",
+      "roll_rad": 0.2121445123510427,
+      "torso_up_world_y": 0.37359571066436315,
+      "yaw_change_rad": 0.5998012356162149,
+      "pushes": [
+        [
+          121,
+          1
+        ]
+      ],
+      "episode_seed": 118,
+      "roll_sign": 1,
+      "lag_steps": 69,
+      "last_push_y_sign": 1,
+      "toward_last_push": false,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 309,
+      "fell": true,
+      "reason": "torso_contact",
+      "roll_rad": 1.1813442329394475,
+      "torso_up_world_y": 0.5154748010210312,
+      "yaw_change_rad": 1.7082785893732162,
+      "pushes": [
+        [
+          121,
+          1
+        ],
+        [
+          241,
+          1
+        ]
+      ],
+      "episode_seed": 119,
+      "roll_sign": 1,
+      "lag_steps": 68,
+      "last_push_y_sign": 1,
+      "toward_last_push": false,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 335,
+      "fell": true,
+      "reason": "torso_contact",
+      "roll_rad": 0.2428948480222543,
+      "torso_up_world_y": -0.4063488049324788,
+      "yaw_change_rad": -0.1885954624231123,
+      "pushes": [
+        [
+          121,
+          1
+        ],
+        [
+          241,
+          -1
+        ]
+      ],
+      "episode_seed": 120,
+      "roll_sign": 1,
+      "lag_steps": 94,
+      "last_push_y_sign": -1,
+      "toward_last_push": true,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 396,
+      "fell": true,
+      "reason": "torso_contact",
+      "roll_rad": 1.03582434353047,
+      "torso_up_world_y": 0.586955166041982,
+      "yaw_change_rad": 1.7459184692035152,
+      "pushes": [
+        [
+          121,
+          -1
+        ],
+        [
+          241,
+          -1
+        ],
+        [
+          361,
+          1
+        ]
+      ],
+      "episode_seed": 121,
+      "roll_sign": 1,
+      "lag_steps": 35,
+      "last_push_y_sign": 1,
+      "toward_last_push": false,
+      "world_toward_last_push": true
+    },
+    {
+      "end_step": 800,
+      "fell": false,
+      "reason": "time_limit",
+      "roll_rad": 0.021404717939091267,
+      "torso_up_world_y": -0.02262191188973217,
+      "yaw_change_rad": 0.09878937508343934,
+      "pushes": [
+        [
+          121,
+          1
+        ],
+        [
+          241,
+          -1
+        ],
+        [
+          361,
+          1
+        ],
+        [
+          481,
+          -1
+        ],
+        [
+          601,
+          1
+        ],
+        [
+          721,
+          1
+        ]
+      ],
+      "episode_seed": 122,
+      "roll_sign": 1
+    }
+  ]
+}
