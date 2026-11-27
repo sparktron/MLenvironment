@@ -109,8 +109,8 @@ improved in 5/5 (240 N: 475 → 325; 90-step schedule: 395 → 174). Flat falls
 H-balance was refuted: forced-lift falls at dose 0.4 improved in 0/5 seeds, and
 seed 25 got significantly worse. Flat return was not scored. As evaluated it
 fell 3–14% in all seeds, but see the scoring artefact below. 3 cm and 10 cm
-obstacles remain at 98–100% falls. The pre-registration names no follow-up for
-this outcome, so **the next target is the owner's call**.
+obstacles remain at 98–100% falls on the repeated courses. The subsequent
+first-obstacle diagnostic sets the next target.
 
 **Return-scoring artefact (found 2026-11-27).** The evaluation env scores v9,
 and every config whose `velocity_target_ramp` start differs from its end, at
@@ -127,6 +127,19 @@ flight, orientation, action rate, action size and touchdown rate. The rest is
 seed-specific. v14's flat gait uses 10–23% larger actions and more flight. Checkpoints are in
 `outputs/walker_reward_v14_push_continuation/seed_<s>/checkpoints/final_model.zip`;
 evidence is in `docs/experiments/v14_push_2026-11-27/`.
+
+**First-obstacle diagnostic (2026-11-27).** Across 500 matched triplets,
+491 flat, 343 single-box 2 cm, and 194 single-box 3 cm replays crossed and
+survived 60 more steps. Among 297 adverse 3 cm pairs, 201 fell before
+crossing after loaded front-face foot contact (67.7%, 95% interval
+62.9–72.5%) and 79 fell within 60 steps after crossing. The registered
+3 cm hypothesis holds pooled. v14 has shin collision disabled. Evidence
+is in `docs/experiments/v14_first_obstacle_2026-11-27/`.
+
+**Next walker experiment:** v15 is pre-registered in the ledger as a
+terrain-only continuation on fixed-height 2.5 cm obstacles, scored on
+3 cm passage with recovery, repeated 3 cm falls, and flat/push retention.
+Training is pending.
 
 Research decisions the 2026-11-14 review raised and left to the owner: whether
 lateral push recovery is in scope (the robot has no hip roll; v14 assumes yes
@@ -156,11 +169,11 @@ None identified from repository evidence.
 
 | Check | Status |
 |---|---|
-| `pytest -q --cov=src/rl_framework --cov-fail-under=60` | Passed locally on Python 3.11 on 2026-11-20: 656 tests, 85.64% coverage; multiprocessing required sandbox escalation. |
+| `pytest -q --cov=src/rl_framework --cov-fail-under=60` | Passed locally on Python 3.11 on 2026-11-27: 659 tests, 85.68% coverage; multiprocessing required sandbox escalation. |
 | `ruff check src tests scripts` | Passed locally. |
 | `python scripts/check_repo_policy.py` | Passed locally. |
 | `mypy src --ignore-missing-imports` | Clean; **blocking** in CI since 2026-11-14. |
-| Learning results | Multi-seed evidence recorded through the v14 result (2026-11-27): adopted, H-balance refuted. Returns recorded before 2026-11-27 for ramped configs (v9 and earlier) were scored at the ramp start; the evaluation tooling now uses the ramp end. Falls and displacement were never affected. |
+| Learning results | v14 adoption and the five-seed first-obstacle diagnostic are recorded. v15 is pre-registered. Returns recorded before 2026-11-27 for ramped configs (v9 and earlier) were scored at the ramp start. The evaluation tooling now uses the ramp end. |
 
 Full evidence breakdown, including why "tests pass" is not "the hypothesis
 held": [`VALIDATION.md`](VALIDATION.md).
