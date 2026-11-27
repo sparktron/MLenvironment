@@ -1,0 +1,463 @@
+{
+  "pooled": {
+    "flat": {
+      "episodes": 500,
+      "approached": 493,
+      "right_foot_passed": 492,
+      "left_foot_passed": 492,
+      "crossed": 492,
+      "cross_without_loaded_foot_contact": 492,
+      "survived_60": 491,
+      "fell": 38,
+      "contacts": {},
+      "outcomes": {
+        "success": 491,
+        "pre_cross_fall_without_loaded_contact": 8,
+        "post_cross_fall_within_60": 1
+      },
+      "adverse_vs_flat": {}
+    },
+    "2cm": {
+      "episodes": 500,
+      "approached": 495,
+      "right_foot_passed": 420,
+      "left_foot_passed": 418,
+      "crossed": 413,
+      "cross_without_loaded_foot_contact": 0,
+      "survived_60": 343,
+      "fell": 185,
+      "contacts": {
+        "foot_top": 484,
+        "toe_entry": 160,
+        "foot_other": 46,
+        "other": 7,
+        "foot_entry": 1
+      },
+      "outcomes": {
+        "success": 343,
+        "pre_cross_fall_with_entry_contact": 67,
+        "post_cross_fall_within_60": 70,
+        "pre_cross_fall_with_other_contact": 15,
+        "pre_cross_fall_without_loaded_contact": 5
+      },
+      "adverse_vs_flat": {
+        "pre_cross_fall_with_entry_contact": 66,
+        "post_cross_fall_within_60": 70,
+        "pre_cross_fall_with_other_contact": 12
+      },
+      "entry_share": {
+        "numerator": 66,
+        "denominator": 148,
+        "ci95": [
+          0.3677395635673624,
+          0.5259259259259259
+        ],
+        "verdict": "inconclusive"
+      }
+    },
+    "3cm": {
+      "episodes": 500,
+      "approached": 495,
+      "right_foot_passed": 284,
+      "left_foot_passed": 288,
+      "crossed": 273,
+      "cross_without_loaded_foot_contact": 0,
+      "survived_60": 194,
+      "fell": 318,
+      "contacts": {
+        "foot_top": 382,
+        "toe_entry": 270,
+        "foot_entry": 3,
+        "foot_other": 22,
+        "other": 18
+      },
+      "outcomes": {
+        "post_cross_fall_within_60": 79,
+        "success": 194,
+        "pre_cross_fall_with_entry_contact": 202,
+        "pre_cross_fall_with_other_contact": 20,
+        "pre_cross_fall_without_loaded_contact": 5
+      },
+      "adverse_vs_flat": {
+        "post_cross_fall_within_60": 79,
+        "pre_cross_fall_with_entry_contact": 201,
+        "pre_cross_fall_with_other_contact": 17
+      },
+      "entry_share": {
+        "numerator": 201,
+        "denominator": 297,
+        "ci95": [
+          0.6285689484126984,
+          0.7254237288135593
+        ],
+        "verdict": "holds"
+      }
+    }
+  },
+  "per_seed": {
+    "21": {
+      "flat": {
+        "episodes": 100,
+        "approached": 98,
+        "right_foot_passed": 98,
+        "left_foot_passed": 98,
+        "crossed": 98,
+        "cross_without_loaded_foot_contact": 98,
+        "survived_60": 98,
+        "fell": 11,
+        "contacts": {},
+        "outcomes": {
+          "success": 98,
+          "pre_cross_fall_without_loaded_contact": 2
+        },
+        "adverse_vs_flat": {}
+      },
+      "2cm": {
+        "episodes": 100,
+        "approached": 98,
+        "right_foot_passed": 86,
+        "left_foot_passed": 87,
+        "crossed": 86,
+        "cross_without_loaded_foot_contact": 0,
+        "survived_60": 68,
+        "fell": 40,
+        "contacts": {
+          "foot_top": 97,
+          "toe_entry": 23,
+          "foot_other": 2
+        },
+        "outcomes": {
+          "success": 68,
+          "pre_cross_fall_with_entry_contact": 8,
+          "post_cross_fall_within_60": 18,
+          "pre_cross_fall_with_other_contact": 4,
+          "pre_cross_fall_without_loaded_contact": 2
+        },
+        "adverse_vs_flat": {
+          "pre_cross_fall_with_entry_contact": 8,
+          "post_cross_fall_within_60": 18,
+          "pre_cross_fall_with_other_contact": 4
+        }
+      },
+      "3cm": {
+        "episodes": 100,
+        "approached": 98,
+        "right_foot_passed": 67,
+        "left_foot_passed": 73,
+        "crossed": 67,
+        "cross_without_loaded_foot_contact": 0,
+        "survived_60": 39,
+        "fell": 64,
+        "contacts": {
+          "foot_top": 90,
+          "toe_entry": 41,
+          "foot_entry": 1,
+          "foot_other": 1
+        },
+        "outcomes": {
+          "post_cross_fall_within_60": 28,
+          "success": 39,
+          "pre_cross_fall_with_entry_contact": 25,
+          "pre_cross_fall_with_other_contact": 6,
+          "pre_cross_fall_without_loaded_contact": 2
+        },
+        "adverse_vs_flat": {
+          "post_cross_fall_within_60": 28,
+          "pre_cross_fall_with_entry_contact": 25,
+          "pre_cross_fall_with_other_contact": 6
+        }
+      }
+    },
+    "22": {
+      "flat": {
+        "episodes": 100,
+        "approached": 99,
+        "right_foot_passed": 98,
+        "left_foot_passed": 98,
+        "crossed": 98,
+        "cross_without_loaded_foot_contact": 98,
+        "survived_60": 98,
+        "fell": 5,
+        "contacts": {},
+        "outcomes": {
+          "success": 98,
+          "pre_cross_fall_without_loaded_contact": 2
+        },
+        "adverse_vs_flat": {}
+      },
+      "2cm": {
+        "episodes": 100,
+        "approached": 99,
+        "right_foot_passed": 96,
+        "left_foot_passed": 97,
+        "crossed": 96,
+        "cross_without_loaded_foot_contact": 0,
+        "survived_60": 87,
+        "fell": 20,
+        "contacts": {
+          "foot_other": 17,
+          "foot_top": 99,
+          "toe_entry": 5
+        },
+        "outcomes": {
+          "success": 87,
+          "post_cross_fall_within_60": 9,
+          "pre_cross_fall_with_other_contact": 2,
+          "pre_cross_fall_with_entry_contact": 1,
+          "pre_cross_fall_without_loaded_contact": 1
+        },
+        "adverse_vs_flat": {
+          "post_cross_fall_within_60": 9,
+          "pre_cross_fall_with_other_contact": 1,
+          "pre_cross_fall_with_entry_contact": 1
+        }
+      },
+      "3cm": {
+        "episodes": 100,
+        "approached": 99,
+        "right_foot_passed": 90,
+        "left_foot_passed": 91,
+        "crossed": 87,
+        "cross_without_loaded_foot_contact": 0,
+        "survived_60": 63,
+        "fell": 42,
+        "contacts": {
+          "foot_top": 98,
+          "toe_entry": 20,
+          "foot_other": 16,
+          "foot_entry": 1,
+          "other": 1
+        },
+        "outcomes": {
+          "success": 63,
+          "post_cross_fall_within_60": 24,
+          "pre_cross_fall_with_other_contact": 6,
+          "pre_cross_fall_with_entry_contact": 6,
+          "pre_cross_fall_without_loaded_contact": 1
+        },
+        "adverse_vs_flat": {
+          "post_cross_fall_within_60": 24,
+          "pre_cross_fall_with_other_contact": 5,
+          "pre_cross_fall_with_entry_contact": 6
+        }
+      }
+    },
+    "23": {
+      "flat": {
+        "episodes": 100,
+        "approached": 98,
+        "right_foot_passed": 98,
+        "left_foot_passed": 98,
+        "crossed": 98,
+        "cross_without_loaded_foot_contact": 98,
+        "survived_60": 98,
+        "fell": 5,
+        "contacts": {},
+        "outcomes": {
+          "success": 98,
+          "pre_cross_fall_without_loaded_contact": 2
+        },
+        "adverse_vs_flat": {}
+      },
+      "2cm": {
+        "episodes": 100,
+        "approached": 99,
+        "right_foot_passed": 90,
+        "left_foot_passed": 90,
+        "crossed": 89,
+        "cross_without_loaded_foot_contact": 0,
+        "survived_60": 77,
+        "fell": 25,
+        "contacts": {
+          "foot_other": 18,
+          "foot_top": 97,
+          "toe_entry": 27,
+          "other": 2
+        },
+        "outcomes": {
+          "success": 77,
+          "pre_cross_fall_with_other_contact": 4,
+          "pre_cross_fall_with_entry_contact": 6,
+          "post_cross_fall_within_60": 12,
+          "pre_cross_fall_without_loaded_contact": 1
+        },
+        "adverse_vs_flat": {
+          "pre_cross_fall_with_other_contact": 3,
+          "pre_cross_fall_with_entry_contact": 6,
+          "post_cross_fall_within_60": 12
+        }
+      },
+      "3cm": {
+        "episodes": 100,
+        "approached": 99,
+        "right_foot_passed": 73,
+        "left_foot_passed": 73,
+        "crossed": 68,
+        "cross_without_loaded_foot_contact": 0,
+        "survived_60": 53,
+        "fell": 51,
+        "contacts": {
+          "foot_top": 85,
+          "other": 9,
+          "toe_entry": 38,
+          "foot_other": 3
+        },
+        "outcomes": {
+          "success": 53,
+          "pre_cross_fall_with_entry_contact": 25,
+          "post_cross_fall_within_60": 15,
+          "pre_cross_fall_without_loaded_contact": 1,
+          "pre_cross_fall_with_other_contact": 6
+        },
+        "adverse_vs_flat": {
+          "pre_cross_fall_with_entry_contact": 25,
+          "post_cross_fall_within_60": 15,
+          "pre_cross_fall_with_other_contact": 5
+        }
+      }
+    },
+    "24": {
+      "flat": {
+        "episodes": 100,
+        "approached": 98,
+        "right_foot_passed": 98,
+        "left_foot_passed": 98,
+        "crossed": 98,
+        "cross_without_loaded_foot_contact": 98,
+        "survived_60": 97,
+        "fell": 12,
+        "contacts": {},
+        "outcomes": {
+          "success": 97,
+          "pre_cross_fall_without_loaded_contact": 2,
+          "post_cross_fall_within_60": 1
+        },
+        "adverse_vs_flat": {}
+      },
+      "2cm": {
+        "episodes": 100,
+        "approached": 99,
+        "right_foot_passed": 75,
+        "left_foot_passed": 72,
+        "crossed": 71,
+        "cross_without_loaded_foot_contact": 0,
+        "survived_60": 61,
+        "fell": 47,
+        "contacts": {
+          "toe_entry": 58,
+          "foot_top": 91,
+          "foot_other": 8,
+          "other": 5,
+          "foot_entry": 1
+        },
+        "outcomes": {
+          "success": 61,
+          "pre_cross_fall_with_other_contact": 4,
+          "pre_cross_fall_with_entry_contact": 24,
+          "post_cross_fall_within_60": 10,
+          "pre_cross_fall_without_loaded_contact": 1
+        },
+        "adverse_vs_flat": {
+          "pre_cross_fall_with_other_contact": 3,
+          "pre_cross_fall_with_entry_contact": 23,
+          "post_cross_fall_within_60": 10
+        }
+      },
+      "3cm": {
+        "episodes": 100,
+        "approached": 99,
+        "right_foot_passed": 33,
+        "left_foot_passed": 30,
+        "crossed": 30,
+        "cross_without_loaded_foot_contact": 0,
+        "survived_60": 23,
+        "fell": 77,
+        "contacts": {
+          "toe_entry": 83,
+          "foot_top": 57,
+          "foot_other": 2,
+          "other": 8,
+          "foot_entry": 1
+        },
+        "outcomes": {
+          "success": 23,
+          "pre_cross_fall_with_entry_contact": 67,
+          "post_cross_fall_within_60": 7,
+          "pre_cross_fall_without_loaded_contact": 1,
+          "pre_cross_fall_with_other_contact": 2
+        },
+        "adverse_vs_flat": {
+          "pre_cross_fall_with_entry_contact": 66,
+          "post_cross_fall_within_60": 7,
+          "pre_cross_fall_with_other_contact": 1
+        }
+      }
+    },
+    "25": {
+      "flat": {
+        "episodes": 100,
+        "approached": 100,
+        "right_foot_passed": 100,
+        "left_foot_passed": 100,
+        "crossed": 100,
+        "cross_without_loaded_foot_contact": 100,
+        "survived_60": 100,
+        "fell": 5,
+        "contacts": {},
+        "outcomes": {
+          "success": 100
+        },
+        "adverse_vs_flat": {}
+      },
+      "2cm": {
+        "episodes": 100,
+        "approached": 100,
+        "right_foot_passed": 73,
+        "left_foot_passed": 72,
+        "crossed": 71,
+        "cross_without_loaded_foot_contact": 0,
+        "survived_60": 50,
+        "fell": 53,
+        "contacts": {
+          "toe_entry": 47,
+          "foot_top": 100,
+          "foot_other": 1
+        },
+        "outcomes": {
+          "post_cross_fall_within_60": 21,
+          "success": 50,
+          "pre_cross_fall_with_entry_contact": 28,
+          "pre_cross_fall_with_other_contact": 1
+        },
+        "adverse_vs_flat": {
+          "post_cross_fall_within_60": 21,
+          "pre_cross_fall_with_entry_contact": 28,
+          "pre_cross_fall_with_other_contact": 1
+        }
+      },
+      "3cm": {
+        "episodes": 100,
+        "approached": 100,
+        "right_foot_passed": 21,
+        "left_foot_passed": 21,
+        "crossed": 21,
+        "cross_without_loaded_foot_contact": 0,
+        "survived_60": 16,
+        "fell": 84,
+        "contacts": {
+          "toe_entry": 88,
+          "foot_top": 52
+        },
+        "outcomes": {
+          "pre_cross_fall_with_entry_contact": 79,
+          "success": 16,
+          "post_cross_fall_within_60": 5
+        },
+        "adverse_vs_flat": {
+          "pre_cross_fall_with_entry_contact": 79,
+          "post_cross_fall_within_60": 5
+        }
+      }
+    }
+  }
+}

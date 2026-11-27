@@ -56,3 +56,11 @@ The smoke test exercised three seed-21 triplets. It verified single-box
 geometry, exact approach matching, and that the v14 config leaves shin
 colliders disabled. The full run independently replays those episode seeds.
 Only the full run contributes to the reported counts.
+
+## Results
+
+All 500 triplets completed. `seed_21.json.gz` through `seed_25.json.gz`
+contain the episode records and contact traces. `summary.json` contains the
+pooled and per-seed counts and the bootstrap intervals. `run.txt` records
+the pre-run commit and runtime. The ledger records the scored result and
+the v15 follow-up protocol.

@@ -3486,3 +3486,90 @@ callback still drives them.
 reproduces the previous entry's `return_at_ref` for all ten episodes to 1e-6,
 with v9 now at target 1.0. A regression test builds the v9 evaluation env and
 asserts it reports `target_velocity == 1.0` while the config still holds 0.15.
+
+## 2026-11-27 — v14 paired first-obstacle diagnostic
+
+### Observed
+
+Five v14 final checkpoints, seeds 21–25, each ran 100 stochastic triplets
+with flat, one 2 cm box, and one 3 cm box at the same first-obstacle location.
+All 1,000 obstacle replays matched the flat action, observation, and sampled
+torso state up to the first contact manifold. Replays without a manifold
+matched for the full episode. The protocol was committed as `893a6ac`
+before the full run. Raw traces, per-seed counts, and run provenance are
+retained in [the experiment directory](experiments/v14_first_obstacle_2026-11-27/README.md).
+
+| Condition | Right foot passed | Left foot passed | Both feet and torso crossed | Crossed and survived 60 steps | Full episode falls |
+|---|---:|---:|---:|---:|---:|
+| Flat reference | 492/500 | 492/500 | 492/500 | 491/500 | 38/500 |
+| 2 cm | 420/500 | 418/500 | 413/500 | 343/500 | 185/500 |
+| 3 cm | 284/500 | 288/500 | 273/500 | 194/500 | 318/500 |
+
+Every obstacle crossing involved loaded foot contact by the crossing step.
+Foot passage measures whether the whole foot box got beyond the obstacle.
+The v14 physics has shin colliders disabled, so these trials cannot measure
+shin-strike risk. The transfer suite's 98–100% falls at 3 cm were on a course
+with repeated boxes. The single-box fall rate was 63.6%.
+
+Among pairs where flat crossed and survived 60 steps and the obstacle arm failed
+that criterion, the failure modes were:
+
+| Height | Adverse pairs | Fell before crossing with front-face foot contact | Fell before crossing with other loaded contact | Fell within 60 steps after crossing | Front-face share (95% interval) |
+|---|---:|---:|---:|---:|---:|
+| 2 cm | 148 | 66 | 12 | 70 | 44.6% (36.8–52.6%) |
+| 3 cm | 297 | 201 | 17 | 79 | 67.7% (62.9–72.5%) |
+
+The registered 3 cm hypothesis holds pooled across checkpoints. Its
+front-face share by seed was 25/59, 6/35, 25/45, 66/74, and 79/84. The 2 cm
+contrast is inconclusive. At 3 cm, the median delay from first loaded contact
+to fall in the front-face pre-crossing group was 35 steps (0.58 s). The
+post-crossing group fell a median 27 steps after crossing. Loaded front-face
+contact also occurred in 44 of the 194 successful 3 cm trials.
+
+### Interpretation
+
+The matched trials implicate the obstacle in the fall excess. The contact
+and timing data point to entry and foot placement as the first target at
+3 cm, with the strongest entry failures in seeds 24–25. An entry contact
+can also be survived, and post-crossing loss accounts for 79/297 adverse
+trials. An intervention should therefore be scored on successful passage
+with recovery. The data do not isolate the effect of a front-face strike
+from gait state at the time of contact.
+
+## 2026-11-27 — v15 fixed-height obstacle continuation (pre-registration)
+
+**Hypothesis.** Training on 2.5 cm obstacles improves 3 cm passage with
+recovery on at least four of the five v14 seeds. The 2.5 cm height sits
+between the measured 2 and 3 cm conditions, which yielded 69% and 39%
+single-box passage with 60-step survival.
+
+**Intervention.** Continue each v14 `final_model.zip` for 5M PPO steps
+(seeds 21–25, 24 CPU environments per seed, sequential seed runs,
+`OMP_NUM_THREADS=1 MKL_NUM_THREADS=1`). Copy the v14 config, replacing the
+terrain with the production `obstacles` preset at fixed
+`obstacle_height: 0.025` and changing the experiment name. Use the
+production randomized spacing and fixed box height. Keep the checkpoint's
+normalizer and v14 physics, observations, rewards, and termination.
+Frozen v14 is the practical deployment control. This design measures the
+effect of the continuation as a package.
+
+**Evaluation.** Freeze the evaluator settings before collecting results.
+Evaluate both policies on the same 100 stochastic episode seeds per
+checkpoint and condition. For the primary test, use the single-box 3 cm
+protocol above with fresh paired episode seeds
+`150000 + 1000 * seed + index`. Count crossing followed by 60 steps without
+a fall as success. Report pre-crossing front-face contact failures and
+post-crossing falls using the same definitions. Evaluate repeated 3 cm
+boxes with the production transfer suite as the course-level check. Use
+flat, 180 N training-schedule pushes, and both v14 held-out push conditions
+for retention.
+
+**Decision.** Count a primary win when v15's 95% Wilson success interval
+lies entirely above v14's. The hypothesis holds at 4–5 wins, is refuted at
+0–1, and is otherwise inconclusive. Adopt only if the primary holds, the
+repeated 3 cm fall interval lies entirely below v14's in at least 3/5 seeds,
+and each retention condition passes in at least 4/5 seeds. Retention means
+no more than 10 percentage points of extra falls in each condition and
+flat displacement at least 90% of v14's. If the primary holds and the
+course check fails, use course telemetry to examine repeat exposures before
+adoption. If the primary fails, retain v14. Training has not started.
