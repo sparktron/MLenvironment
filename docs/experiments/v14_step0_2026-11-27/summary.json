@@ -1,0 +1,93 @@
+{
+  "per_seed": {
+    "21": {
+      "episodes": 100,
+      "falls": 54,
+      "before_first": 0,
+      "after_720": 5,
+      "cycle_falls": 49,
+      "lag_at_most_60": 20,
+      "post_push_falls": 54,
+      "toward_push": 10,
+      "cycle_toward_push": 8
+    },
+    "22": {
+      "episodes": 100,
+      "falls": 59,
+      "before_first": 0,
+      "after_720": 3,
+      "cycle_falls": 56,
+      "lag_at_most_60": 33,
+      "post_push_falls": 59,
+      "toward_push": 20,
+      "cycle_toward_push": 18
+    },
+    "23": {
+      "episodes": 100,
+      "falls": 71,
+      "before_first": 2,
+      "after_720": 9,
+      "cycle_falls": 60,
+      "lag_at_most_60": 31,
+      "post_push_falls": 69,
+      "toward_push": 11,
+      "cycle_toward_push": 8
+    },
+    "24": {
+      "episodes": 100,
+      "falls": 81,
+      "before_first": 2,
+      "after_720": 2,
+      "cycle_falls": 77,
+      "lag_at_most_60": 36,
+      "post_push_falls": 79,
+      "toward_push": 25,
+      "cycle_toward_push": 25
+    },
+    "25": {
+      "episodes": 100,
+      "falls": 70,
+      "before_first": 0,
+      "after_720": 0,
+      "cycle_falls": 70,
+      "lag_at_most_60": 20,
+      "post_push_falls": 70,
+      "toward_push": 28,
+      "cycle_toward_push": 28
+    }
+  },
+  "pooled": {
+    "episodes": 500,
+    "falls": 335,
+    "before_first": 4,
+    "after_720": 19,
+    "cycle_falls": 312,
+    "lag_at_most_60": 140,
+    "post_push_falls": 331,
+    "toward_push": 94,
+    "cycle_toward_push": 87
+  },
+  "intervals": {
+    "lag": [
+      0.44871794871794873,
+      0.3928541961338991,
+      0.5050847457627119
+    ],
+    "direction": [
+      0.283987915407855,
+      0.23564954682779457,
+      0.33140029325513165
+    ],
+    "cycle_direction": [
+      0.27884615384615385,
+      0.22903225806451613,
+      0.3300653594771242
+    ],
+    "world_direction": [
+      0.879154078549849,
+      0.8434485546017937,
+      0.9129129129129129
+    ]
+  },
+  "classification": "delayed/cumulative"
+}

@@ -1,6 +1,6 @@
 # Current Status
 
-**Updated:** 2026-11-20 · **Branch:** `master` · **Restructure baseline:** `ae6f09b`
+**Updated:** 2026-11-27 · **Branch:** `master` · **Restructure baseline:** `ae6f09b`
 
 ## Objective
 
@@ -84,7 +84,7 @@ remains unconfirmed. The clearance-reward line is closed. On
 (push-recovery continuation from v9) is pre-registered** in the ledger: Step 0
 fall-timing telemetry on v9, then 5M steps under the transfer-suite push spec,
 scored on 180 N push falls, two held-out push conditions, flat retention, and
-forced-lift tolerance. Training and that repeated-push Step 0 are not run yet.
+forced-lift tolerance. Training is pending.
 
 **Single-push screening completed (2026-11-20):** 4,800 paired trials on five
 v9 seeds, with exact pre-push replay verified. At 180 N, lateral excess falls
@@ -93,9 +93,14 @@ gap reaches 10 points in 3/5 seeds (registered hypothesis holds). Forward
 pushes also show a smaller deficit in 3/5 seeds. No 180 N fall occurs within
 0.5 s; conditional medians are roughly 1–1.3 s. Double-support triggers are
 at least as vulnerable as flight in this exploratory sample. Evidence is
-retained in `docs/experiments/push_diagnostic_2026-11-20/`. Next: the separately
-registered v14 Step 0, 100 episodes per seed under repeated lateral pushes,
-to measure fall timing/direction across production push cycles.
+retained in `docs/experiments/push_diagnostic_2026-11-20/`.
+
+**v14 Step 0 completed (2026-11-27):** 335 falls in 500 v9 episodes under
+repeated 180 N pushes. In complete cycles, 44.9% of falls were within 1 s of
+the last push (95% interval 39.3–50.5%), yielding the registered
+delayed/cumulative classification. Terminal roll sign agreed with the last
+push in 28.4% of post-push falls, while world-axis torso tilt agreed in 87.9%.
+Evidence is in `docs/experiments/v14_step0_2026-11-27/`.
 
 Research decisions the 2026-11-14 review raised and left to the owner: whether
 lateral push recovery is in scope (the robot has no hip roll; v14 assumes yes
@@ -129,7 +134,7 @@ None identified from repository evidence.
 | `ruff check src tests scripts` | Passed locally. |
 | `python scripts/check_repo_policy.py` | Passed locally. |
 | `mypy src --ignore-missing-imports` | Clean; **blocking** in CI since 2026-11-14. |
-| Learning results | Multi-seed evidence recorded through the 2026-11-20 single-push screening; v14 training pending. |
+| Learning results | Multi-seed evidence recorded through v14 Step 0 (2026-11-27); v14 training pending. |
 
 Full evidence breakdown, including why "tests pass" is not "the hypothesis
 held": [`VALIDATION.md`](VALIDATION.md).
