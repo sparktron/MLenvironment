@@ -32,3 +32,18 @@ source .venv/bin/activate
 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python scripts/walker_v14_evaluation.py \
   --seed 21 --episodes 100 --out docs/experiments/v14_push_2026-11-27/seed_21.json
 ```
+
+## Results (2026-11-27)
+
+The five `seed_<s>.json.gz` files are the gzipped outputs of the command above,
+one per seed, run in parallel on single workers. `scores.json` is the output of
+the scorer committed before the results existed:
+
+```bash
+python scripts/walker_v14_score.py --dir docs/experiments/v14_push_2026-11-27 \
+  --out docs/experiments/v14_push_2026-11-27/scores.json
+```
+
+H-push, H-general and H-cost hold (5/5 seeds each); H-balance is refuted (0/5,
+with seed 25 significantly worse). Under the registered rule v14 is adopted as
+the new base. The ledger entry of 2026-11-27 has the table and interpretation.
