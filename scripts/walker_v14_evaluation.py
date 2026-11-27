@@ -1,0 +1,169 @@
+"""Run the registered v14 checkpoint comparison for one seed pair."""
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+import numpy as np
+from stable_baselines3.common.utils import set_random_seed
+from walker_forced_lift import run_dose, summarise
+
+from rl_framework.core.config.config import (
+    DEFAULT_CONFIG_DIR,
+    load_config,
+    to_container,
+)
+from rl_framework.physics.locomotion.analysis import walker_diagnostics as wd
+
+CONFIGS = {
+    "v9": "walker_reward_v9_flight_cost",
+    "v14": "walker_reward_v14_push_continuation",
+}
+
+
+def push_terrain(force, interval, start):
+    return {
+        "preset": "push_recovery",
+        "push_recovery": {
+            "force": force,
+            "interval_steps": interval,
+            "start_step": start,
+            "duration_s": 0.1,
+        },
+    }
+
+
+TERRAINS = {
+    "flat": {"preset": "flat"},
+    "uneven": {"preset": "uneven", "height": 0.025},
+    "obstacles_2cm": {"preset": "obstacles", "obstacle_height": 0.02},
+    "obstacles_3cm": {"preset": "obstacles", "obstacle_height": 0.03},
+    "obstacles_10cm": {"preset": "obstacles", "obstacle_height": 0.10},
+    "push_180": push_terrain(180.0, 120, 60),
+    "push_strong": push_terrain(240.0, 120, 60),
+    "push_timing": push_terrain(180.0, 90, 90),
+}
+
+
+def transfer_rows(env, model, seed, episodes, terrain):
+    env.env_method("set_episode_seed_base", seed)
+    obs = env.reset()
+    rows = []
+    steps, total_reward, first_x, pushes = 0, 0.0, None, []
+    while len(rows) < episodes:
+        action, _ = model.predict(obs, deterministic=False)
+        obs, rewards, done, infos = env.step(action)
+        steps += 1
+        total_reward += float(rewards[0])
+        info = infos[0]
+        x = float(info["x_position"])
+        if first_x is None:
+            first_x = x
+        if info.get("push_applied", False):
+            pushes.append(steps)
+        if not done[0]:
+            continue
+        spec = terrain.get("push_recovery")
+        expected = (
+            list(range(spec["interval_steps"] + 1, steps + 1, spec["interval_steps"]))
+            if spec
+            else []
+        )
+        if pushes != expected:
+            raise RuntimeError(f"Unexpected pushes: {pushes}; expected {expected}")
+        rows.append(
+            {
+                "episode_seed": seed + len(rows),
+                "steps": steps,
+                "return": total_reward,
+                "fell": info["termination_reason"] != "time_limit",
+                "forward_displacement": x - first_x,
+                "push_steps": pushes,
+            }
+        )
+        steps, total_reward, first_x, pushes = 0, 0.0, None, []
+    return rows
+
+
+def transfer_summary(rows):
+    falls = sum(row["fell"] for row in rows)
+    lags = [row["steps"] - step for row in rows for step in row["push_steps"]]
+    return {
+        "falls": falls,
+        "fall_ci95": list(wd.wilson_interval(falls, len(rows))),
+        **{
+            key: float(np.mean([row[key] for row in rows]))
+            for key in ("steps", "return", "forward_displacement")
+        },
+        "push_count": len(lags),
+        "push_survival_counts": {
+            str(window): sum(lag >= window for lag in lags) for window in (30, 60, 120)
+        },
+    }
+
+
+def evaluate(config_name, seed, episodes):
+    cfg = to_container(load_config(config_name, str(DEFAULT_CONFIG_DIR)))
+    cfg["seed"] = cfg["environment"]["seed"] = seed
+    cfg.setdefault("evaluation", {})["workers"] = 1
+    path = Path("outputs") / config_name / f"seed_{seed}/checkpoints/final_model.zip"
+    model = wd._model_class(cfg).load(str(path), device="cpu")
+    result = {
+        "config": config_name,
+        "checkpoint_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+        "normalizer_sha256": hashlib.sha256(
+            path.with_name("final_model_vecnormalize.pkl").read_bytes()
+        ).hexdigest(),
+        "transfer": {},
+        "forced_lift": {},
+    }
+    for name, terrain in TERRAINS.items():
+        cfg["environment"]["terrain"] = terrain
+        set_random_seed(seed, using_cuda=False)
+        env = wd._evaluation_env(cfg, path, 1)
+        try:
+            rows = transfer_rows(env, model, seed, episodes, terrain)
+        finally:
+            env.close()
+        result["transfer"][name] = {"rows": rows, "summary": transfer_summary(rows)}
+        print(config_name, seed, name, "done", flush=True)
+    cfg["environment"]["terrain"] = TERRAINS["flat"]
+    env = wd._evaluation_env(cfg, path, 1)
+    try:
+        base = None
+        for dose in (0.0, 0.4):
+            set_random_seed(seed, using_cuda=False)
+            rows = run_dose(model, env, seed, episodes, dose, pulse_steps=8)
+            base = rows if base is None else base
+            result["forced_lift"][str(dose)] = {
+                "rows": rows,
+                "summary": summarise(rows, base),
+            }
+    finally:
+        env.close()
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--seed", required=True, type=int, choices=range(21, 26))
+    parser.add_argument("--episodes", type=int, default=100)
+    parser.add_argument("--out", required=True, type=Path)
+    args = parser.parse_args()
+    if args.episodes < 1:
+        parser.error("--episodes must be positive")
+    result = {
+        "seed": args.seed,
+        "episodes_per_condition": args.episodes,
+        "terrains": TERRAINS,
+        "policies": {
+            key: evaluate(cfg, args.seed, args.episodes) for key, cfg in CONFIGS.items()
+        },
+    }
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(result, indent=2) + "\n")
+
+
+if __name__ == "__main__":
+    main()
