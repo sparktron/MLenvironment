@@ -3290,3 +3290,69 @@ Not controlled: episode-seed overlap with training; the copied 5M budget;
 stochastic actions on a single worker, not the historical parallel transfer
 run, so v9 numbers here differ slightly from the 2026-11-18 report (push
 57–78% here vs 49–75% there).
+
+## 2026-11-27 — Where v14's Flat Return Went (per-component telemetry)
+
+**Question.** v14 is adopted, but its flat return is 3–14% below v9 in 5/5
+seeds while flat falls and displacement held. Which reward terms carry the
+drop? Telemetry only; no hypothesis was registered, but the reading rule was
+fixed in the script before the full run (`afc615e`): a term is a **consistent
+contributor** if its v14 − v9 episode-total interval (95% bootstrap, episodes
+resampled independently per policy) lies entirely below 0 in ≥4/5 seeds.
+
+**Method.** `scripts/walker_flat_reward_decomposition.py` replays the
+registered evaluation's flat condition (100 stochastic episodes, same episode
+seeds and action-RNG seeding). The reward is an exact sum of named terms, and
+every step's term sum matched its reward to float32 precision. All ten
+policy-seed mean returns reproduce the registered evaluation exactly. Raw
+records are in [the experiment directory](experiments/v14_flat_reward_2026-11-27/README.md).
+
+**Per seed, v14 − v9 mean episode total** (\* = interval entirely below 0):
+
+| Seed | Return | Velocity | Phase contact | Flight | Bilateral clearance | Orientation | Action rate | Gait symmetry | Action | Touchdown rate |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 21 | −189 | −80.1\* | −64.4\* | −16.5\* | +1.0 | −12.6\* | −1.9\* | −0.5 | −1.5\* | −1.3\* |
+| 22 | −75 | −44.0\* | −12.1 | −5.8 | −4.1 | +0.9 | −2.0\* | −2.4\* | −2.9\* | −1.4\* |
+| 23 | −146 | −59.9\* | −21.0 | −21.5\* | −13.8\* | −3.3\* | −7.1\* | −15.9\* | −1.4\* | −1.6\* |
+| 24 | −157 | −60.8\* | −26.3 | −25.0\* | −30.8\* | −1.5\* | −10.3\* | +0.2 | −1.1\* | −2.1\* |
+| 25 | −42 | −5.8 | +14.4 | −20.6\* | −1.5 | −14.3\* | −4.3\* | −3.0\* | −2.6\* | −0.6\* |
+| **Share of pooled drop (−609)** | | **41%** | 18% | **15%** | 8% | **5%** | **4%** | 4% | **2%** | **1%** |
+
+Consistent contributors (bold share): velocity 4/5, flight 4/5, orientation
+4/5, action rate 5/5, action 5/5, touchdown rate 5/5 — together 68% of the
+pooled drop. Not consistent: phase contact (18%, but 1/5; seed 21 alone gives
+−64), bilateral clearance (8%, 2/5), gait symmetry (4%, 3/5), phase double
+support (2%, 2/5). Alive, fall and stance slip are below 0.5% each. No term
+offsets the drop.
+
+**Velocity, split.** The term pays `clip(v_x, 0, 1 m/s)` per step, so an
+episode's velocity total cannot exceed about 60 × forward displacement; speed
+above 1 m/s or below 0 is unpaid. The ratio of velocity total to that bound
+fell in 5/5 seeds (v9 0.957–0.998, v14 0.922–0.947). Splitting the −251
+pooled velocity loss:
+
+- **−149 from more clipping** (negative in 5/5 seeds, −17 to −42): v14's forward
+  speed varies more, so more of it falls outside [0, 1] m/s. Which side was
+  not recorded.
+- **−102 from less displacement** (4/5 seeds; seed 25 walks 0.6 m further).
+  Seed 21's −63 is largely its extra falls (episodes 788 → 742 steps).
+
+**Gait, from the env's episode summary** (+/\* = interval above/below 0):
+
+- Flight fraction up in 5/5 seeds (0.17–0.20 → 0.19–0.24).
+- Squared action norm per step up in 5/5, by 10–23% (0.73–0.84 → 0.81–1.03).
+- Progress per alternating touchdown down in 4/5 (0.26–0.28 → 0.24–0.28 m),
+  while the alternating-touchdown rate is unchanged except in seed 24 (−2%).
+- Mean absolute tilt up in seed 21 only.
+
+**Reading.** v14's flat gait is more vigorous and less even: larger actions,
+more flight, shorter progress per step, and a forward speed that swings
+further from the 1 m/s cap. Two thirds of the lost return comes from small,
+consistent charges for exactly that: wasted speed, flight, action size and
+action rate, orientation, touchdown rate. The rest is seed-specific (seed 21's
+phase-contact loss and falls; seeds 23–24's clearance). That a push-trained
+policy keeps a more energetic gait on flat fits a robustness-for-economy
+trade, but this telemetry is observational: it shows where the reward went,
+not that push training caused that gait for that reason. Not measured: per-step
+velocity (which side of the clip), and whether the cost shrinks with further
+flat training.

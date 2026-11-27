@@ -110,7 +110,11 @@ H-balance was refuted: forced-lift falls at dose 0.4 improved in 0/5 seeds, and
 seed 25 got significantly worse. Flat return fell 3–14% in all seeds (not
 scored). 3 cm and 10 cm obstacles remain at 98–100% falls. The pre-registration
 names no follow-up for this outcome, so **the next target is the owner's
-call**. Checkpoints are in
+call**. Per-component telemetry (2026-11-27) traced the flat return drop: 68%
+comes from small charges that are consistent across seeds. Velocity is 41% of
+the drop, more of it from speed clipped outside 0–1 m/s (5/5 seeds) than from
+lost distance. The rest is flight, orientation, action rate, action size and
+touchdown rate. v14's flat gait uses 10–23% larger actions and more flight. Checkpoints are in
 `outputs/walker_reward_v14_push_continuation/seed_<s>/checkpoints/final_model.zip`;
 evidence is in `docs/experiments/v14_push_2026-11-27/`.
 
