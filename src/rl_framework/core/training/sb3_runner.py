@@ -22,7 +22,7 @@ from stable_baselines3.common.vec_env import (
     VecNormalize,
 )
 
-from rl_framework.core.registry import get_task, make_env, registered_tasks
+from rl_framework.core.registry import evaluation_env_config, get_task, make_env, registered_tasks
 from rl_framework.core.training.callbacks.curriculum_callback import CurriculumCallback
 from rl_framework.core.training.evaluation_workers import (
     make_seeded_vec_env,
@@ -382,7 +382,9 @@ def build_callbacks(cfg, paths, spec, num_envs, algorithm_name, normalize,
     best_model_cfg = cfg.get("evaluation", {}).get("best_model", {})
     if best_model_cfg.get("enabled", False):
         best_model_path = paths.checkpoints_dir / "best_model"
-        eval_env_cfg = _worker_env_config(env_cfg, -1, render_env_index)
+        eval_env_cfg = evaluation_env_config(
+            _worker_env_config(env_cfg, -1, render_env_index), train_cfg
+        )
         best_eval_episodes = int(best_model_cfg.get("episodes", 5))
         best_eval_workers = resolve_evaluation_workers(
             {

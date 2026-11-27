@@ -285,10 +285,10 @@ def _render_replay(
     from stable_baselines3 import PPO
     from stable_baselines3.common.vec_env import DummyVecEnv, VecEnv, VecNormalize
 
-    from rl_framework.core.registry import make_env
+    from rl_framework.core.registry import evaluation_env_config, make_env
     from rl_framework.core.utils.checkpoint import find_vecnormalize_path_for_model
 
-    env_cfg = cfg["environment"]
+    env_cfg = dict(evaluation_env_config(cfg["environment"], cfg.get("training", {})))
     env_cfg["render_mode"] = "rgb_array"
     env = make_env(env_cfg["type"], env_cfg)
     from rl_framework.core.utils.logging_utils import create_experiment_paths

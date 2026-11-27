@@ -8,6 +8,11 @@ def _train_callbacks(cfg, paths, slot):
     return train_callbacks(cfg, paths, slot)
 
 
+def _evaluation_env_config(env_cfg, training_cfg):
+    from .velocity_target_ramp_callback import ramp_end_env_config
+    return ramp_end_env_config(env_cfg, training_cfg)
+
+
 def _studies():
     from .analysis.quality_study import study_specs
     return study_specs()
@@ -16,6 +21,7 @@ def _studies():
 register_task(TaskSpec(
     studies=_studies, name="walker_bullet", make_env=WalkerBulletEnv, validate_config=validate_config, gui_schema=gui_schema,
     train_callbacks=_train_callbacks,
+    evaluation_env_config=_evaluation_env_config,
     live_params=LIVE_PARAMS,
     capabilities=frozenset({"off_policy", "best_model_eval", "velocity_target_ramp"}),
 ))

@@ -18,6 +18,9 @@ class TaskSpec:
     build_train_vec_env: Callable[..., Any] | None = None
     build_eval_vec_env: Callable[..., Any] | None = None
     evaluate_rollouts: Callable[..., Any] | None = None
+    # (env_cfg, training_cfg) -> env_cfg a trained policy is scored under, for
+    # tasks whose training schedule moves env parameters away from the YAML.
+    evaluation_env_config: Callable[..., Any] | None = None
     train_callbacks: Callable[..., Any] | None = None
     studies: Callable[..., Any] | None = None
     capabilities: frozenset[str] = frozenset()
@@ -55,3 +58,11 @@ def get_task(name: str) -> TaskSpec:
 
 def make_env(env_type: str, cfg: dict[str, Any]) -> Any:
     return get_task(env_type).make_env(cfg)
+
+
+def evaluation_env_config(
+    env_cfg: dict[str, Any], training_cfg: dict[str, Any] | None
+) -> dict[str, Any]:
+    """Return the env config a trained policy should be scored under."""
+    hook = get_task(env_cfg["type"]).evaluation_env_config
+    return env_cfg if hook is None else hook(env_cfg, training_cfg or {})
