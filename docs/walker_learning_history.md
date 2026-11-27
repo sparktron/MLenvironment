@@ -3356,3 +3356,100 @@ trade, but this telemetry is observational: it shows where the reward went,
 not that push training caused that gait for that reason. Not measured: per-step
 velocity (which side of the clip), and whether the cost shrinks with further
 flat training.
+
+## 2026-11-27 — v14's Flat Velocity Loss Split: Overspeed vs Backward (and a v9 scoring artefact)
+
+**Question.** The previous entry attributed −149 of v14's −251 flat velocity
+loss to "more clipping" outside [0, 1] m/s without knowing which side. How much
+is overspeed (> 1 m/s) and how much is backward motion? Telemetry only. The
+reading rule was committed with the script before the full run (`ca90453`):
+**overspeed-driven** if the v14 − v9 overspeed interval lies above 0 in ≥4/5
+seeds and the pooled overspeed delta is ≥0.8 × the pooled clip-loss delta; **no
+extra clip loss at 1 m/s** if the pooled clip-loss delta is ≤0.
+
+**Measurement defect found first.** The evaluation env (`walker_diagnostics._evaluation_env`)
+builds the reward from the YAML, so v9 is scored at its *initial* ramp target
+of 0.15 m/s, not the 1.0 m/s its `velocity_target_ramp` ended training at. v14
+pins 1.0. Below 1 m/s, v9 is therefore paid a full 1.0 per step for any speed
+≥ 0.15 m/s. The target enters only `info` and the velocity term, never the
+observation, so the rollouts are identical either way. Falls, displacement and
+gait metrics, and therefore the H-cost verdict and v14's adoption, are
+unaffected. Every *return* comparison against v9 made through this tooling is
+not like-for-like: the registered v14 flat returns, and the velocity share in
+the previous entry. The same applies to any config whose ramp start differs
+from its end (v2–v10 family, `walker_low_velocity_candidate`). This entry
+rescores both policies exactly at the common 1 m/s target from logged speeds.
+
+**Method.** `scripts/walker_flat_reward_decomposition.py` replays the registered
+flat condition and logs each step's `lin_vel_x` (100 stochastic episodes per
+policy and seed). At every step it checks that the velocity term equals
+clip(v, 0, t) / t at the configured t; that held to 1e-9. All ten mean returns
+reproduce the registered evaluation exactly. At t = 1 m/s, per episode,
+Σclip(v) = Σv − O + B, with O = Σmax(v − 1, 0) and B = Σmax(−v, 0).
+Overspeed lowers the paid total. Backward motion *raises* it relative to Σv:
+negative speed is paid 0, not charged. Raw records and per-step speeds are in
+[the experiment directory](experiments/v14_flat_velocity_2026-11-27/README.md).
+
+**Per seed, v14 − v9 mean per episode** (speeds in m/s × steps; \* = interval
+below 0, + = above 0). "v9 artefact" is v9's velocity term at 0.15 minus at 1.0:
+
+| Seed | Return as evaluated | Return at 1 m/s | Velocity term at 1 m/s | Σv | Overspeed O | Backward B | Clip loss O − B | v9 artefact |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 21 | −189\* | −159\* | −49.8\* | −63.0\* | −13.1\* | +0.11+ | −13.2\* | 30.3 |
+| 22 | −75\* | −43 | −12.2 | −17.0 | −4.6\* | +0.15+ | −4.8\* | 31.8 |
+| 23 | −146\* | −97\* | −10.1 | −19.1 | −9.6\* | −0.63\* | −9.0\* | 49.9 |
+| 24 | −157\* | −117\* | −20.7 | −39.0 | −18.3\* | +0.02+ | −18.3\* | 40.0 |
+| 25 | −42 | −8 | +27.8+ | +35.9+ | +8.1+ | −0.06\* | +8.2+ | 33.6 |
+| **Pooled** | **−610** | **−424** | **−65** | **−102** | **−37.5** | **−0.4** | **−37.1** | **186** |
+
+**Result: no extra clip loss at 1 m/s** (pooled clip-loss delta −37). The
+overspeed interval lies above 0 in 1/5 seeds (25).
+
+- **Backward motion is negligible for both policies:** at most 0.8 speed-steps
+  per episode, which is at most 0.014 m of lost displacement. Its deltas
+  exclude 0 but are under 1 unit in every seed.
+- **Overspeed is large but v14 has less of it.** Both policies spend about half
+  to two thirds of steps above 1 m/s: v9 53–69%, v14 47–67%. The excess
+  averages 0.069–0.089 m/s per step for v9 and 0.055–0.084 for v14. v14's
+  overspeed is lower in 4/5 seeds (−4.6 to −18.3); only seed 25, which also
+  walks further, overspeeds more. Mean speed is v9 0.99–1.04 and v14
+  0.97–1.03 m/s.
+- **Speed variability is unchanged.** The per-episode speed std is 0.17–0.20
+  m/s, and no seed's v14 − v9 interval excludes 0. The previous entry's
+  reading that "v14's forward speed varies more" and "swings further from the
+  1 m/s cap" is **refuted**.
+- **The −149 "more clipping" was the v9 scoring artefact**, with a little
+  more. It reconciles exactly: −149 = −186 (artefact) + 37 (v14's lower clip
+  loss) − 0.4 (sampling residual). The −102 displacement part stands (it is
+  −102 in Σv).
+
+**Corrected flat return gap (common 1 m/s target).** v14 − v9 is −8 to −159
+per episode: 0.6–12.0% of v9's return, not 3–14%. It is significant in 3/5
+seeds (21, 23, 24), not 5/5. Shares of the pooled −424, with the number of
+seeds whose interval lies below 0:
+
+| Term | Share | Seeds below 0 |
+|---|---:|---:|
+| Phase contact | 26% | 1/5 |
+| Flight | 21% | 4/5 |
+| Velocity (at 1 m/s) | 15% | 1/5 |
+| Bilateral clearance | 12% | 2/5 |
+| Orientation | 7% | 4/5 |
+| Action rate | 6% | 5/5 |
+| Gait symmetry | 5% | 3/5 |
+| Phase double support | 3% | 2/5 |
+| Action | 2% | 5/5 |
+| Touchdown rate | 2% | 5/5 |
+
+Consistent contributors (≥4/5) are flight, orientation, action rate, action and
+touchdown rate: **38%** of the corrected gap, not 68%. Velocity drops out as a
+consistent contributor. Its remaining loss is lower distance, concentrated in
+seed 21's extra falls (788 → 742 steps).
+
+**Reading.** v14's flat cost is smaller than reported. What survives is
+seed-specific (seed 21's phase contact and falls, seeds 23–24's clearance)
+plus small consistent charges for flight, orientation and action effort. The
+gait-summary findings (more flight, 10–23% larger actions, shorter progress
+per touchdown) are unaffected. The "wasted speed" story is not supported: v14
+runs, if anything, closer to the 1 m/s cap. Observational, as before. Not
+done: the evaluation tooling still scores ramped configs at the ramp start.
