@@ -25,8 +25,12 @@ Velocity extension (added 2026-11-27, reading rule fixed before its run). Every
 step's lin_vel_x is logged (``--velocity-npz``) and the velocity term is checked
 every step against clip(v, 0, t) / t at the env's configured target t.
 
-The evaluation env takes t from the YAML, so v9 is scored at its *initial* ramp
-target t = 0.15 m/s, not the 1.0 m/s its ramp ended at; v14 pins t = 1.0. The
+Before the 2026-11-27 fix, the evaluation env took t from the YAML, so v9 was
+scored at its *initial* ramp target t = 0.15 m/s, not the 1.0 m/s its ramp
+ended at; v14 pins t = 1.0. The env now scores ramped configs at the ramp end,
+so re-running this reproduces the registered v14 returns but not the
+registered (pre-fix) v9 returns: ``check.matches`` is then false for v9, and
+v9's return equals the recorded ``return_at_ref``. The
 target enters only ``info`` and the velocity term, never the observation, so
 the rollouts do not depend on it and both policies are rescored exactly at the
 common reference t = 1 m/s from the logged speeds. Per episode at t = 1:
@@ -65,6 +69,7 @@ from rl_framework.core.config.config import (
     load_config,
     to_container,
 )
+from rl_framework.core.registry import evaluation_env_config
 from rl_framework.physics.locomotion.analysis import walker_diagnostics as wd
 
 CONFIGS = {
@@ -114,7 +119,8 @@ def run_policy(config_name, seed, episodes):
     cfg.setdefault("evaluation", {})["workers"] = 1
     cfg["environment"]["terrain"] = {"preset": "flat"}
     path = Path("outputs") / config_name / f"seed_{seed}/checkpoints/final_model.zip"
-    reward_cfg = cfg["environment"]["reward"]
+    scored = evaluation_env_config(cfg["environment"], cfg.get("training", {}))
+    reward_cfg = scored["reward"]
     target = float(reward_cfg["target_velocity"])
     if reward_cfg.get("velocity_mode") != "clipped_linear" or (
         float(reward_cfg["forward_velocity_weight"]) != 1.0

@@ -115,8 +115,10 @@ this outcome, so **the next target is the owner's call**.
 **Return-scoring artefact (found 2026-11-27).** The evaluation env scores v9,
 and every config whose `velocity_target_ramp` start differs from its end, at
 the ramp's *start* target (v9: 0.15 m/s, not 1.0). Falls, displacement and gait
-metrics are unaffected; return comparisons are not like-for-like. The tooling
-is not fixed yet. Rescored at a common 1 m/s target, v14's flat return is
+metrics are unaffected; return comparisons are not like-for-like. **Fixed the
+same day:** every walker evaluation path now scores ramped configs at the
+ramp's end target (`TaskSpec.evaluation_env_config`), so returns recorded
+before the fix for ramped configs are not comparable with later ones. Rescored at a common 1 m/s target, v14's flat return is
 0.6–12% below v9's, which is significant in 3/5 seeds. Per-step velocity
 telemetry shows that backward motion is negligible. v14 overspeeds *less* than
 v9 in 4/5 seeds, so the earlier "speed clipped outside 0–1 m/s" share was
@@ -158,7 +160,7 @@ None identified from repository evidence.
 | `ruff check src tests scripts` | Passed locally. |
 | `python scripts/check_repo_policy.py` | Passed locally. |
 | `mypy src --ignore-missing-imports` | Clean; **blocking** in CI since 2026-11-14. |
-| Learning results | Multi-seed evidence recorded through the v14 result (2026-11-27): adopted, H-balance refuted. Return comparisons against ramped configs (v9 and earlier) are mis-scored by the evaluation tooling; falls and displacement are not. |
+| Learning results | Multi-seed evidence recorded through the v14 result (2026-11-27): adopted, H-balance refuted. Returns recorded before 2026-11-27 for ramped configs (v9 and earlier) were scored at the ramp start; the evaluation tooling now uses the ramp end. Falls and displacement were never affected. |
 
 Full evidence breakdown, including why "tests pass" is not "the hypothesis
 held": [`VALIDATION.md`](VALIDATION.md).

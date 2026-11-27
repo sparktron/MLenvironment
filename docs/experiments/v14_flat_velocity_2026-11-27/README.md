@@ -17,6 +17,10 @@ python scripts/walker_flat_reward_decomposition.py \
 ```
 
 Script at `ca90453`; reading rule in its docstring, committed before the run.
+Later the same day the evaluation env was fixed to score ramped configs at the ramp
+end. Running the current script scores v9 at 1.0 m/s, so `term_as_evaluated`
+and the return reproduce these files' `return_at_ref` rather than the registered
+v9 returns. Check out `ca90453` to reproduce the files byte for byte.
 Checkpoints are `outputs/<config>/seed_<s>/checkpoints/final_model.zip` (gitignored).
 
 ## Files
