@@ -84,7 +84,7 @@ remains unconfirmed. The clearance-reward line is closed. On
 (push-recovery continuation from v9) is pre-registered** in the ledger: Step 0
 fall-timing telemetry on v9, then 5M steps under the transfer-suite push spec,
 scored on 180 N push falls, two held-out push conditions, flat retention, and
-forced-lift tolerance. Training is pending.
+forced-lift tolerance. It has now been run and scored (below).
 
 **Single-push screening completed (2026-11-20):** 4,800 paired trials on five
 v9 seeds, with exact pre-push replay verified. At 180 N, lateral excess falls
@@ -101,6 +101,18 @@ the last push (95% interval 39.3–50.5%), yielding the registered
 delayed/cumulative classification. Terminal roll sign agreed with the last
 push in 28.4% of post-push falls, while world-axis torso tilt agreed in 87.9%.
 Evidence is in `docs/experiments/v14_step0_2026-11-27/`.
+
+**v14 result (2026-11-27): adopted as the new walker base.** 180 N push falls
+fell in 5/5 seeds (pooled 336 → 131 of 500), and both held-out conditions
+improved in 5/5 (240 N: 475 → 325; 90-step schedule: 395 → 174). Flat falls
+(31 → 34) and displacement (−7.6% to +4.6%) stayed within the retention bounds.
+H-balance was refuted: forced-lift falls at dose 0.4 improved in 0/5 seeds, and
+seed 25 got significantly worse. Flat return fell 3–14% in all seeds (not
+scored). 3 cm and 10 cm obstacles remain at 98–100% falls. The pre-registration
+names no follow-up for this outcome, so **the next target is the owner's
+call**. Checkpoints are in
+`outputs/walker_reward_v14_push_continuation/seed_<s>/checkpoints/final_model.zip`;
+evidence is in `docs/experiments/v14_push_2026-11-27/`.
 
 Research decisions the 2026-11-14 review raised and left to the owner: whether
 lateral push recovery is in scope (the robot has no hip roll; v14 assumes yes
@@ -134,7 +146,7 @@ None identified from repository evidence.
 | `ruff check src tests scripts` | Passed locally. |
 | `python scripts/check_repo_policy.py` | Passed locally. |
 | `mypy src --ignore-missing-imports` | Clean; **blocking** in CI since 2026-11-14. |
-| Learning results | Multi-seed evidence recorded through v14 Step 0 (2026-11-27); v14 training pending. |
+| Learning results | Multi-seed evidence recorded through the v14 result (2026-11-27): adopted, H-balance refuted. |
 
 Full evidence breakdown, including why "tests pass" is not "the hypothesis
 held": [`VALIDATION.md`](VALIDATION.md).
