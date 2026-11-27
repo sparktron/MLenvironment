@@ -3212,3 +3212,81 @@ cannot distinguish the delayed effect of a single push from accumulation over
 multiple cycles. The world-axis result indicates that a late fall can still
 be aligned with the last push. The separately registered v14 training and
 evaluation criteria remain applicable. This run completed telemetry only.
+
+## 2026-11-27 — v14 Push-Recovery Continuation: Result (adopt; H-balance refuted)
+
+**Run.** Training followed the 2026-11-20 pre-registration unchanged (provenance
+in [`training_launch.txt`](experiments/v14_push_2026-11-27/training_launch.txt)):
+5M steps from each v9 `final_model.zip`, seeds 21–25, 24 envs, sequential.
+Evaluation used `scripts/walker_v14_evaluation.py` (`8f38285`, committed before
+the full run). The scorer `scripts/walker_v14_score.py` (`dcf4691`) was committed
+before any result existed. It reads "flat falls within 10 points of v9"
+one-sided: v14 may fall less, but no more than 10 points more. 100 stochastic
+episodes per policy, seed and condition, v9 and v14 on the same episode seeds.
+Raw episode records and per-seed scores are in
+[the experiment directory](experiments/v14_push_2026-11-27/README.md).
+"Improves" means v14's Wilson 95% fall interval lies entirely below v9's (\*).
+
+| Seed | Push 180 N | P-strong 240 N | P-timing 90-step | Flat | Flat displacement (m) | Forced lift 0.4 |
+|---|---:|---:|---:|---:|---:|---:|
+| 21 | 57 → 26\* | 89 → 59\* | 69 → 36\* | 4 → 12 | 13.62 → 12.58 | 28 → 17 |
+| 22 | 67 → 27\* | 97 → 67\* | 70 → 35\* | 5 → 5 | 13.51 → 13.22 | 25 → 15 |
+| 23 | 61 → 21\* | 97 → 68\* | 83 → 26\* | 6 → 6 | 12.97 → 12.64 | 29 → 22 |
+| 24 | 73 → 29\* | 96 → 64\* | 90 → 41\* | 10 → 8 | 12.98 → 12.33 | 48 → 41 |
+| 25 | 78 → 28\* | 96 → 67\* | 83 → 36\* | 6 → 3 | 13.02 → 13.62 | 25 → **44** |
+| **Pooled** | **336 → 131** | **475 → 325** | **395 → 174** | **31 → 34** | | **155 → 139** |
+
+**Registered verdicts.**
+
+- **H-push holds, 5/5.** 180 N push falls drop by 31–50 points in every seed.
+- **H-general holds, 5/5 on both held-out conditions.** 240 N falls drop 29–32
+  points and the 90-step schedule 33–57 points. The policy did not just learn
+  the trained schedule; it tolerates a stronger push and a different timing it
+  never trained on.
+- **H-cost holds.** Flat falls are within 10 points in 5/5 seeds (the largest
+  rise, seed 21's 4 → 12, has overlapping intervals). Flat displacement is
+  within 10% in 5/5 (−7.6% to +4.6%).
+- **H-balance refuted, 0/5.** Forced-lift falls at dose 0.4 do not improve
+  under the registered test in any seed. Four seeds fall numerically less
+  (7–11 points) with overlapping intervals. Seed 25 is significantly **worse**
+  (25 → 44; intervals 17.5–34.3% vs 34.7–53.8%). Push training did not buy
+  tolerance of a swing-leg perturbation.
+
+**Decision (registered rule): adopt v14 as the new base.** H-push holds and
+H-cost is not refuted. H-general holds, so the schedule-fitting branch (a
+randomised schedule next) is not triggered. H-balance is refuted, so the
+"obstacle curriculum on v14" branch, which required H-push and H-balance, is
+not triggered either. The pre-registration names no follow-up for this
+outcome; the next target is open.
+
+**Reported, not scored.**
+
+- **Flat return fell in 5/5 seeds:** 1356 → 1166, 1383 → 1309, 1360 → 1213,
+  1303 → 1145, 1348 → 1306 (−3% to −14%). Displacement and falls held, so the
+  loss is in other reward terms; which ones was not measured. This is the cost
+  H-cost was not designed to see.
+- **Uneven (2.5 cm):** 301 → 226 pooled; improves in 2/5 (seeds 22, 23: 52 → 22,
+  73 → 26), not in the others (seed 21 68 vs 61).
+- **Obstacles:** 2 cm improves in 2/5 (22: 98 → 73, 23: 98 → 80); 3 cm and
+  10 cm stay at 98–100% for both policies.
+- **Per-push survival at 180 N, pooled:** 30 steps 1936/1957 (v9) vs 2610/2618
+  (v14); 120 steps 1464/1957 (74.8%) vs 2125/2618 (81.2%). v14 survives longer
+  and so receives more pushes; these rates are conditioned on reaching the
+  push and are not a paired comparison.
+- **Push-episode return and distance:** return up in 5/5 (pooled mean 857 →
+  1069), displacement 9.0 → 11.7 m, because episodes last longer.
+- **Forced-lift clearance at dose 0:** within −4.5 to +1.1 mm of v9; push training
+  does not change natural swing height.
+
+**What this does and does not show.** Training on the perturbation fixed it
+again, as uneven training fixed uneven terrain in v11, and here it also
+generalised to held-out push strength and timing. This was an embodiment
+without hip or ankle roll, so lateral recovery is achievable through stepping
+and yaw. It does not show general balance: the swing-leg perturbation that
+capped clearance on 2026-11-18 is not tolerated better, and one seed is worse.
+Step 0 called the v9 failure delayed/cumulative; v14 was not re-run through
+Step 0, so whether it fixes the delayed or the cumulative part is not known.
+Not controlled: episode-seed overlap with training; the copied 5M budget;
+stochastic actions on a single worker, not the historical parallel transfer
+run, so v9 numbers here differ slightly from the 2026-11-18 report (push
+57–78% here vs 49–75% there).
