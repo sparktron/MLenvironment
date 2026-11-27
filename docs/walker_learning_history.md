@@ -3453,3 +3453,36 @@ gait-summary findings (more flight, 10–23% larger actions, shorter progress
 per touchdown) are unaffected. The "wasted speed" story is not supported: v14
 runs, if anything, closer to the 1 m/s cap. Observational, as before. Not
 done: the evaluation tooling still scores ramped configs at the ramp start.
+
+## 2026-11-27 — Fix: evaluation scores ramped configs at the ramp's end target
+
+The scoring artefact in the previous entry is fixed. A new task hook,
+`TaskSpec.evaluation_env_config(env_cfg, training_cfg)`, maps a config to the
+env its trained policy is scored under. The walker implements it as
+`ramp_end_env_config`: with `training.velocity_target_ramp` set, the reward's
+`target_velocity` is the ramp's `end`, and `velocity_sigma = sigma_fraction ×
+end` when `sigma_fraction` is set. Every walker evaluation path goes through
+it: CLI `eval` (and `multi-seed`), the best-model eval env during training,
+`walker_diagnostics._evaluation_env` (all analysis scripts), fall-telemetry
+rendering and `render-replay`. Training envs are untouched, since the ramp
+callback still drives them.
+
+**Consequences.**
+- Rollouts are unchanged, because the target is not in the observation. Falls,
+  displacement and gait metrics from earlier runs stay valid.
+- **Returns change** for ramped configs (v2–v10 family,
+  `walker_low_velocity_candidate`). Earlier recorded returns for them were
+  scored at the ramp start and are not comparable with returns produced from
+  now on.
+- Re-running the registered v14 evaluation reproduces its v14 numbers and its
+  falls, but not its v9 returns.
+- Best-model selection for future ramped runs now compares every evaluation at
+  the final target. Before, it compared them at the start target while the
+  training target moved.
+- The fix assumes the run finished the ramp. A checkpoint taken mid-ramp is
+  scored at the end target, not the one it was trained at.
+
+**Check.** Replaying v9 and v14 seed 21 on flat through the fixed env
+reproduces the previous entry's `return_at_ref` for all ten episodes to 1e-6,
+with v9 now at target 1.0. A regression test builds the v9 evaluation env and
+asserts it reports `target_velocity == 1.0` while the config still holds 0.15.
