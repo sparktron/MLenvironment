@@ -7,6 +7,7 @@ but no more than 10 percentage points more.
 """
 
 import argparse
+import gzip
 import json
 from pathlib import Path
 
@@ -98,14 +99,20 @@ def score(results):
     return {"hypotheses": hypotheses, "per_seed": per_seed}
 
 
+def load(directory, seed):
+    path = directory / f"seed_{seed}.json"
+    if path.exists():
+        return json.loads(path.read_text())
+    with gzip.open(path.with_suffix(".json.gz"), "rt") as handle:
+        return json.load(handle)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dir", type=Path, required=True)
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
-    results = {
-        str(s): json.loads((args.dir / f"seed_{s}.json").read_text()) for s in SEEDS
-    }
+    results = {str(s): load(args.dir, s) for s in SEEDS}
     scored = score(results)
     text = json.dumps(scored, indent=2) + "\n"
     if args.out:
