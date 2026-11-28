@@ -19,7 +19,12 @@ from rl_framework.physics.locomotion.analysis import walker_diagnostics as wd
 CONFIGS = {
     "v9": "walker_reward_v9_flight_cost",
     "v14": "walker_reward_v14_push_continuation",
+    # Not part of the registered comparison; evaluated on the same conditions
+    # for the 2026-11-27 ramp-end rescore (from-scratch retrains).
+    "v10": "walker_reward_v10_stance_duty",
+    "lowvel": "walker_low_velocity_candidate",
 }
+REGISTERED_POLICIES = ("v9", "v14")
 
 
 def push_terrain(force, interval, start):
@@ -150,15 +155,24 @@ def main():
     parser.add_argument("--seed", required=True, type=int, choices=range(21, 26))
     parser.add_argument("--episodes", type=int, default=100)
     parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument(
+        "--policies",
+        default=",".join(REGISTERED_POLICIES),
+        help="Comma-separated policies to run (default: the registered v9,v14).",
+    )
     args = parser.parse_args()
     if args.episodes < 1:
         parser.error("--episodes must be positive")
+    policies = [key.strip() for key in args.policies.split(",") if key.strip()]
+    unknown = sorted(set(policies) - set(CONFIGS))
+    if unknown or not policies:
+        parser.error(f"--policies must name some of {sorted(CONFIGS)}; got {unknown}")
     result = {
         "seed": args.seed,
         "episodes_per_condition": args.episodes,
         "terrains": TERRAINS,
         "policies": {
-            key: evaluate(cfg, args.seed, args.episodes) for key, cfg in CONFIGS.items()
+            key: evaluate(CONFIGS[key], args.seed, args.episodes) for key in policies
         },
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
