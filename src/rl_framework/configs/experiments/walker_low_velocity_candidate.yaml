@@ -44,8 +44,12 @@ environment:
 training:
   algorithm: PPO
   policy: MlpPolicy
-  # Re-baseline this single configuration for 10M steps per seed. Resume from
-  # the stochastic-balance checkpoint and use the fixed-time natural-speed ramp.
+  # 10M steps per seed with the fixed-time 0.15 -> 1.0 m/s ramp below. No resume
+  # path is set, so `train` / `multi-seed` train from scratch (the 2026-11-28
+  # seeds 21-25 baseline). Quality studies use this as their base config and
+  # resume from checkpoints in `--study-source-dir`. The 2026-07-27 results came
+  # from such a resumed chain (stochastic balance -> low velocity ->
+  # velocity_sigma_010) and are not reproduced by training this file directly.
   total_timesteps: 10000000
   num_envs: 24
   n_steps: 128
