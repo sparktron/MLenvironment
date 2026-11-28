@@ -3925,3 +3925,63 @@ Also report:
 - Stumbling before a fall can raise cadence and lower survival at the
   same time, which biases r downward.
 - Pushed episodes are a survivor subset.
+
+## 2026-11-28 — Cadence Test Of Low-Velocity's Push Survival: Result (inconclusive)
+
+Scores the H-cadence pre-registration above (commit c7b5456) on the existing
+`docs/experiments/gait_speed_2026-11-28/` records. Output is
+`cadence_summary.json`; run it with `scripts/walker_gait_speed.py --analyse
+<dir> --cadence`.
+
+| Policy | Episode cadence, mean (SD) by seed (Hz) | r > 0 seeds | Pooled r [95% CI] | Partial r (given velocity) | Top − bottom third survival |
+|---|---|---|---|---|---|
+| low-vel | 6.1–6.7 (0.66–0.99) | 4/5 | 0.074 [0.024, 0.125] | 0.073 | +1.9 pts |
+| v9 | 3.7–3.9 (0.36–0.51) | 4/5 | 0.046 [−0.022, 0.118] | 0.045 | +2.4 pts |
+| v10 | 3.7–4.5 (0.42–0.53) | 4/5 | 0.033 [−0.021, 0.088] | 0.039 | +0.9 pts |
+| v14 (not scored) | 3.9–4.2 (0.31–0.41) | 2/5 | 0.006 [−0.059, 0.071] | 0.006 | +0.5 pts |
+
+There are 74–100 pushed episodes and 344–548 pushes per policy and seed.
+
+**Scored against the rules.**
+- Low-vel meets the "holds" bar: its interval is above 0 and r is positive
+  in 4/5 seeds.
+- v9 and v10 are positive in 4/5 seeds, but their pooled intervals include
+  0. So "holds" fails.
+- No scored policy has a pooled estimate at or below 0, so "refuted" fails
+  too.
+
+**Verdict: inconclusive.** Every effect is small. Episodes that step faster
+survive pushes slightly more often within the three scored policies. The
+correlations are 0.03–0.07, which is 1–2 points of per-push survival
+between the top and bottom thirds of cadence. Removing pre-push velocity
+leaves r unchanged, so this is not the speed effect in disguise.
+
+**Exploratory, not pre-registered.** I fitted a linear survival-on-cadence
+slope with seed-centred cadence and the same cluster bootstrap:
+
+| Policy | Slope (points per Hz) [95% CI] |
+|---|---|
+| low-vel | 2.1 [0.7, 3.7] |
+| v9 | 3.4 [−1.6, 8.8] |
+| v10 | 2.1 [−1.4, 5.7] |
+| v14 | 0.3 [−2.7, 3.3] |
+
+Scaled to the roughly 2.5 Hz gap between low-vel and the clipped-linear
+family, those slopes give 5–9 points. That is more than low-vel's actual
+per-push advantage of about 2.3 points. So within-policy cadence effects
+of this size *could* account for the gap. But this means extrapolating a
+slope beyond the cadence range each policy actually covers, and the v9 and
+v10 intervals reach below 0. It is consistency, not evidence.
+
+**v14 counts against cadence as the main lever.** v14 has the best push
+survival (97–99% per push) at v9's cadence, and survival is flat in its
+cadence. Whatever v14 learned under push training, it was not to step
+faster.
+
+**Decision.** No standing changes. Cadence stays a candidate mechanism for
+low-vel's push survival, unconfirmed. Observational data cannot settle it:
+the policies' cadences do not overlap, and the within-policy effects are
+near the noise floor at 500 episodes per policy. The next step would be an
+intervention: a cadence-shaping arm, for example a touchdown-rate target,
+continued from v9 or v14 and evaluated on push_180. Pre-register it before
+running.

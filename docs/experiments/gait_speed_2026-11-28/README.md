@@ -39,3 +39,19 @@ The runs need the seed 21–25 `final_model.zip` checkpoints in `outputs/` for
 the four configs. Episode seeds are `seed..seed+99`, the same as
 `docs/experiments/v14_push_2026-11-27/`, and fall counts reproduce that
 evaluation exactly.
+
+## Follow-up: cadence test (H-cadence)
+
+`cadence_summary.json` holds the output of the pre-registered H-cadence test
+(ledger, 2026-11-28). It compares within-policy episode cadence with
+per-push survival on push_180, and was produced from the same records with no
+new rollouts:
+
+```bash
+PYTHONPATH=scripts python scripts/walker_gait_speed.py \
+  --analyse docs/experiments/gait_speed_2026-11-28 --cadence \
+  --summary-out docs/experiments/gait_speed_2026-11-28/cadence_summary.json
+```
+
+**Verdict: inconclusive.** Pooled r is 0.07 (95% CI 0.02 to 0.13) for low-vel,
+0.05 for v9 and 0.03 for v10. The v9 and v10 intervals include 0.
