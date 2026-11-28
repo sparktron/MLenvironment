@@ -1,0 +1,12 @@
+[MultiSeed] seed=21  metrics={'mean_return': 1082.2582089686534, 'std_return': 206.2679582401855, 'terminated_rate': 0.05, 'truncated_rate': 0.95, 'mean_episode_length': 770.6}
+[MultiSeed] seed=22  metrics={'mean_return': 1181.7947924580485, 'std_return': 164.3317906424912, 'terminated_rate': 0.1, 'truncated_rate': 0.9, 'mean_episode_length': 770.15}
+[MultiSeed] seed=23  metrics={'mean_return': 1440.544698804221, 'std_return': 33.366838963929844, 'terminated_rate': 0.0, 'truncated_rate': 1.0, 'mean_episode_length': 800.0}
+[MultiSeed] seed=24  metrics={'mean_return': 1618.2244046187814, 'std_return': 20.24198667168299, 'terminated_rate': 0.0, 'truncated_rate': 1.0, 'mean_episode_length': 800.0}
+[MultiSeed] seed=25  metrics={'mean_return': 1525.1411613864243, 'std_return': 20.81612048788071, 'terminated_rate': 0.0, 'truncated_rate': 1.0, 'mean_episode_length': 800.0}
+[MultiSeed] Aggregate: mean 1369.5927 (95% bootstrap CI 1190.7421..1545.4552), IQM 1388.2987, sd 228.5150
+[MultiSeed] seed=21  metrics={'mean_return': 612.3111175268539, 'std_return': 239.43108626432613, 'terminated_rate': 0.3, 'truncated_rate': 0.7, 'mean_episode_length': 670.75}
+[MultiSeed] seed=22  metrics={'mean_return': 567.6382650129017, 'std_return': 324.9761839844407, 'terminated_rate': 0.25, 'truncated_rate': 0.75, 'mean_episode_length': 613.25}
+[MultiSeed] seed=23  metrics={'mean_return': 729.9201821105089, 'std_return': 239.1083003738357, 'terminated_rate': 0.1, 'truncated_rate': 0.9, 'mean_episode_length': 725.8}
+[MultiSeed] seed=24  metrics={'mean_return': 756.3667471142428, 'std_return': 172.00855756913546, 'terminated_rate': 0.05, 'truncated_rate': 0.95, 'mean_episode_length': 762.55}
+[MultiSeed] seed=25  metrics={'mean_return': 673.1513133626344, 'std_return': 223.56747473396925, 'terminated_rate': 0.2, 'truncated_rate': 0.8, 'mean_episode_length': 708.4}
+[MultiSeed] Aggregate: mean 667.8775 (95% bootstrap CI 606.6100..729.1450), IQM 671.9299, sd 78.8083
