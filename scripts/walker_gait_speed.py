@@ -6,7 +6,8 @@ episode seeds (``seed..seed+episodes-1``) as the registered v14 evaluation, so
 episodes are paired across policies. Per episode it stores the per-step
 ``lin_vel_x`` trace, the step indices of debounced touchdowns (either foot),
 the push steps and the fall flag. ``--analyse`` reduces the per-seed files
-into the pre-registered P1-P3 statistics.
+into the pre-registered P1-P3 statistics; ``--analyse --cadence`` runs the
+follow-up H-cadence test on the same records.
 """
 
 import argparse
@@ -314,6 +315,130 @@ def analyse(in_dir, boot=2000):
     return out
 
 
+# --- cadence test (H-cadence, 2026-11-28 pre-registration) ----------------
+
+CADENCE_WINDOW = 60
+CADENCE_POLICIES = ("lowvel", "v9", "v10")
+
+
+def episode_cadence(row):
+    """Touchdowns/s over the 60-step windows ending at each push, or None."""
+    pushes = row["push_steps"]
+    if not pushes:
+        return None
+    count = sum(
+        any(p - CADENCE_WINDOW <= t < p for p in pushes) for t in row["touchdown_steps"]
+    )
+    return count * CONTROL_HZ / (CADENCE_WINDOW * len(pushes))
+
+
+def cadence_episodes(rows):
+    """Per-episode clusters of (cadence, pre_velocity, survived) push rows."""
+    out = []
+    for row in rows:
+        cadence = episode_cadence(row)
+        if cadence is None:
+            continue
+        out.append(
+            [
+                (cadence, e["pre_velocity"], float(e["survived"]))
+                for e in push_events(row)
+            ]
+        )
+    return out
+
+
+def _corr(x, y):
+    if len(x) < 3 or np.std(x) == 0 or np.std(y) == 0:
+        return None
+    return float(np.corrcoef(x, y)[0, 1])
+
+
+def _residual(y, x):
+    slope, intercept = np.polyfit(x, y, 1)
+    return y - (slope * x + intercept)
+
+
+def pooled_cadence_stats(by_seed):
+    """Seed-centred pooled r, partial r (given pre-push velocity), tertiles."""
+    cad, vel, surv = [], [], []
+    for eps in by_seed:
+        rows = np.array([r for ep in eps for r in ep])
+        if len(rows) == 0:
+            continue
+        cad.append(rows[:, 0] - rows[:, 0].mean())
+        vel.append(rows[:, 1] - rows[:, 1].mean())
+        surv.append(rows[:, 2])
+    cad, vel, surv = map(np.concatenate, (cad, vel, surv))
+    r = _corr(cad, surv)
+    partial = _corr(_residual(cad, vel), _residual(surv, vel))
+    lo, hi = np.quantile(cad, [1 / 3, 2 / 3])
+    return {
+        "r": r,
+        "partial_r_given_velocity": partial,
+        "top_minus_bottom_third_survival": float(
+            surv[cad >= hi].mean() - surv[cad <= lo].mean()
+        ),
+    }
+
+
+def analyse_cadence(in_dir, boot=2000):
+    by_policy = {p: [] for p in POLICIES}
+    for seed in SEEDS:
+        path = in_dir / f"gait_speed_seed_{seed}.json.gz"
+        with gzip.open(path, "rt") as handle:
+            policies = json.load(handle)["policies"]
+        for p in POLICIES:
+            by_policy[p].append(cadence_episodes(policies[p]["conditions"]["push_180"]))
+    rng = np.random.default_rng(0)
+    out = {"policies": {}}
+    for p in POLICIES:
+        per_seed = []
+        for eps in by_policy[p]:
+            rows = np.array([r for ep in eps for r in ep])
+            ep_cad = np.array([ep[0][0] for ep in eps if ep])
+            per_seed.append(
+                {
+                    "episodes": len(eps),
+                    "pushes": len(rows),
+                    "cadence_mean_hz": float(ep_cad.mean()),
+                    "cadence_sd_hz": float(ep_cad.std(ddof=1)),
+                    "r": _corr(rows[:, 0], rows[:, 2]),
+                }
+            )
+        pooled = pooled_cadence_stats(by_policy[p])
+        draws = []
+        for _ in range(boot):
+            sample = [
+                [eps[i] for i in rng.integers(0, len(eps), len(eps))]
+                for eps in by_policy[p]
+            ]
+            value = pooled_cadence_stats(sample)["r"]
+            if value is not None:
+                draws.append(value)
+        pooled["r_ci95"] = [
+            float(np.percentile(draws, 2.5)),
+            float(np.percentile(draws, 97.5)),
+        ]
+        out["policies"][p] = {
+            "per_seed": dict(zip(map(str, SEEDS), per_seed, strict=True)),
+            "positive_seeds": sum(s["r"] is not None and s["r"] > 0 for s in per_seed),
+            "pooled": pooled,
+        }
+    scored = {p: out["policies"][p] for p in CADENCE_POLICIES}
+    if all(
+        s["pooled"]["r_ci95"][0] > 0 and s["positive_seeds"] >= 4
+        for s in scored.values()
+    ):
+        verdict = "holds"
+    elif sum(s["pooled"]["r"] <= 0 for s in scored.values()) >= 2:
+        verdict = "refuted"
+    else:
+        verdict = "inconclusive"
+    out["verdict"] = verdict
+    return out
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed", type=int, choices=SEEDS)
@@ -321,9 +446,16 @@ def main():
     parser.add_argument("--out", type=Path)
     parser.add_argument("--analyse", type=Path, help="Directory of per-seed outputs.")
     parser.add_argument("--summary-out", type=Path)
+    parser.add_argument(
+        "--cadence",
+        action="store_true",
+        help="With --analyse, run the H-cadence test instead of H-slow.",
+    )
     args = parser.parse_args()
+    if args.cadence and not args.analyse:
+        parser.error("--cadence requires --analyse")
     if args.analyse:
-        result = analyse(args.analyse)
+        result = (analyse_cadence if args.cadence else analyse)(args.analyse)
         text = json.dumps(result, indent=2) + "\n"
         if args.summary_out:
             args.summary_out.write_text(text)
