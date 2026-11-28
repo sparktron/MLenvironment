@@ -107,7 +107,10 @@ def _parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--dry-run",
         action="store_true",
-        help="Preview without changing state (sweep, registry prune, and quality-study)",
+        help=(
+            "Preview without changing state (sweep, registry prune, and "
+            "quality-study only; other commands reject it)"
+        ),
     )
     parser.add_argument(
         "--resume-incomplete",
@@ -459,8 +462,19 @@ def _run_registry_command(args: argparse.Namespace) -> dict:
     return result
 
 
+DRY_RUN_COMMANDS = ("sweep", "registry", "quality-study")
+
+
 def main() -> None:
     args = _parse_args()
+
+    # Other commands have no preview mode; ignoring the flag would start real
+    # training (multi-seed did exactly that on 2026-11-27).
+    if args.dry_run and args.command not in DRY_RUN_COMMANDS:
+        raise SystemExit(
+            f"--dry-run is not supported for '{args.command}'; it is only "
+            f"honoured by {', '.join(DRY_RUN_COMMANDS)}"
+        )
 
     if args.command == "gui":
         from rl_framework.gui.app import run_gui
