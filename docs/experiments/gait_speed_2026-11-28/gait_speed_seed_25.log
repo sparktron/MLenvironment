@@ -1,0 +1,9 @@
+pybullet build time: Jan 29 2025 23:17:20
+walker_low_velocity_candidate 25 flat done
+walker_low_velocity_candidate 25 push_180 done
+walker_reward_v9_flight_cost 25 flat done
+walker_reward_v9_flight_cost 25 push_180 done
+walker_reward_v10_stance_duty 25 flat done
+walker_reward_v10_stance_duty 25 push_180 done
+walker_reward_v14_push_continuation 25 flat done
+walker_reward_v14_push_continuation 25 push_180 done

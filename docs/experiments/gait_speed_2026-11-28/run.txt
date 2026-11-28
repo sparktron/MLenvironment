@@ -1,0 +1,4 @@
+commit: 4834a0d91fc371eeef82d3e684e54cc7ad793d4c
+started: 2026-11-28T06:54:19-05:00
+command (per seed): OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=scripts python scripts/walker_gait_speed.py --seed <s> --episodes 100 --out docs/experiments/gait_speed_2026-11-28/gait_speed_seed_<s>.json.gz
+finished: 2026-11-28T07:05 (all five seeds; file mtimes)

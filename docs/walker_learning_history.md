@@ -3800,3 +3800,70 @@ Push survival is conditional on reaching the push, and low-vel falls more
 on flat ground, so its pushed episodes are a survivor subset. This is
 stated as a limitation, not corrected for. No measurements have been
 taken.
+
+## 2026-11-28 — Slower-Gait Test Of Low-Velocity's Push Survival: Result (H-slow refuted)
+
+Scores the pre-registration above. Data, script and run record are in
+`docs/experiments/gait_speed_2026-11-28/` (`scripts/walker_gait_speed.py`,
+commit 4834a0d). There were 100 stochastic episodes per policy, seed and
+condition on the registered episode seeds. Every per-seed fall count
+reproduces the registered and retrain evaluations exactly (for example,
+low-vel flat [41, 39, 22, 29, 43] and push_180 [62, 50, 26, 36, 53]), so the
+episodes are the same ones.
+
+Per-seed ranges over seeds 21–25 (flat; push_180 is within 0.03 m/s and
+0.5 Hz of flat for every policy):
+
+| Policy | Steady velocity (m/s) | Pre-push velocity (m/s) | Cadence (Hz) | Step length (m) | Per-push survival (60 steps) |
+|---|---|---|---|---|---|
+| low-vel | 0.94–1.01 | 0.96–1.01 | 6.2–6.9 | 0.14–0.16 | 91.8–97.8% |
+| v9 | 1.04–1.08 | 1.03–1.08 | 3.8–4.0 | 0.27–0.28 | 89.5–96.7% |
+| v10 | 1.04–1.12 | 1.01–1.10 | 3.7–4.5 | 0.23–0.30 | 88.4–97.3% |
+| v14 | 1.01–1.07 | 1.01–1.06 | 3.9–4.2 | 0.24–0.28 | 97.1–98.9% |
+
+**Scored against the rules.**
+- **P1 (slower) holds, barely.** Low-vel's steady flat velocity is below
+  v9, v10 and v14 in 5/5 seeds each. Its pre-push velocity is below v9 and
+  v10 in 5/5 and below v14 in 4/5. The margin is only about 0.03–0.10 m/s
+  (3–10%). Every policy walks at roughly the 1 m/s target.
+- **P2 (lower speed predicts survival) fails.** The correlation between
+  pre-push velocity and survival is negative in only 2/5 seeds for v9 and
+  2/5 for v10. Where it is large it is *positive* (v9 seeds 21 and 23:
+  r = 0.21 and 0.23; v10 seed 24: r = 0.29). Within a policy, the slower
+  pushes survive no better and are often worse off.
+- **P3 (matched comparison) refutes it.** The velocity distributions
+  overlap almost entirely (92% and 96% of pushes fall in shared bins), so
+  matching was testable.
+  - Against v10: low-vel's survival advantage is 2.3 points raw and
+    2.7 points matched on pre-push velocity, with a 95% interval of
+    [0.9, 4.5] points. Matching does not shrink it at all.
+  - Against v9: 2.3 points raw and 1.9 points matched, with an interval of
+    [−0.03, 3.7]. 82% of the advantage remains.
+
+**Verdict: H-slow is refuted.** By the pre-registered rule, the v10 matched
+advantage keeps more than half the raw advantage with an interval above 0.
+Low-vel is slightly slower, but that is not why it survives pushes better.
+
+**What actually differs: cadence, not speed.** Low-vel takes 6.2–6.9 steps
+per second at 0.14–0.16 m per step. The clipped-linear family takes
+3.7–4.5 steps per second at 0.23–0.30 m. That is about 60% more frequent
+touchdowns at about 55% of the step length, at nearly the same speed: a
+short, quick shuffle.
+
+More frequent foot placement gives more chances to catch a lateral push.
+That is a plausible mechanism, but **it is not tested here**, and v14 shows
+cadence is not necessary. v14 steps at v9's cadence and survives pushes
+best (97–99% per push).
+
+**Note on scale.** The per-push survival gap is small: about 2 points per
+push. The episode-level gap (45% against 60–67% falls at 180 N) builds up
+over about six pushes per episode. Part of low-vel's episode-level
+difference also comes from falls between pushes, the same failure that
+gives it 35% falls on flat ground. Push survival is conditional on
+reaching the push, so low-vel's pushed episodes are a survivor subset, as
+pre-registered.
+
+**Decision.** No standing changes. The "slower, lower-energy gait"
+reading in the 2026-11-28 rescore entry is withdrawn. If push robustness
+from cadence is worth pursuing, pre-register it first. A cadence-matched
+comparison or a cadence-shaping arm on v14 would test it directly.

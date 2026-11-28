@@ -1,0 +1,504 @@
+{
+  "per_seed": {
+    "21": {
+      "lowvel": {
+        "flat": {
+          "episodes_used": 87,
+          "steady_velocity": 0.9929578971777793,
+          "cadence_hz": 6.7378019758031025,
+          "step_length_m": 0.14737119029970083,
+          "falls": 41
+        },
+        "push_180": {
+          "episodes_used": 78,
+          "steady_velocity": 0.9915034578849541,
+          "cadence_hz": 6.290384887478055,
+          "step_length_m": 0.15762206536180146,
+          "falls": 62,
+          "pushes": 390,
+          "push_survival": 0.9179487179487179,
+          "pre_push_velocity": 0.9802615384615384,
+          "survival_velocity_r": 0.03764508475164542
+        }
+      },
+      "v9": {
+        "flat": {
+          "episodes_used": 99,
+          "steady_velocity": 1.0743541950466715,
+          "cadence_hz": 3.818260309401199,
+          "step_length_m": 0.2813726954135188,
+          "falls": 4
+        },
+        "push_180": {
+          "episodes_used": 90,
+          "steady_velocity": 1.055934415308968,
+          "cadence_hz": 3.898517477594214,
+          "step_length_m": 0.27085537550561095,
+          "falls": 57,
+          "pushes": 423,
+          "push_survival": 0.966903073286052,
+          "pre_push_velocity": 1.0576464318360914,
+          "survival_velocity_r": 0.2058615699518623
+        }
+      },
+      "v10": {
+        "flat": {
+          "episodes_used": 95,
+          "steady_velocity": 1.0419130304710091,
+          "cadence_hz": 4.523801708174234,
+          "step_length_m": 0.23031801517478892,
+          "falls": 16
+        },
+        "push_180": {
+          "episodes_used": 93,
+          "steady_velocity": 1.0288275088504024,
+          "cadence_hz": 4.733532550679459,
+          "step_length_m": 0.21734877659238297,
+          "falls": 40,
+          "pushes": 476,
+          "push_survival": 0.9726890756302521,
+          "pre_push_velocity": 1.0303752233893557,
+          "survival_velocity_r": -0.011490545870209442
+        }
+      },
+      "v14": {
+        "flat": {
+          "episodes_used": 96,
+          "steady_velocity": 1.0532292339718172,
+          "cadence_hz": 4.077294320115089,
+          "step_length_m": 0.2583157239289235,
+          "falls": 12
+        },
+        "push_180": {
+          "episodes_used": 93,
+          "steady_velocity": 1.045057752982207,
+          "cadence_hz": 4.1362456341236555,
+          "step_length_m": 0.25265853274297206,
+          "falls": 26,
+          "pushes": 517,
+          "push_survival": 0.9806576402321083,
+          "pre_push_velocity": 1.0449339632495165,
+          "survival_velocity_r": -0.08980156419862168
+        }
+      }
+    },
+    "22": {
+      "lowvel": {
+        "flat": {
+          "episodes_used": 68,
+          "steady_velocity": 0.9421700635971071,
+          "cadence_hz": 6.857580871420989,
+          "step_length_m": 0.13739102480345608,
+          "falls": 39
+        },
+        "push_180": {
+          "episodes_used": 66,
+          "steady_velocity": 0.9587830051778297,
+          "cadence_hz": 6.3881696727090675,
+          "step_length_m": 0.15008727918950734,
+          "falls": 50,
+          "pushes": 369,
+          "push_survival": 0.964769647696477,
+          "pre_push_velocity": 0.9583363703703702,
+          "survival_velocity_r": -0.0688894643505481
+        }
+      },
+      "v9": {
+        "flat": {
+          "episodes_used": 98,
+          "steady_velocity": 1.081280717397036,
+          "cadence_hz": 3.829245961428326,
+          "step_length_m": 0.2823743181526301,
+          "falls": 5
+        },
+        "push_180": {
+          "episodes_used": 87,
+          "steady_velocity": 1.072665370748819,
+          "cadence_hz": 3.953279025361894,
+          "step_length_m": 0.2713356087104487,
+          "falls": 67,
+          "pushes": 410,
+          "push_survival": 0.8951219512195122,
+          "pre_push_velocity": 1.074763319512195,
+          "survival_velocity_r": -0.006608692812384807
+        }
+      },
+      "v10": {
+        "flat": {
+          "episodes_used": 100,
+          "steady_velocity": 1.0477248212870638,
+          "cadence_hz": 4.233235781550694,
+          "step_length_m": 0.2474997555896278,
+          "falls": 11
+        },
+        "push_180": {
+          "episodes_used": 89,
+          "steady_velocity": 1.053007804013974,
+          "cadence_hz": 4.448661716647551,
+          "step_length_m": 0.23670215248632256,
+          "falls": 60,
+          "pushes": 424,
+          "push_survival": 0.9316037735849056,
+          "pre_push_velocity": 1.0424499787735848,
+          "survival_velocity_r": -0.10602577229639422
+        }
+      },
+      "v14": {
+        "flat": {
+          "episodes_used": 98,
+          "steady_velocity": 1.0610589922893556,
+          "cadence_hz": 3.952558834039261,
+          "step_length_m": 0.2684486270391633,
+          "falls": 5
+        },
+        "push_180": {
+          "episodes_used": 94,
+          "steady_velocity": 1.0597874265516845,
+          "cadence_hz": 4.009058509774189,
+          "step_length_m": 0.264348206434976,
+          "falls": 27,
+          "pushes": 514,
+          "push_survival": 0.9708171206225681,
+          "pre_push_velocity": 1.0612985596627755,
+          "survival_velocity_r": 0.11578789145011784
+        }
+      }
+    },
+    "23": {
+      "lowvel": {
+        "flat": {
+          "episodes_used": 86,
+          "steady_velocity": 1.0098905700857017,
+          "cadence_hz": 6.19857375489742,
+          "step_length_m": 0.16292305456360814,
+          "falls": 22
+        },
+        "push_180": {
+          "episodes_used": 86,
+          "steady_velocity": 1.015385012454766,
+          "cadence_hz": 6.149341314874077,
+          "step_length_m": 0.16512093905061742,
+          "falls": 26,
+          "pushes": 494,
+          "push_survival": 0.9777327935222672,
+          "pre_push_velocity": 1.0143044493927127,
+          "survival_velocity_r": 0.03684943805023652
+        }
+      },
+      "v9": {
+        "flat": {
+          "episodes_used": 98,
+          "steady_velocity": 1.0372030907249463,
+          "cadence_hz": 3.9155902255092454,
+          "step_length_m": 0.26489061188471325,
+          "falls": 6
+        },
+        "push_180": {
+          "episodes_used": 83,
+          "steady_velocity": 1.0201854290736831,
+          "cadence_hz": 4.066836234828657,
+          "step_length_m": 0.2508548095290258,
+          "falls": 61,
+          "pushes": 404,
+          "push_survival": 0.948019801980198,
+          "pre_push_velocity": 1.027497,
+          "survival_velocity_r": 0.2272631407122671
+        }
+      },
+      "v10": {
+        "flat": {
+          "episodes_used": 99,
+          "steady_velocity": 1.0457837928106604,
+          "cadence_hz": 3.810850930505619,
+          "step_length_m": 0.27442264519958726,
+          "falls": 2
+        },
+        "push_180": {
+          "episodes_used": 90,
+          "steady_velocity": 1.01489966501069,
+          "cadence_hz": 4.016541152075429,
+          "step_length_m": 0.2526800116279826,
+          "falls": 62,
+          "pushes": 422,
+          "push_survival": 0.9478672985781991,
+          "pre_push_velocity": 1.0296660955766193,
+          "survival_velocity_r": 0.10103975299243846
+        }
+      },
+      "v14": {
+        "flat": {
+          "episodes_used": 99,
+          "steady_velocity": 1.0175925023874561,
+          "cadence_hz": 4.124760460295244,
+          "step_length_m": 0.2467034176124299,
+          "falls": 6
+        },
+        "push_180": {
+          "episodes_used": 98,
+          "steady_velocity": 1.0067659860800193,
+          "cadence_hz": 4.162284936468989,
+          "step_length_m": 0.24187819946178263,
+          "falls": 21,
+          "pushes": 548,
+          "push_survival": 0.9890510948905109,
+          "pre_push_velocity": 1.0103121180048662,
+          "survival_velocity_r": -0.008940741164366967
+        }
+      }
+    },
+    "24": {
+      "lowvel": {
+        "flat": {
+          "episodes_used": 79,
+          "steady_velocity": 0.9921726705922581,
+          "cadence_hz": 6.3240037925368355,
+          "step_length_m": 0.1568899550255099,
+          "falls": 29
+        },
+        "push_180": {
+          "episodes_used": 77,
+          "steady_velocity": 0.9922365899170522,
+          "cadence_hz": 6.136422491440386,
+          "step_length_m": 0.16169626379231708,
+          "falls": 36,
+          "pushes": 436,
+          "push_survival": 0.9747706422018348,
+          "pre_push_velocity": 0.9912565282874617,
+          "survival_velocity_r": 0.0017466424159740825
+        }
+      },
+      "v9": {
+        "flat": {
+          "episodes_used": 99,
+          "steady_velocity": 1.0635433252949478,
+          "cadence_hz": 3.9509608666500675,
+          "step_length_m": 0.2691859932788205,
+          "falls": 10
+        },
+        "push_180": {
+          "episodes_used": 83,
+          "steady_velocity": 1.0503598911191345,
+          "cadence_hz": 4.125483929628213,
+          "step_length_m": 0.2546028318219125,
+          "falls": 73,
+          "pushes": 376,
+          "push_survival": 0.925531914893617,
+          "pre_push_velocity": 1.0437029184397164,
+          "survival_velocity_r": 0.12603312760375274
+        }
+      },
+      "v10": {
+        "flat": {
+          "episodes_used": 98,
+          "steady_velocity": 1.0397511257503,
+          "cadence_hz": 3.6878751500600244,
+          "step_length_m": 0.2819377238769531,
+          "falls": 2
+        },
+        "push_180": {
+          "episodes_used": 81,
+          "steady_velocity": 0.9936801112998904,
+          "cadence_hz": 3.829366613249809,
+          "step_length_m": 0.2594894173521295,
+          "falls": 79,
+          "pushes": 345,
+          "push_survival": 0.8840579710144928,
+          "pre_push_velocity": 1.0143118086956522,
+          "survival_velocity_r": 0.2942627732147237
+        }
+      },
+      "v14": {
+        "flat": {
+          "episodes_used": 96,
+          "steady_velocity": 1.0144900011921372,
+          "cadence_hz": 4.156062433586339,
+          "step_length_m": 0.2440988357137638,
+          "falls": 8
+        },
+        "push_180": {
+          "episodes_used": 92,
+          "steady_velocity": 0.9979696145263333,
+          "cadence_hz": 4.164086788765006,
+          "step_length_m": 0.23966109861564946,
+          "falls": 29,
+          "pushes": 511,
+          "push_survival": 0.9804305283757339,
+          "pre_push_velocity": 1.0080980730593607,
+          "survival_velocity_r": 0.043301530869140854
+        }
+      }
+    },
+    "25": {
+      "lowvel": {
+        "flat": {
+          "episodes_used": 79,
+          "steady_velocity": 1.0026746703938145,
+          "cadence_hz": 6.65837438120519,
+          "step_length_m": 0.15058850899464243,
+          "falls": 43
+        },
+        "push_180": {
+          "episodes_used": 79,
+          "steady_velocity": 1.0064361080644588,
+          "cadence_hz": 6.466141212173132,
+          "step_length_m": 0.15564709693777584,
+          "falls": 53,
+          "pushes": 390,
+          "push_survival": 0.9512820512820512,
+          "pre_push_velocity": 1.0020433803418805,
+          "survival_velocity_r": 0.03121571544628057
+        }
+      },
+      "v9": {
+        "flat": {
+          "episodes_used": 96,
+          "steady_velocity": 1.0572852307794942,
+          "cadence_hz": 3.8251094306286197,
+          "step_length_m": 0.2764065316180352,
+          "falls": 6
+        },
+        "push_180": {
+          "episodes_used": 84,
+          "steady_velocity": 1.050358161671892,
+          "cadence_hz": 4.084080786685677,
+          "step_length_m": 0.25718349281829,
+          "falls": 78,
+          "pushes": 344,
+          "push_survival": 0.936046511627907,
+          "pre_push_velocity": 1.049289168604651,
+          "survival_velocity_r": -0.022154331587111057
+        }
+      },
+      "v10": {
+        "flat": {
+          "episodes_used": 99,
+          "steady_velocity": 1.1151814301706908,
+          "cadence_hz": 3.73545616593745,
+          "step_length_m": 0.29853955732092624,
+          "falls": 2
+        },
+        "push_180": {
+          "episodes_used": 89,
+          "steady_velocity": 1.0784034147263228,
+          "cadence_hz": 3.8102115231899143,
+          "step_length_m": 0.28302980245660536,
+          "falls": 61,
+          "pushes": 423,
+          "push_survival": 0.9267139479905437,
+          "pre_push_velocity": 1.095850109535067,
+          "survival_velocity_r": 0.051074051384707775
+        }
+      },
+      "v14": {
+        "flat": {
+          "episodes_used": 100,
+          "steady_velocity": 1.0648925748022355,
+          "cadence_hz": 3.8754317259432356,
+          "step_length_m": 0.27478037289975815,
+          "falls": 3
+        },
+        "push_180": {
+          "episodes_used": 97,
+          "steady_velocity": 1.0575924653402777,
+          "cadence_hz": 3.9468346336055373,
+          "step_length_m": 0.2679596597068824,
+          "falls": 28,
+          "pushes": 528,
+          "push_survival": 0.9772727272727273,
+          "pre_push_velocity": 1.0605943718434343,
+          "survival_velocity_r": 0.16351584096417002
+        }
+      }
+    }
+  },
+  "p1": {
+    "v9": {
+      "flat_steady_velocity_seeds_slower": 5,
+      "push_180_pre_push_velocity_seeds_slower": 5
+    },
+    "v10": {
+      "flat_steady_velocity_seeds_slower": 5,
+      "push_180_pre_push_velocity_seeds_slower": 5
+    },
+    "v14": {
+      "flat_steady_velocity_seeds_slower": 5,
+      "push_180_pre_push_velocity_seeds_slower": 4
+    },
+    "holds": true
+  },
+  "p2": {
+    "lowvel": {
+      "r_per_seed": [
+        0.03764508475164542,
+        -0.0688894643505481,
+        0.03684943805023652,
+        0.0017466424159740825,
+        0.03121571544628057
+      ],
+      "negative_seeds": 1
+    },
+    "v9": {
+      "r_per_seed": [
+        0.2058615699518623,
+        -0.006608692812384807,
+        0.2272631407122671,
+        0.12603312760375274,
+        -0.022154331587111057
+      ],
+      "negative_seeds": 2
+    },
+    "v10": {
+      "r_per_seed": [
+        -0.011490545870209442,
+        -0.10602577229639422,
+        0.10103975299243846,
+        0.2942627732147237,
+        0.051074051384707775
+      ],
+      "negative_seeds": 2
+    },
+    "v14": {
+      "r_per_seed": [
+        -0.08980156419862168,
+        0.11578789145011784,
+        -0.008940741164366967,
+        0.043301530869140854,
+        0.16351584096417002
+      ],
+      "negative_seeds": 2
+    }
+  },
+  "p3": {
+    "lowvel_minus_v9": {
+      "matched": 0.018726767680042576,
+      "raw": 0.022869837401262614,
+      "overlap": 0.9226957383548068,
+      "matched_ci95": [
+        -0.0003105948212050339,
+        0.037453569425098004
+      ],
+      "testable": true
+    },
+    "lowvel_minus_v10": {
+      "matched": 0.026840897599215516,
+      "raw": 0.0232843957688519,
+      "overlap": 0.9609018949388343,
+      "matched_ci95": [
+        0.00932345662999184,
+        0.04494769778957871
+      ],
+      "testable": true
+    },
+    "lowvel_minus_v14": {
+      "matched": -0.02655991856267522,
+      "raw": -0.021977844133831494,
+      "overlap": 0.9231424313391526,
+      "matched_ci95": [
+        -0.038575076301445146,
+        -0.0143455289820205
+      ],
+      "testable": true
+    }
+  },
+  "verdict": "refuted"
+}
