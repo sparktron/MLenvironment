@@ -1,0 +1,9 @@
+pybullet build time: Jan 29 2025 23:17:20
+walker_reward_v9_flight_cost 24 flat done
+walker_reward_v9_flight_cost 24 uneven done
+walker_reward_v9_flight_cost 24 obstacles_2cm done
+walker_reward_v9_flight_cost 24 obstacles_3cm done
+walker_reward_v9_flight_cost 24 obstacles_10cm done
+walker_reward_v9_flight_cost 24 push_180 done
+walker_reward_v9_flight_cost 24 push_strong done
+walker_reward_v9_flight_cost 24 push_timing done
