@@ -118,7 +118,11 @@ the ramp's *start* target (v9: 0.15 m/s, not 1.0). Falls, displacement and gait
 metrics are unaffected; return comparisons are not like-for-like. **Fixed the
 same day:** every walker evaluation path now scores ramped configs at the
 ramp's end target (`TaskSpec.evaluation_env_config`), so returns recorded
-before the fix for ramped configs are not comparable with later ones. Rescored at a common 1 m/s target, v14's flat return is
+before the fix for ramped configs are not comparable with later ones. v9's
+registered returns were re-scored at 1 m/s the same evening (ledger "Ramp-End
+Rescore"). Every v14 − v9 delta moves 30–85 in v14's favour; no verdict changes.
+v10 and `walker_low_velocity_candidate` are being retrained (seeds 21–25) for the
+same table. Rescored at a common 1 m/s target, v14's flat return is
 0.6–12% below v9's, which is significant in 3/5 seeds. Per-step velocity
 telemetry shows that backward motion is negligible. v14 overspeeds *less* than
 v9 in 4/5 seeds, so the earlier "speed clipped outside 0–1 m/s" share was
@@ -173,7 +177,7 @@ None identified from repository evidence.
 | `ruff check src tests scripts` | Passed locally. |
 | `python scripts/check_repo_policy.py` | Passed locally. |
 | `mypy src --ignore-missing-imports` | Clean; **blocking** in CI since 2026-11-14. |
-| Learning results | v14 adoption and the five-seed first-obstacle diagnostic are recorded. v15 is pre-registered. Returns recorded before 2026-11-27 for ramped configs (v9 and earlier) were scored at the ramp start. The evaluation tooling now uses the ramp end. |
+| Learning results | v14 adoption and the five-seed first-obstacle diagnostic are recorded. v15 is pre-registered. Returns recorded before 2026-11-27 for ramped configs (v9 and earlier) were scored at the ramp start. The evaluation tooling now uses the ramp end, and v9's registered returns have been re-scored at 1 m/s (no verdict changed). v2–v8 have no checkpoints; v10 and low-velocity retrains are running. |
 
 Full evidence breakdown, including why "tests pass" is not "the hypothesis
 held": [`VALIDATION.md`](VALIDATION.md).

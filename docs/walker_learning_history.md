@@ -3573,3 +3573,68 @@ no more than 10 percentage points of extra falls in each condition and
 flat displacement at least 90% of v14's. If the primary holds and the
 course check fails, use course telemetry to examine repeat exposures before
 adoption. If the primary fails, retain v14. Training has not started.
+
+## 2026-11-27 — Ramp-End Rescore: v9's Stored Returns At 1 m/s
+
+**Question.** With the evaluation env fixed, what do the stored comparisons
+against ramped configs read when every return is scored at 1 m/s?
+
+**What can be re-scored.** Only v9 among the ramped configs still has
+checkpoints. v2–v8, the v7 corrected rerun and v8 survive only as ledger text.
+Their recorded verdicts were gait-gate, fall and displacement verdicts, which
+the target never affected. v10 and `walker_low_velocity_candidate` are being
+retrained from scratch (seeds 21–25) to be scored at 1 m/s; those are new
+policies and get their own entry.
+
+**Method.** Re-ran, through the fixed path, the registered v14 evaluation's v9
+arm (8 conditions + forced lift, 100 stochastic episodes per cell, the same
+episode seeds) and the 2026-11-18 forced-lift study (40 paired episodes per
+dose). Raw records:
+[`experiments/ramp_end_rescore_2026-11-27/`](experiments/ramp_end_rescore_2026-11-27/README.md).
+**Check:** every episode's length, fall flag, displacement and push schedule
+reproduces exactly (0 mismatches over 4,000 transfer episodes checked row by
+row, the five dose-0.4 summaries and the 35 forced-lift cells),
+so only returns moved, as expected.
+
+**Corrected v14 − v9 table** (pooled means over seeds 21–25; v14's returns are
+unchanged because it was never ramped; intervals are paired 95% bootstraps over
+episode seeds):
+
+| Condition | v9 @ 0.15 (registered) | v9 @ 1.0 | v14 | v14 − v9 registered | v14 − v9 corrected | Seeds sig. up / down |
+|---|---:|---:|---:|---:|---:|---:|
+| flat | 1350 | 1313 | 1228 | −122 | −85 | 0 / 3 |
+| uneven 2.5 cm | 941 | 857 | 961 | +20 | +104 | 2 / 1 |
+| obstacles 2 cm | 298 | 261 | 427 | +129 | +166 | 4 / 0 |
+| obstacles 3 cm | 189 | 158 | 195 | +6 | +37 | 4 / 1 |
+| obstacles 10 cm | 140 | 117 | 109 | −31 | −8 | 0 / 5 |
+| push 180 N | 858 | 822 | 1069 | +211 | +247 | 5 / 0 |
+| push 240 N | 493 | 462 | 765 | +272 | +302 | 5 / 0 |
+| push 90-step | 721 | 686 | 997 | +277 | +311 | 5 / 0 |
+
+**Reading.**
+- v9's returns *fall* at the correct target, by 23–84 per episode. At 0.15 m/s,
+  a ~0.85 m/s gait saturated the velocity term on almost every step, so the
+  registered table overpaid v9. Every v14 − v9 delta moves in v14's favour by
+  about 30–85.
+- Flat: the gap shrinks from −122 to −85 and is significant in 3/5 seeds
+  (21, 23, 24). This matches the flat decomposition entry's corrected 0.6–12%.
+- Uneven: from roughly even (+20) to +104 for v14. Seeds 22 and 23 gain,
+  seed 21 still loses.
+- 3 cm obstacles: from +6 to +37, now significantly higher in 4/5 seeds. Falls
+  stay at 98–100% for both policies, so this is v14 surviving slightly longer
+  before the same fall, not crossing more.
+- 10 cm: v14 is still lower in 5/5, but by 5–11, not ~31.
+- **No registered verdict changes.** H-push, H-general, H-cost and H-balance
+  were scored on falls and displacement, which reproduce exactly.
+
+**Forced lift (2026-11-18), rescored.** Test doses are unchanged (clearance is
+unaffected). Paired return differences at the test dose: s21 −371 → −377,
+s24 −1149 → −1144, s25 −285 → −302, all intervals still entirely below 0.
+Verdict unchanged: (a) holds 3/5, (c) not met (s22/s23 never reach +3 mm),
+(b) 0/5. Return differences were dominated by falls, which the target does
+not touch. The v14 evaluation's dose-0.4 cells shift by at most 18.
+
+**Not re-scored, and why.** The v9 transfer reports of 2026-11-16 (in
+`outputs/_reports/`) were cited only for fall rates. The 2026-11-18 lift-cost
+regression, the push diagnostic and Step 0 used rewards only as telemetry, and
+no verdict rests on them. Their velocity-term values remain 0.15-scored.
