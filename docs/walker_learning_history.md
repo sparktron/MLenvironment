@@ -3867,3 +3867,61 @@ pre-registered.
 reading in the 2026-11-28 rescore entry is withdrawn. If push robustness
 from cadence is worth pursuing, pre-register it first. A cadence-matched
 comparison or a cadence-shaping arm on v14 would test it directly.
+
+## 2026-11-28 — Does Cadence Explain Low-Velocity's Push Survival? (pre-registration)
+
+**Hypothesis (H-cadence).** Low-vel survives 180 N lateral pushes better
+than v9 and v10 because it steps more often. More frequent foot placement
+gives more chances to catch a push. The previous entry found cadence, not
+speed, to be the large difference: about 6.5 steps per second against
+about 4. It left this mechanism untested.
+
+**Data.** This reuses the existing `docs/experiments/gait_speed_2026-11-28/`
+records: four policies, push_180, seeds 21–25, 100 paired episodes each. No
+new rollouts. **Disclosure:** the per-seed mean cadence and per-push
+survival of each policy are already in that summary. The within-policy
+relation between an episode's cadence and its pushes' survival has not
+been computed or looked at.
+
+**Measures.**
+- **Episode cadence:** touchdowns of either foot per second over the
+  union of the 60-step windows before each push the episode reached
+  (steps 60–119, 180–239, …).
+  - Those windows end at the push and start at least 60 steps after the
+    previous one, so they leave out the stepping that a push itself
+    triggers.
+  - Episodes with no push are dropped.
+- **Per-push survival:** no fall within 60 steps of the push, as before.
+  Each push is one observation and carries its episode's cadence.
+
+**Statistics.** For each policy and seed, take the point-biserial
+correlation r between episode cadence and per-push survival. For each
+policy, also pool the five seeds:
+- centre cadence on each seed's mean so that seed differences do not
+  drive r;
+- get a 95% cluster bootstrap over episodes, resampled within seed
+  (2,000 draws).
+
+Also report:
+- the survival difference between the top and bottom thirds of cadence
+  within each policy;
+- the within-policy cadence SD;
+- as a secondary check, the same r after removing pre-push velocity
+  (partial correlation).
+
+**Decision rules (low-vel, v9 and v10; v14 is reported, not scored).**
+- **Holds** if, for all three:
+  - the pooled interval lies entirely above 0, and
+  - per-seed r is above 0 in at least 4/5 seeds.
+- **Refuted** if, for at least two of the three, the pooled point
+  estimate is at or below 0.
+- **Inconclusive** otherwise.
+
+**Limits stated in advance.**
+- "Holds" would show only that cadence goes with push survival *within*
+  a policy. Low-vel's cadence (6.2–6.9 Hz) does not overlap the
+  clipped-linear family's (3.7–4.5 Hz), so cadence cannot be matched
+  *between* policies. A causal test needs an intervention on cadence.
+- Stumbling before a fall can raise cadence and lower survival at the
+  same time, which biases r downward.
+- Pushed episodes are a survivor subset.
