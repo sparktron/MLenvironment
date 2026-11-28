@@ -124,7 +124,7 @@ Rescore"). Every v14 − v9 delta moves 30–85 in v14's favour; no verdict chan
 v10 and `walker_low_velocity_candidate`, retrained from scratch on seeds 21–25 and
 scored at 1 m/s, change nothing (ledger, 2026-11-28). v10 matches v9 and loses to
 v14 under every push condition in 5/5 seeds. Low-velocity falls in 35% of flat
-episodes. Rescored at a common 1 m/s target, v14's flat return is
+episodes. A slower gait does *not* explain its better push survival than v9 and v10 (ledger, 2026-11-28, pre-registered and refuted). It is only 3–10% slower, and matching on pre-push velocity leaves its advantage intact. What differs is cadence: it steps at about 6.5 Hz, against about 4 Hz. Rescored at a common 1 m/s target, v14's flat return is
 0.6–12% below v9's, which is significant in 3/5 seeds. Per-step velocity
 telemetry shows that backward motion is negligible. v14 overspeeds *less* than
 v9 in 4/5 seeds, so the earlier "speed clipped outside 0–1 m/s" share was
@@ -179,7 +179,7 @@ None identified from repository evidence.
 | `ruff check src tests scripts` | Passed locally. |
 | `python scripts/check_repo_policy.py` | Passed locally. |
 | `mypy src --ignore-missing-imports` | Clean; **blocking** in CI since 2026-11-14. |
-| Learning results | v14 adoption and the five-seed first-obstacle diagnostic are recorded. v15 is pre-registered. Returns recorded before 2026-11-27 for ramped configs (v9 and earlier) were scored at the ramp start. The evaluation tooling now uses the ramp end, and v9's registered returns have been re-scored at 1 m/s (no verdict changed). v2–v8 have no checkpoints. v10 and low-velocity were retrained on five seeds and added to the 1 m/s table: v14 remains ahead under pushes. |
+| Learning results | v14 adoption and the five-seed first-obstacle diagnostic are recorded. v15 is pre-registered. Returns recorded before 2026-11-27 for ramped configs (v9 and earlier) were scored at the ramp start. The evaluation tooling now uses the ramp end, and v9's registered returns have been re-scored at 1 m/s (no verdict changed). v2–v8 have no checkpoints. v10 and low-velocity were retrained on five seeds and added to the 1 m/s table: v14 remains ahead under pushes. The slower-gait explanation of low-velocity's push survival was tested and refuted: cadence differs, not speed. |
 
 Full evidence breakdown, including why "tests pass" is not "the hypothesis
 held": [`VALIDATION.md`](VALIDATION.md).
