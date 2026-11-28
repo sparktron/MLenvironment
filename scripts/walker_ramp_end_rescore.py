@@ -98,6 +98,85 @@ def transfer_comparison(registered_dir, rescored_dir):
     return out
 
 
+def _significant_seeds(per_seed, key):
+    up = sum(cell[f"{key}_ci95"][0] > 0 for cell in per_seed.values())
+    down = sum(cell[f"{key}_ci95"][1] < 0 for cell in per_seed.values())
+    return {"up": up, "down": down}
+
+
+def retrain_comparison(registered_dir, rescored_dir):
+    """Pool v9 (1 m/s), v14 and the from-scratch v10 / low-velocity retrains.
+
+    Every policy ran the same episode seeds per condition, so per-seed
+    differences are paired. Returns use each config's own reward; falls and
+    displacement are reward-free.
+    """
+    policies = {}
+    for seed in SEEDS:
+        reg = load(registered_dir / f"seed_{seed}.json.gz")["policies"]
+        v9 = load(rescored_dir / f"v14eval_v9_seed_{seed}.json.gz")["policies"]["v9"]
+        retrain = load(rescored_dir / f"v14eval_retrain_seed_{seed}.json.gz")
+        sources = {"v9": v9, "v14": reg["v14"], **retrain["policies"]}
+        for key, result in sources.items():
+            policies.setdefault(key, {})[seed] = result
+    out = {}
+    for name in policies["v9"][SEEDS[0]]["transfer"]:
+        cond = {"pooled": {}, "paired": {}}
+        rows = {
+            key: {s: by_seed[s]["transfer"][name]["rows"] for s in SEEDS}
+            for key, by_seed in policies.items()
+        }
+        for key, by_seed in rows.items():
+            pooled = [r for s in SEEDS for r in by_seed[s]]
+            cond["pooled"][key] = {
+                "return": float(np.mean([r["return"] for r in pooled])),
+                "fall_rate": float(np.mean([r["fell"] for r in pooled])),
+                "forward_displacement": float(
+                    np.mean([r["forward_displacement"] for r in pooled])
+                ),
+                "falls_per_seed": [sum(r["fell"] for r in by_seed[s]) for s in SEEDS],
+            }
+        for key in ("v10", "lowvel"):
+            for ref in ("v9", "v14"):
+                per_seed = {}
+                for s in SEEDS:
+                    new, old = rows[key][s], rows[ref][s]
+                    assert [r["episode_seed"] for r in new] == [
+                        r["episode_seed"] for r in old
+                    ], "episodes are not paired"
+                    cell = {}
+                    for metric in ("return", "forward_displacement"):
+                        delta, ci = paired_delta(
+                            [r[metric] for r in new], [r[metric] for r in old]
+                        )
+                        cell[metric], cell[f"{metric}_ci95"] = delta, ci
+                    per_seed[str(s)] = cell
+                cond["paired"][f"{key}_minus_{ref}"] = {
+                    "per_seed": per_seed,
+                    "return_seeds": _significant_seeds(per_seed, "return"),
+                    "displacement_seeds": _significant_seeds(
+                        per_seed, "forward_displacement"
+                    ),
+                }
+        out[name] = cond
+    lift = {
+        key: {
+            str(s): {
+                k: by_seed[s]["forced_lift"]["0.4"]["summary"][k]
+                for k in (
+                    "clearance_mm",
+                    "falls",
+                    "return_diff_vs_0",
+                    "return_diff_ci95",
+                )
+            }
+            for s in SEEDS
+        }
+        for key, by_seed in policies.items()
+    }
+    return {"transfer": out, "forced_lift_0.4": lift}
+
+
 def forced_lift_comparison(old_dir, rescored_dir):
     out, verdicts = {}, {"a": [], "b": [], "c": []}
     for seed in SEEDS:
@@ -153,6 +232,12 @@ def main():
         ),
     )
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument(
+        "--retrain-out",
+        type=Path,
+        default=None,
+        help="Also write the v9/v14/v10/low-velocity comparison here.",
+    )
     args = ap.parse_args()
     result = {
         "v14_evaluation": transfer_comparison(args.registered, args.rescored),
@@ -161,6 +246,19 @@ def main():
         ),
     }
     args.out.write_text(json.dumps(result, indent=2) + "\n")
+    if args.retrain_out:
+        retrain = retrain_comparison(args.registered, args.rescored)
+        args.retrain_out.write_text(json.dumps(retrain, indent=2) + "\n")
+        for name, cond in retrain["transfer"].items():
+            pooled = cond["pooled"]
+            print(
+                f"{name:15s}",
+                "  ".join(
+                    f"{k}: R{v['return']:.0f} F{100 * v['fall_rate']:.0f}% "
+                    f"D{v['forward_displacement']:.1f}"
+                    for k, v in pooled.items()
+                ),
+            )
     mismatches = sum(
         cell["invariant_mismatches"]
         for seed in result["v14_evaluation"].values()
