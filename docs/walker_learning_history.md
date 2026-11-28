@@ -3740,3 +3740,63 @@ shown as up / down:
 rejected, now on five seeds. The low-velocity config is not a candidate. Its
 only edge is push survival over v9 and v10, which v14 already exceeds on
 every push condition.
+
+## 2026-11-28 — Does A Slower Gait Explain Low-Velocity's Push Survival? (pre-registration)
+
+**Hypothesis (H-slow).** The from-scratch low-velocity baseline survives
+180 N pushes better than v9 and v10 (45% falls against 67% and 60%)
+because it walks more slowly, not because it balances better. The entry
+above recorded this as an untested observation.
+
+**Measurement.** Use the four seed 21–25 `final_model.zip` checkpoints
+(low-vel, v9, v10, v14) on `flat` and `push_180` (180 N lateral push at the
+torso COM for 0.1 s every 120 steps). Run 100 stochastic episodes per
+policy, seed and condition through the evaluation env (1 m/s scoring). Use
+episode seeds `seed..seed+99`, the same seeds as the registered v14
+evaluation, so episodes are paired across policies. Record per step:
+`lin_vel_x`, the debounced foot touchdown flags and push events. Control
+runs at 60 Hz.
+
+- **Steady forward velocity:** mean `lin_vel_x` from step 120 on, dropping
+  the 30 steps before a fall.
+- **Cadence:** touchdowns of either foot per second over the same window.
+- **Step length:** steady velocity divided by cadence.
+- **Pre-push velocity:** mean `lin_vel_x` over the 30 steps before each
+  push.
+- **Push survived:** no fall within 60 steps of the push. Every push is
+  followed by at least 79 observable steps before the 800-step limit.
+
+**Predictions and decision rules.**
+1. **P1, slower.** Low-vel's per-seed steady flat velocity is below each
+   of v9, v10 and v14 in at least 4/5 seeds. The same holds for its mean
+   pre-push velocity on `push_180`. Cadence and step length are reported
+   to show how it is slower; they are not part of the decision.
+2. **P2, speed predicts survival within a policy.** Pushes taken at lower
+   pre-push velocity survive more often within each of v9 and v10.
+   Measure this as a negative point-biserial correlation between
+   pre-push velocity and survival in at least 4/5 seeds per policy.
+3. **P3, matched comparison.** Bin the pooled pre-push velocities of each
+   pair (low-vel with v9, low-vel with v10) into quintiles. Compare
+   survival within bins and take the bin-weighted mean difference
+   (weight = smaller of the two counts). Pool over seeds and get a 95%
+   cluster bootstrap over episodes. Compare it with the raw survival
+   difference over the same pushes.
+
+**H-slow holds** if P1 holds and, for both v9 and v10:
+- P2 holds, and
+- the matched advantage is under half the raw advantage, with an interval
+  that includes 0.
+
+**H-slow is refuted** if P1 fails, or if for either reference the matched
+advantage keeps at least half the raw advantage with an interval above 0.
+Anything else is **inconclusive**.
+
+If fewer than 20% of the pair's pushes fall in bins that both policies
+populate (at least 10 pushes each), matching is **untestable** for that
+pair and is reported as such.
+
+v14 is a counter-check, not a test: it is fast and survives pushes best.
+Push survival is conditional on reaching the push, and low-vel falls more
+on flat ground, so its pushed episodes are a survivor subset. This is
+stated as a limitation, not corrected for. No measurements have been
+taken.
