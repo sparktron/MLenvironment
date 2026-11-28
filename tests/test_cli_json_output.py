@@ -48,6 +48,26 @@ def test_train_json_stdout(monkeypatch, capsys, _patched_config):
     assert payload == {"saved_model": "/out/model.zip"}
 
 
+@pytest.mark.parametrize("command", ["multi-seed", "train", "morph-search"])
+def test_dry_run_rejected_by_commands_without_preview(
+    monkeypatch, _patched_config, command
+):
+    """--dry-run must fail before anything trains, not be silently ignored."""
+    import rl_framework.core.training.multi_seed_runner as multi_seed
+    import rl_framework.core.training.sb3_runner as runner
+
+    def _must_not_run(*args, **kwargs):
+        raise AssertionError("training started despite --dry-run")
+
+    monkeypatch.setattr(runner, "train", _must_not_run)
+    monkeypatch.setattr(multi_seed, "run_multi_seed", _must_not_run)
+    with pytest.raises(SystemExit, match=f"not supported for '{command}'"):
+        _run_cli(
+            monkeypatch,
+            [command, "--config-name", "x", "--seeds", "1,2", "--dry-run"],
+        )
+
+
 def test_train_human_output_when_no_json(monkeypatch, capsys, _patched_config):
     import rl_framework.core.training.sb3_runner as runner
 
