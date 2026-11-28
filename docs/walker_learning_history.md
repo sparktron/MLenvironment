@@ -3638,3 +3638,105 @@ not touch. The v14 evaluation's dose-0.4 cells shift by at most 18.
 `outputs/_reports/`) were cited only for fall rates. The 2026-11-18 lift-cost
 regression, the push diagnostic and Step 0 used rewards only as telemetry, and
 no verdict rests on them. Their velocity-term values remain 0.15-scored.
+
+## 2026-11-28 — Ramp-End Rescore: v10 And Low-Velocity Retrained, Scored At 1 m/s
+
+**Question.** v10 and `walker_low_velocity_candidate` had no surviving
+checkpoints to re-score. Retrained from scratch on seeds 21–25, where do they
+sit in the corrected 1 m/s comparison?
+
+**What these runs are.** Each config is the current YAML, trained from
+scratch: 10M steps, 24 envs, 0.15 → 1.0 m/s ramp over 3M steps, commit 8a14d82.
+Both are new policies, not re-scores of the originals:
+- v10 was a single seed (21) on 2026-08-02; it is now five.
+- Low-velocity's 2026-07-27 policies resumed a chain of earlier checkpoints
+  (stochastic balance → low velocity → `velocity_sigma_010`) that cannot be
+  rebuilt. These runs are a new from-scratch baseline. Its YAML header still
+  says "resume from the stochastic-balance checkpoint", but the config sets no
+  resume path.
+
+v9's checkpoints date from 2026-11-16. The env refactors since (module split,
+config validation) were meant to preserve behaviour. Even so, a v10 − v9
+difference also includes any drift since then, not only `stance_duty`
+0.6 → 0.65, which is the only config difference.
+
+**Method.** The same eight conditions and forced-lift doses as the registered
+v14 evaluation, 100 stochastic episodes per cell, the same episode seeds. All
+four policies are paired per seed. Raw records and the reproduce command:
+[`experiments/ramp_end_rescore_2026-11-27/`](experiments/ramp_end_rescore_2026-11-27/README.md)
+(`retrain_summary.json`).
+
+**Returns are each config's own reward**, so they compare like-for-like only
+within a reward family. v9, v10 and v14 share the clipped-linear velocity
+term; v14 adds push-continuation terms. Low-velocity uses a Gaussian velocity
+term (σ 0.25) with different alive and penalty weights, so its returns are on
+another scale. **Falls and displacement are reward-free** and compare across
+all four.
+
+**Corrected comparison at 1 m/s** (pooled over seeds 21–25; R = mean return,
+F = fall rate, D = mean forward displacement in m):
+
+| Condition | v9 R / F / D | v14 R / F / D | v10 R / F / D | low-vel R / F / D |
+|---|---|---|---|---|
+| flat | 1313 / 6% / 13.2 | 1228 / 7% / 12.9 | 1279 / 7% / 13.1 | 564 / 35% / 9.7 |
+| uneven 2.5 cm | 857 / 60% / 8.0 | 961 / 45% / 9.2 | 687 / 77% / 6.6 | 393 / 69% / 7.2 |
+| obstacles 2 cm | 261 / 99% / 3.2 | 427 / 90% / 5.0 | 297 / 99% / 3.5 | 92 / 99% / 2.3 |
+| obstacles 3 cm | 158 / 100% / 2.1 | 195 / 99% / 2.6 | 173 / 100% / 2.3 | 56 / 100% / 1.6 |
+| obstacles 10 cm | 117 / 100% / 1.6 | 109 / 100% / 1.6 | 113 / 100% / 1.6 | 55 / 100% / 1.5 |
+| push 180 N | 822 / 67% / 9.0 | 1069 / 26% / 11.7 | 844 / 60% / 9.5 | 518 / 45% / 9.1 |
+| push 240 N | 462 / 95% / 5.4 | 765 / 65% / 8.8 | 471 / 92% / 5.8 | 407 / 69% / 7.5 |
+| push 90-step | 686 / 79% / 7.7 | 997 / 35% / 11.1 | 720 / 72% / 8.3 | 467 / 57% / 8.4 |
+
+Seeds with a significant paired difference (95% bootstrap over episode seeds),
+shown as up / down:
+
+| Condition | v10 − v9 return | v10 − v9 disp. | v10 − v14 return | v10 − v14 disp. | low-vel − v14 disp. |
+|---|---:|---:|---:|---:|---:|
+| flat | 2 / 2 | 1 / 2 | 3 / 2 | 3 / 0 | 0 / 5 |
+| uneven | 1 / 2 | 1 / 3 | 0 / 3 | 0 / 5 | 0 / 3 |
+| obstacles 2 cm | 3 / 2 | 3 / 2 | 2 / 3 | 1 / 3 | 0 / 4 |
+| obstacles 3 cm | 3 / 2 | 3 / 2 | 2 / 2 | 2 / 2 | 0 / 5 |
+| obstacles 10 cm | 1 / 3 | 1 / 1 | 2 / 1 | 3 / 1 | 1 / 2 |
+| push 180 N | 1 / 0 | 1 / 0 | 0 / 5 | 0 / 5 | 0 / 4 |
+| push 240 N | 1 / 0 | 0 / 1 | 0 / 5 | 0 / 5 | 0 / 3 |
+| push 90-step | 1 / 0 | 1 / 0 | 0 / 5 | 0 / 5 | 0 / 5 |
+
+**Reading.**
+- **v10 is indistinguishable from v9, not better.** Flat return and
+  displacement split 2/2 and 1/2 across seeds; most conditions split the same
+  way. Two conditions stand out:
+  - On uneven ground v10 falls more (77% vs 60%; displacement lower in 3/5).
+  - Under pushes it falls slightly less (60% vs 67% at 180 N), but only one
+    seed is significant.
+
+  This agrees with the 2026-08-02 rejection, which rested on gait-gate metrics
+  that returns never touched.
+- **v10 is bimodal across seeds.** On flat ground, seeds 21 and 22 fall in
+  16% and 11% of episodes (returns 976 and 1120). Seeds 23–25 fall in 2% each
+  (1339–1528). The original single-seed v10 (seed 21, 20% falls over 20
+  episodes) sat in the weaker mode. A single seed would not have shown that.
+- **v14 beats v10 under every push condition in 5/5 seeds**, on return and
+  displacement, and on uneven displacement in 5/5. On flat ground v10 walks
+  slightly further (displacement up in 3/5 seeds, down in 0). That is the
+  same flat cost v14 pays against v9.
+- **The from-scratch low-velocity baseline is the weakest walker on flat
+  ground.** It falls in 35% of episodes (22–43% by seed) and covers 9.7 m
+  against 12.9–13.2 m for the others, with displacement lower than v14 in 5/5
+  seeds. That is close to the 2026-07-27 resumed lineage (stochastic falls
+  25–60%, 5.7–10.4 m), so retraining from scratch did not change the picture.
+- **Low-velocity survives pushes better than v9 and v10, but not v14.** Its
+  fall rates are 45% / 69% / 57% at 180 N / 240 N / 90-step, against 60–95%
+  for v9 and v10 and 26–65% for v14. Its push displacement beats v9's in 4/5
+  seeds at 240 N. It falls more on flat ground yet less when pushed, which
+  fits a slower, lower-energy gait, not better balance. This is an
+  observation, not a tested mechanism.
+- **Forced lift at dose 0.4 does not transfer to low-velocity.** Its swing
+  clearance at that dose is 6–14 mm, against 18–35 mm for the clipped-linear
+  family, and the return change is indistinguishable from 0 in 5/5 seeds. The
+  dose scale assumes the clipped-linear gait, so low-velocity's forced-lift
+  row is not comparable.
+
+**Decision.** No standing changes. v14 remains the adopted policy. v10 stays
+rejected, now on five seeds. The low-velocity config is not a candidate. Its
+only edge is push survival over v9 and v10, which v14 already exceeds on
+every push condition.
