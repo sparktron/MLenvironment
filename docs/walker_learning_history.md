@@ -3985,3 +3985,161 @@ near the noise floor at 500 episodes per policy. The next step would be an
 intervention: a cadence-shaping arm, for example a touchdown-rate target,
 continued from v9 or v14 and evaluated on push_180. Pre-register it before
 running.
+
+## 2026-11-29 — v16 Cadence-Shaping Continuation From v14 (pre-registration)
+
+**Hypothesis (H-cadence-shaping).** Making v14 step at low-vel's cadence
+(about 6.5 touchdowns per second instead of 3.9–4.2) lowers its 180 N push
+falls. This is the intervention the 2026-11-28 cadence test called for:
+observational data could not settle cadence, because the policies' cadences
+do not overlap.
+
+**Prior, stated before training.** I expect this to be refuted or
+inconclusive.
+- v14 is the policy with the least support for the mechanism. Its push
+  survival does not change with its own cadence: r = 0.006, and the
+  exploratory slope is 0.3 points per Hz [−2.7, 3.3].
+- The test can only detect a large effect (see Power below).
+
+**How the target is set.** The existing `touchdown_rate` term cannot
+express a target, because it is one-sided. It only charges touchdowns that
+arrive closer together than `1 / (2 * max_cycle_frequency_hz)`.
+
+The term that sets cadence in v14 is the gait phase clock:
+- `phase_contact` pays the policy for matching a periodic anti-phase contact
+  schedule.
+- The schedule's period, `gait.cycle_period_s`, fixes the reference
+  touchdown rate at `2 / cycle_period_s`.
+
+Moving the period is therefore the touchdown-rate target. It is a config
+change only, with no new reward code.
+
+**Intervention.** [`walker_reward_v16_cadence_continuation`](../src/rl_framework/configs/experiments/walker_reward_v16_cadence_continuation.yaml)
+is the v14 config with three changes:
+- the experiment name;
+- `gait.cycle_period_s` 0.55 → **0.31 s**, which moves the reference
+  cadence from 3.64 to 6.45 touchdowns/s;
+- `reward.max_cycle_frequency_hz` 2.5 → **4.5**.
+  - The old cap, 5 touchdowns/s, would penalise the new target.
+  - The new cap is 9 touchdowns/s, about 1.4× the reference rate. v14's
+    cap was 1.375× its reference rate.
+
+Everything else stays at v14's settings:
+- push_180 training terrain;
+- `stance_duty` 0.6;
+- all reward weights, including the `touchdown_rate` weight of 1.0;
+- physics, observations and termination;
+- PPO hyperparameters;
+- the checkpoint's normalizer.
+
+The observation shape is unchanged (37). The phase input only advances
+faster.
+
+Training:
+- 5M steps, seeds 21–25, 24 envs, seeds run sequentially.
+- Each seed starts from its own v14 `final_model.zip`.
+- Launch command:
+
+```bash
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONUNBUFFERED=1 python -m rl_framework.cli.main multi-seed --config-name walker_reward_v16_cadence_continuation --seeds 21,22,23,24,25 --max-workers 1 --resume outputs/walker_reward_v14_push_continuation/seed_{seed}/checkpoints/final_model.zip
+```
+
+Frozen v14 checkpoints for seeds 21–25 (first 16 hex digits of the
+`final_model.zip` SHA-256):
+- 21: `dcc805f0225834b0`
+- 22: `c06c1e47c14262d4`
+- 23: `5e38e06b8f3c904f`
+- 24: `56f540dac2c3985c`
+- 25: `99e3ffdb96e44f1c`
+
+**Disclosure: a sanity check before registering.** This is not a result. I
+loaded frozen v14 seed 21 under the v16 config, with no training, and ran
+5 stochastic flat episodes.
+- v14 follows the faster clock immediately: cadence went from 4.0 to 6.0 Hz.
+- Its phase-contact match fell from 0.80 to 0.56.
+- It fell in 3 of 5 episodes, against 0 of 5 under its own clock.
+
+So the clock alone moves cadence. What the 5M steps must do is make the
+faster gait stable.
+
+**Evaluation.** The evaluator is frozen before training: `v16` was added to
+`scripts/walker_v14_evaluation.py` and `scripts/walker_gait_speed.py` in the
+commit that registers this entry.
+- Frozen v14 and v16 are evaluated in the same run with
+  `--policies v14,v16`.
+- Both scripts use 100 stochastic episodes per seed and condition, on the
+  registered episode seeds `seed..seed+99`.
+- These are the same episodes as v14's 2026-11-27 evaluation, so frozen
+  v14 must reproduce its registered counts:
+  - push_180 falls: 26, 27, 21, 29, 28
+  - flat falls: 12, 5, 6, 8, 3
+- If any count differs, the run is broken. Fix it before scoring.
+- Cadence uses `walker_gait_speed.py`'s steady-window measure: touchdowns of
+  either foot per second, from step 120 up to 30 steps before a fall.
+  Episodes with fewer than 60 such steps are dropped. A seed's cadence is
+  the mean over its episodes.
+- Outputs go to `docs/experiments/v16_cadence_<date>/`.
+
+**Decision rules.**
+
+1. **Manipulation check (gate).** v16's mean flat cadence must be at least
+   **5.5 Hz** in at least 4/5 seeds.
+   - If it fails, the test is **void**. There is no verdict on
+     H-cadence-shaping, v14 is retained, and retention is reported only.
+   - The next step would then be a dedicated two-sided touchdown-rate term,
+     pre-registered separately.
+2. **Primary: push_180 falls.** A seed is a win when v16's Wilson 95% fall
+   interval lies entirely below frozen v14's.
+   - 4–5 wins: H-cadence-shaping **holds**.
+   - 0–1 wins: **refuted**.
+   - 2–3 wins: **inconclusive**.
+3. **Retention: flat.** In at least 4/5 seeds, v16 must have:
+   - no more than 10 percentage points more falls than frozen v14, and
+   - flat displacement at least 90% of v14's.
+4. **Adopt v16** only if the gate passes, the primary holds and retention
+   passes. Otherwise retain v14.
+5. **Attribution (conditional).** Adoption tests the continuation as a
+   package. If the primary holds, a control is run before any claim that
+   cadence is the cause:
+   - Continue v14 for the same 5M steps with its config unchanged.
+   - Evaluate it the same way.
+   - Cadence is credited only if v16 beats that control under the primary
+     rule in 4–5 seeds. Otherwise the gain is attributed to extra push
+     training, and the mechanism stays open.
+   - The control is not run if the primary does not hold.
+
+**Reported, not scored.**
+- Cadence and step length on both conditions.
+- Per-push 60-step survival.
+- The held-out push conditions (240 N, 90-step timing).
+- Uneven and obstacles.
+- Flat return.
+- The pooled paired fall difference on push_180, with a 95% bootstrap
+  interval over episodes within each seed. The 500 episodes are paired by
+  seed, so this is more sensitive than the per-seed rule. It informs how an
+  inconclusive result is read but cannot change the verdict.
+
+**Power, stated in advance.** v14 falls in 21–29% of push_180 episodes.
+For a win, v16 needs at most these falls out of 100:
+
+| Seed | 21 | 22 | 23 | 24 | 25 |
+|---|---:|---:|---:|---:|---:|
+| Win needs ≤ | 10 | 11 | 7 | 13 | 12 |
+
+That is a cut of roughly 14–16 points per seed. The 2026-11-28 slopes put a
+plausible cadence effect at about 2–9 points per push before compounding, so
+a real but moderate effect can come out inconclusive.
+
+**Limits.**
+- Shortening the cycle also shortens each phase window:
+  - double support per step, 55 → 31 ms;
+  - swing, 0.22 → 0.12 s.
+  These shorter windows are part of the package and are not separated
+  from cadence itself.
+- The schedule fixes anti-phase ordering. Low-vel reaches its cadence
+  without a clock, so v16 reproduces low-vel's rate, not its gait.
+- The episode seeds overlap with training, as in v14.
+- The frozen v14 checkpoints live only under the gitignored `outputs/`.
+  The hashes above identify them, but they are not backed up.
+
+Training has not started.
