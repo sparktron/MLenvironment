@@ -23,6 +23,8 @@ CONFIGS = {
     # for the 2026-11-27 ramp-end rescore (from-scratch retrains).
     "v10": "walker_reward_v10_stance_duty",
     "lowvel": "walker_low_velocity_candidate",
+    # The 2026-11-29 cadence-shaping continuation, compared against frozen v14.
+    "v16": "walker_reward_v16_cadence_continuation",
 }
 REGISTERED_POLICIES = ("v9", "v14")
 

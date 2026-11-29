@@ -451,6 +451,11 @@ def main():
         action="store_true",
         help="With --analyse, run the H-cadence test instead of H-slow.",
     )
+    parser.add_argument(
+        "--policies",
+        default=",".join(POLICIES),
+        help="Comma-separated policies to record (default: the H-slow four).",
+    )
     args = parser.parse_args()
     if args.cadence and not args.analyse:
         parser.error("--cadence requires --analyse")
@@ -465,12 +470,16 @@ def main():
         parser.error("--seed and --out are required unless --analyse is given")
     if args.episodes < 1:
         parser.error("--episodes must be positive")
+    policies = [key.strip() for key in args.policies.split(",") if key.strip()]
+    unknown = sorted(set(policies) - set(CONFIGS))
+    if unknown or not policies:
+        parser.error(f"--policies must name some of {sorted(CONFIGS)}; got {unknown}")
     result = {
         "seed": args.seed,
         "episodes_per_condition": args.episodes,
         "terrains": {name: TERRAINS[name] for name in CONDITIONS},
         "policies": {
-            key: evaluate(CONFIGS[key], args.seed, args.episodes) for key in POLICIES
+            key: evaluate(CONFIGS[key], args.seed, args.episodes) for key in policies
         },
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
