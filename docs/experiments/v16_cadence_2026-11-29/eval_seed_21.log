@@ -1,0 +1,17 @@
+pybullet build time: Jan 29 2025 23:17:20
+walker_reward_v14_push_continuation 21 flat done
+walker_reward_v14_push_continuation 21 uneven done
+walker_reward_v14_push_continuation 21 obstacles_2cm done
+walker_reward_v14_push_continuation 21 obstacles_3cm done
+walker_reward_v14_push_continuation 21 obstacles_10cm done
+walker_reward_v14_push_continuation 21 push_180 done
+walker_reward_v14_push_continuation 21 push_strong done
+walker_reward_v14_push_continuation 21 push_timing done
+walker_reward_v16_cadence_continuation 21 flat done
+walker_reward_v16_cadence_continuation 21 uneven done
+walker_reward_v16_cadence_continuation 21 obstacles_2cm done
+walker_reward_v16_cadence_continuation 21 obstacles_3cm done
+walker_reward_v16_cadence_continuation 21 obstacles_10cm done
+walker_reward_v16_cadence_continuation 21 push_180 done
+walker_reward_v16_cadence_continuation 21 push_strong done
+walker_reward_v16_cadence_continuation 21 push_timing done
