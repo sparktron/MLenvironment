@@ -112,7 +112,13 @@ def transfer_summary(rows):
     }
 
 
-def evaluate(config_name, seed, episodes):
+def evaluate(config_name, seed, episodes, episode_base=None):
+    """Evaluate ``seed``'s checkpoint on episodes ``first..first+episodes-1``.
+
+    ``episode_base`` defaults to the training seed, which reproduces every
+    registered run before the 2026-11-30 adoption test.
+    """
+    first = seed if episode_base is None else episode_base
     cfg = to_container(load_config(config_name, str(DEFAULT_CONFIG_DIR)))
     cfg["seed"] = cfg["environment"]["seed"] = seed
     cfg.setdefault("evaluation", {})["workers"] = 1
@@ -129,10 +135,10 @@ def evaluate(config_name, seed, episodes):
     }
     for name, terrain in TERRAINS.items():
         cfg["environment"]["terrain"] = terrain
-        set_random_seed(seed, using_cuda=False)
+        set_random_seed(first, using_cuda=False)
         env = wd._evaluation_env(cfg, path, 1)
         try:
-            rows = transfer_rows(env, model, seed, episodes, terrain)
+            rows = transfer_rows(env, model, first, episodes, terrain)
         finally:
             env.close()
         result["transfer"][name] = {"rows": rows, "summary": transfer_summary(rows)}
@@ -142,8 +148,8 @@ def evaluate(config_name, seed, episodes):
     try:
         base = None
         for dose in (0.0, 0.4):
-            set_random_seed(seed, using_cuda=False)
-            rows = run_dose(model, env, seed, episodes, dose, pulse_steps=8)
+            set_random_seed(first, using_cuda=False)
+            rows = run_dose(model, env, first, episodes, dose, pulse_steps=8)
             base = rows if base is None else base
             result["forced_lift"][str(dose)] = {
                 "rows": rows,
@@ -164,6 +170,12 @@ def main():
         default=",".join(REGISTERED_POLICIES),
         help="Comma-separated policies to run (default: the registered v9,v14).",
     )
+    parser.add_argument(
+        "--episode-seed-base",
+        type=int,
+        help="First episode seed (default: the training seed, as in every "
+        "registered run before the 2026-11-30 adoption test).",
+    )
     args = parser.parse_args()
     if args.episodes < 1:
         parser.error("--episodes must be positive")
@@ -174,9 +186,15 @@ def main():
     result = {
         "seed": args.seed,
         "episodes_per_condition": args.episodes,
+        "episode_seed_base": (
+            args.seed if args.episode_seed_base is None else args.episode_seed_base
+        ),
         "terrains": TERRAINS,
         "policies": {
-            key: evaluate(CONFIGS[key], args.seed, args.episodes) for key in policies
+            key: evaluate(
+                CONFIGS[key], args.seed, args.episodes, args.episode_seed_base
+            )
+            for key in policies
         },
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
