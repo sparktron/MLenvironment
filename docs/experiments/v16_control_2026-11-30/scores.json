@@ -1,0 +1,1381 @@
+{
+  "gate": {
+    "control_seeds_at_or_below_4.5Hz": 5,
+    "passes": true
+  },
+  "primary": {
+    "v16_minus_control_points": -16.6,
+    "ci95": [
+      -20.999999999999996,
+      -12.6
+    ],
+    "seeds_v16_fewer_falls": 5,
+    "verdict": "credited"
+  },
+  "reported": {
+    "pooled": {
+      "push_180": {
+        "v16_minus_control": {
+          "points": -16.6,
+          "ci95": [
+            -20.999999999999996,
+            -12.6
+          ]
+        },
+        "control_minus_v14": {
+          "points": -3.0,
+          "ci95": [
+            -8.2,
+            2.0049999999999746
+          ]
+        },
+        "v16_minus_v14": {
+          "points": -19.6,
+          "ci95": [
+            -24.0,
+            -15.2
+          ]
+        },
+        "share_attributable_to_cadence": {
+          "share": 0.8469387755102041,
+          "ci95": [
+            0.6250000000000001,
+            1.1304347826086958
+          ]
+        }
+      },
+      "flat": {
+        "v16_minus_control": {
+          "points": -2.6,
+          "ci95": [
+            -4.8,
+            -0.5950000000000272
+          ]
+        },
+        "control_minus_v14": {
+          "points": -2.6,
+          "ci95": [
+            -5.4,
+            0.20000000000000018
+          ]
+        },
+        "v16_minus_v14": {
+          "points": -5.2,
+          "ci95": [
+            -7.799999999999999,
+            -2.8
+          ]
+        },
+        "share_attributable_to_cadence": {
+          "share": 0.5,
+          "ci95": [
+            0.10526315789473685,
+            1.0743055555555543
+          ]
+        }
+      }
+    }
+  },
+  "per_seed": {
+    "21": {
+      "transfer": {
+        "push_180": {
+          "v14_falls": 26,
+          "v16_falls": 1,
+          "v14ctl_falls": 21,
+          "v14_ci95": [
+            0.18404698413091963,
+            0.3537098952781987
+          ],
+          "v16_ci95": [
+            0.0017674320446096452,
+            0.05448619674900669
+          ],
+          "v14ctl_ci95": [
+            0.14165654017044627,
+            0.2997996891155716
+          ],
+          "v14_displacement": 11.700813646274673,
+          "v16_displacement": 14.212508847771037,
+          "v14ctl_displacement": 11.928611732544493,
+          "v14_return": 1051.0443194071165,
+          "v16_return": 1387.9540243643198,
+          "v14ctl_return": 1113.8424146417972,
+          "v16_below_control": true,
+          "control_below_v14": false
+        },
+        "push_strong": {
+          "v14_falls": 59,
+          "v16_falls": 29,
+          "v14ctl_falls": 62,
+          "v14_ci95": [
+            0.49201429976362127,
+            0.6813268704579594
+          ],
+          "v16_ci95": [
+            0.21014835693844297,
+            0.3853889125445355
+          ],
+          "v14ctl_ci95": [
+            0.5220975521761144,
+            0.7090240081193264
+          ],
+          "v14_displacement": 9.460643396337865,
+          "v16_displacement": 12.32922196353941,
+          "v14ctl_displacement": 9.65280109823853,
+          "v14_return": 813.7305690330728,
+          "v16_return": 1156.7934959795002,
+          "v14ctl_return": 848.2010282549261,
+          "v16_below_control": true,
+          "control_below_v14": false
+        },
+        "push_timing": {
+          "v14_falls": 36,
+          "v16_falls": 4,
+          "v14ctl_falls": 29,
+          "v14_ci95": [
+            0.2727122033881362,
+            0.45764597626718284
+          ],
+          "v16_ci95": [
+            0.01566330388275538,
+            0.09837071498472119
+          ],
+          "v14ctl_ci95": [
+            0.21014835693844297,
+            0.3853889125445355
+          ],
+          "v14_displacement": 11.124554180135004,
+          "v16_displacement": 14.070287691621138,
+          "v14ctl_displacement": 11.508793596373744,
+          "v14_return": 990.12607430202,
+          "v16_return": 1354.779684450302,
+          "v14ctl_return": 1051.7364050449667,
+          "v16_below_control": true,
+          "control_below_v14": false
+        },
+        "flat": {
+          "v14_falls": 12,
+          "v16_falls": 0,
+          "v14ctl_falls": 4,
+          "v14_ci95": [
+            0.06999406407369686,
+            0.19812099499074032
+          ],
+          "v16_ci95": [
+            0.0,
+            0.03699349876899627
+          ],
+          "v14ctl_ci95": [
+            0.01566330388275538,
+            0.09837071498472119
+          ],
+          "v14_displacement": 12.581176328928132,
+          "v16_displacement": 14.308759473060972,
+          "v14ctl_displacement": 13.100078957335917,
+          "v14_return": 1166.3511933304937,
+          "v16_return": 1426.4924719008047,
+          "v14ctl_return": 1268.7375799341091,
+          "v16_below_control": false,
+          "control_below_v14": false
+        },
+        "uneven": {
+          "v14_falls": 68,
+          "v16_falls": 13,
+          "v14ctl_falls": 47,
+          "v14_ci95": [
+            0.583373813107172,
+            0.7633085273359894
+          ],
+          "v16_ci95": [
+            0.07757167395660301,
+            0.20980351513245427
+          ],
+          "v14ctl_ci95": [
+            0.37510817888094034,
+            0.5671114310451995
+          ],
+          "v14_displacement": 7.894229084854121,
+          "v16_displacement": 11.415594068947582,
+          "v14ctl_displacement": 8.931577747872588,
+          "v14_return": 779.212210913503,
+          "v16_return": 1253.931765407649,
+          "v14ctl_return": 950.33148807729,
+          "v16_below_control": true,
+          "control_below_v14": true
+        },
+        "obstacles_2cm": {
+          "v14_falls": 97,
+          "v16_falls": 54,
+          "v14ctl_falls": 90,
+          "v14_ci95": [
+            0.9154806351014251,
+            0.9897454760557185
+          ],
+          "v16_ci95": [
+            0.4426486024827802,
+            0.6343919176157
+          ],
+          "v14ctl_ci95": [
+            0.8256343377898756,
+            0.9447708631949274
+          ],
+          "v14_displacement": 4.507616475031743,
+          "v16_displacement": 9.460421330585119,
+          "v14ctl_displacement": 5.7604786850613365,
+          "v14_return": 365.2567169217723,
+          "v16_return": 878.6751517816751,
+          "v14ctl_return": 500.8018206365593,
+          "v16_below_control": true,
+          "control_below_v14": false
+        },
+        "obstacles_3cm": {
+          "v14_falls": 100,
+          "v16_falls": 100,
+          "v14ctl_falls": 100,
+          "v14_ci95": [
+            0.9630065012310038,
+            1.0
+          ],
+          "v16_ci95": [
+            0.9630065012310038,
+            1.0
+          ],
+          "v14ctl_ci95": [
+            0.9630065012310038,
+            1.0
+          ],
+          "v14_displacement": 2.6989224949876474,
+          "v16_displacement": 3.7725461148135975,
+          "v14ctl_displacement": 3.1556656716341287,
+          "v14_return": 201.7733994097328,
+          "v16_return": 305.1766450659896,
+          "v14ctl_return": 248.8503716323161,
+          "v16_below_control": false,
+          "control_below_v14": false
+        },
+        "obstacles_10cm": {
+          "v14_falls": 100,
+          "v16_falls": 100,
+          "v14ctl_falls": 100,
+          "v14_ci95": [
+            0.9630065012310038,
+            1.0
+          ],
+          "v16_ci95": [
+            0.9630065012310038,
+            1.0
+          ],
+          "v14ctl_ci95": [
+            0.9630065012310038,
+            1.0
+          ],
+          "v14_displacement": 1.569567786205922,
+          "v16_displacement": 1.5944650449656013,
+          "v14ctl_displacement": 1.522394701344918,
+          "v14_return": 110.39158510634503,
+          "v16_return": 112.80036836800427,
+          "v14ctl_return": 109.77704457522952,
+          "v16_below_control": false,
+          "control_below_v14": false
+        }
+      },
+      "gait": {
+        "flat": {
+          "v14": {
+            "episodes_used": 96,
+            "steady_velocity": 1.0532292339718172,
+            "cadence_hz": 4.077294320115089,
+            "step_length_m": 0.2583157239289235
+          },
+          "v16": {
+            "episodes_used": 100,
+            "steady_velocity": 1.109062903235294,
+            "cadence_hz": 6.327352941176472,
+            "step_length_m": 0.17528070799051731
+          },
+          "v14ctl": {
+            "episodes_used": 98,
+            "steady_velocity": 1.0485861307679638,
+            "cadence_hz": 3.9055905190358975,
+            "step_length_m": 0.2684833767536924
+          }
+        },
+        "push_180": {
+          "v14": {
+            "episodes_used": 93,
+            "steady_velocity": 1.045057752982207,
+            "cadence_hz": 4.1362456341236555,
+            "step_length_m": 0.25265853274297206
+          },
+          "v16": {
+            "episodes_used": 100,
+            "steady_velocity": 1.1080033303320682,
+            "cadence_hz": 6.277229601518027,
+            "step_length_m": 0.17651151872222723
+          },
+          "v14ctl": {
+            "episodes_used": 91,
+            "steady_velocity": 1.0471307356557586,
+            "cadence_hz": 3.9025326693542173,
+            "step_length_m": 0.2683208122455092
+          }
+        }
+      },
+      "forced_lift": {
+        "0.0": {
+          "v14_falls": 12,
+          "v16_falls": 0,
+          "v14ctl_falls": 4
+        },
+        "0.4": {
+          "v14_falls": 17,
+          "v16_falls": 33,
+          "v14ctl_falls": 24
+        }
+      },
+      "gate_control_cadence_ok": true,
+      "v16_fewer_push_falls_than_control": true
+    },
+    "22": {
+      "transfer": {
+        "push_180": {
+          "v14_falls": 27,
+          "v16_falls": 13,
+          "v14ctl_falls": 21,
+          "v14_ci95": [
+            0.19269584096677833,
+            0.36432116846696
+          ],
+          "v16_ci95": [
+            0.07757167395660301,
+            0.20980351513245427
+          ],
+          "v14ctl_ci95": [
+            0.14165654017044627,
+            0.2997996891155716
+          ],
+          "v14_displacement": 11.70636748650408,
+          "v16_displacement": 13.48991097788466,
+          "v14ctl_displacement": 12.196010531534377,
+          "v14_return": 1108.2925153704518,
+          "v16_return": 1308.4089281988054,
+          "v14ctl_return": 1220.5552988865672,
+          "v16_below_control": false,
+          "control_below_v14": false
+        },
+        "push_strong": {
+          "v14_falls": 67,
+          "v16_falls": 33,
+          "v14ctl_falls": 58,
+          "v14_ci95": [
+            0.5730534371634074,
+            0.754368773255134
+          ],
+          "v16_ci95": [
+            0.24563122674486615,
+            0.4269465628365927
+          ],
+          "v14ctl_ci95": [
+            0.48206486626332634,
+            0.6720161739336342
+          ],
+          "v14_displacement": 8.858686266718891,
+          "v16_displacement": 11.9292476603598,
+          "v14ctl_displacement": 9.437477873337377,
+          "v14_return": 795.2090697944304,
+          "v16_return": 1121.9650712286484,
+          "v14ctl_return": 892.7243294110242,
+          "v16_below_control": true,
+          "control_below_v14": false
+        },
+        "push_timing": {
+          "v14_falls": 35,
+          "v16_falls": 12,
+          "v14ctl_falls": 21,
+          "v14_ci95": [
+            0.2636424818146032,
+            0.4474555678160957
+          ],
+          "v16_ci95": [
+            0.06999406407369686,
+            0.19812099499074032
+          ],
+          "v14ctl_ci95": [
+            0.14165654017044627,
+            0.2997996891155716
+          ],
+          "v14_displacement": 11.205820892640734,
+          "v16_displacement": 13.739401014546171,
+          "v14ctl_displacement": 12.199730811817371,
+          "v14_return": 1034.7794466931673,
+          "v16_return": 1320.8411759886703,
+          "v14ctl_return": 1215.0434098593919,
+          "v16_below_control": false,
+          "control_below_v14": false
+        },
+        "flat": {
+          "v14_falls": 5,
+          "v16_falls": 1,
+          "v14ctl_falls": 3,
+          "v14_ci95": [
+            0.021543679017992173,
+            0.1117504698741045
+          ],
+          "v16_ci95": [
+            0.0017674320446096452,
+            0.05448619674900669
+          ],
+          "v14ctl_ci95": [
+            0.010254523944281516,
+            0.08451936489857499
+          ],
+          "v14_displacement": 13.221970674218626,
+          "v16_displacement": 14.545520203692256,
+          "v14ctl_displacement": 13.383011925860126,
+          "v14_return": 1308.6469359317093,
+          "v16_return": 1450.3686844077756,
+          "v14ctl_return": 1387.443995464423,
+          "v16_below_control": false,
+          "control_below_v14": false
+        },
+        "uneven": {
+          "v14_falls": 22,
+          "v16_falls": 23,
+          "v14ctl_falls": 28,
+          "v14_ci95": [
+            0.15001282338296418,
+            0.3107035359276738
+          ],
+          "v16_ci95": [
+            0.15843265832598313,
+            0.3215438310092749
+          ],
+          "v14ctl_ci95": [
+            0.2013968515708077,
+            0.3748802878875508
+          ],
+          "v14_displacement": 11.490754058979071,
+          "v16_displacement": 10.669449038892706,
+          "v14ctl_displacement": 10.585104849581073,
+          "v14_return": 1256.0377725165063,
+          "v16_return": 1202.8887350485866,
+          "v14ctl_return": 1223.1301533767025,
+          "v16_below_control": false,
+          "control_below_v14": false
+        },
+        "obstacles_2cm": {
+          "v14_falls": 73,
+          "v16_falls": 50,
+          "v14ctl_falls": 69,
+          "v14_ci95": [
+            0.6356788315330401,
+            0.8073041590332216
+          ],
+          "v16_ci95": [
+            0.40383152963549296,
+            0.596168470364507
+          ],
+          "v14ctl_ci95": [
+            0.5937394420163071,
+            0.7722030284514743
+          ],
+          "v14_displacement": 7.58438688392277,
+          "v16_displacement": 8.678002844955559,
+          "v14ctl_displacement": 7.653033463749101,
+          "v14_return": 693.2735513879882,
+          "v16_return": 857.9056723380326,
+          "v14ctl_return": 723.9383908057926,
+          "v16_below_control": false,
+          "control_below_v14": false
+        },
+        "obstacles_3cm": {
+          "v14_falls": 99,
+          "v16_falls": 93,
+          "v14ctl_falls": 100,
+          "v14_ci95": [
+            0.9455138032509935,
+            0.9982325679553905
+          ],
+          "v16_ci95": [
+            0.8625048519384759,
+            0.9656807391201874
+          ],
+          "v14ctl_ci95": [
+            0.9630065012310038,
+            1.0
+          ],
+          "v14_displacement": 3.5333055431979647,
+          "v16_displacement": 4.7388347282452745,
+          "v14ctl_displacement": 3.5893196018182927,
+          "v14_return": 285.33784989336317,
+          "v16_return": 427.53252311434983,
+          "v14ctl_return": 299.642526870944,
+          "v16_below_control": false,
+          "control_below_v14": false
+        },
+        "obstacles_10cm": {
+          "v14_falls": 100,
+          "v16_falls": 100,
+          "v14ctl_falls": 100,
+          "v14_ci95": [
+            0.9630065012310038,
+            1.0
+          ],
+          "v16_ci95": [
+            0.9630065012310038,
+            1.0
+          ],
+          "v14ctl_ci95": [
+            0.9630065012310038,
+            1.0
+          ],
+          "v14_displacement": 1.5605506158643385,
+          "v16_displacement": 1.53962957018451,
+          "v14ctl_displacement": 1.5622159679506549,
+          "v14_return": 112.74354906488665,
+          "v16_return": 120.27261933341565,
+          "v14ctl_return": 113.49251933551125,
+          "v16_below_control": false,
+          "control_below_v14": false
+        }
+      },
+      "gait": {
+        "flat": {
+          "v14": {
+            "episodes_used": 98,
+            "steady_velocity": 1.0610589922893556,
+            "cadence_hz": 3.952558834039261,
+            "step_length_m": 0.2684486270391633
+          },
+          "v16": {
+            "episodes_used": 99,
+            "steady_velocity": 1.1433937014260251,
+            "cadence_hz": 6.389483065953655,
+            "step_length_m": 0.17894932807923003
+          },
+          "v14ctl": {
+            "episodes_used": 99,
+            "steady_velocity": 1.0586262065031793,
+            "cadence_hz": 3.8410356554545935,
+            "step_length_m": 0.27560957550598136
+          }
+        },
+        "push_180": {
+          "v14": {
+            "episodes_used": 94,
+            "steady_velocity": 1.0597874265516845,
+            "cadence_hz": 4.009058509774189,
+            "step_length_m": 0.264348206434976
+          },
+          "v16": {
+            "episodes_used": 95,
+            "steady_velocity": 1.1337770774219529,
+            "cadence_hz": 6.362603124381814,
+            "step_length_m": 0.17819390197028984
+          },
+          "v14ctl": {
+            "episodes_used": 96,
+            "steady_velocity": 1.0449512126831053,
+            "cadence_hz": 3.9158285206669503,
+            "step_length_m": 0.26685315947010047
+          }
+        }
+      },
+      "forced_lift": {
+        "0.0": {
+          "v14_falls": 5,
+          "v16_falls": 1,
+          "v14ctl_falls": 3
+        },
+        "0.4": {
+          "v14_falls": 15,
+          "v16_falls": 11,
+          "v14ctl_falls": 15
+        }
+      },
+      "gate_control_cadence_ok": true,
+      "v16_fewer_push_falls_than_control": true
+    },
+    "23": {
+      "transfer": {
+        "push_180": {
+          "v14_falls": 21,
+          "v16_falls": 11,
+          "v14ctl_falls": 46,
+          "v14_ci95": [
+            0.14165654017044627,
+            0.2997996891155716
+          ],
+          "v16_ci95": [
+            0.06254196329419368,
+            0.18631296574562342
+          ],
+          "v14ctl_ci95": [
+            0.3656080823843,
+            0.5573513975172198
+          ],
+          "v14_displacement": 11.825541533586994,
+          "v16_displacement": 13.134939304010448,
+          "v14ctl_displacement": 9.973731538337153,
+          "v14_return": 1084.1213547781438,
+          "v16_return": 1240.8356016608398,
+          "v14ctl_return": 891.4098800560247,
+          "v16_below_control": true,
+          "control_below_v14": false
+        },
+        "push_strong": {
+          "v14_falls": 68,
+          "v16_falls": 39,
+          "v14ctl_falls": 72,
+          "v14_ci95": [
+            0.583373813107172,
+            0.7633085273359894
+          ],
+          "v16_ci95": [
+            0.3001687394111505,
+            0.48796983031802876
+          ],
+          "v14ctl_ci95": [
+            0.6251197121124493,
+            0.7986031484291923
+          ],
+          "v14_displacement": 8.222608032668532,
+          "v16_displacement": 11.092859647786979,
+          "v14ctl_displacement": 7.710334939995408,
+          "v14_return": 710.0705997529008,
+          "v16_return": 1008.50857857591,
+          "v14ctl_return": 663.0897068966576,
+          "v16_below_control": true,
+          "control_below_v14": false
+        },
+        "push_timing": {
+          "v14_falls": 26,
+          "v16_falls": 12,
+          "v14ctl_falls": 50,
+          "v14_ci95": [
+            0.18404698413091963,
+            0.3537098952781987
+          ],
+          "v16_ci95": [
+            0.06999406407369686,
+            0.19812099499074032
+          ],
+          "v14ctl_ci95": [
+            0.40383152963549296,
+            0.596168470364507
+          ],
+          "v14_displacement": 11.408605915827145,
+          "v16_displacement": 13.011603250026067,
+          "v14ctl_displacement": 9.938792030317595,
+          "v14_return": 1034.3654757176735,
+          "v16_return": 1220.6052521816155,
+          "v14ctl_return": 881.519466690992,
+          "v16_below_control": true,
+          "control_below_v14": false
+        },
+        "flat": {
+          "v14_falls": 6,
+          "v16_falls": 2,
+          "v14ctl_falls": 8,
+          "v14_ci95": [
+            0.027786123800628143,
+            0.12476815511608857
+          ],
+          "v16_ci95": [
+            0.0055019675006616475,
+            0.07001179131757478
+          ],
+          "v14ctl_ci95": [
+            0.04109346127318457,
+            0.1499810776927723
+          ],
+          "v14_displacement": 12.643030490995754,
+          "v16_displacement": 13.775325319621086,
+          "v14ctl_displacement": 12.638178999987026,
+          "v14_return": 1213.1416538575486,
+          "v16_return": 1350.4511261646303,
+          "v14ctl_return": 1191.8049312897447,
+          "v16_below_control": false,
+          "control_below_v14": false
+        },
+        "uneven": {
+          "v14_falls": 26,
+          "v16_falls": 21,
+          "v14ctl_falls": 59,
+          "v14_ci95": [
+            0.18404698413091963,
+            0.3537098952781987
+          ],
+          "v16_ci95": [
+            0.14165654017044627,
+            0.2997996891155716
+          ],
+          "v14ctl_ci95": [
+            0.49201429976362127,
+            0.6813268704579594
+          ],
+          "v14_displacement": 9.42239365395841,
+          "v16_displacement": 11.685459484359114,
+          "v14ctl_displacement": 8.001491033268671,
+          "v14_return": 1026.571586126026,
+          "v16_return": 1221.5802745423039,
+          "v14ctl_return": 833.0736891729622,
+          "v16_below_control": true,
+          "control_below_v14": false
+        },
+        "obstacles_2cm": {
+          "v14_falls": 80,
+          "v16_falls": 71,
+          "v14ctl_falls": 98,
+          "v14_ci95": [
+            0.7111708336357507,
+            0.8666330671028517
+          ],
+          "v16_ci95": [
+            0.6146110874554646,
+            0.7898516430615571
+          ],
+          "v14ctl_ci95": [
+            0.9299882086824253,
+            0.9944980324993383
+          ],
+          "v14_displacement": 5.882783335985231,
+          "v16_displacement": 7.564561049218364,
+          "v14ctl_displacement": 4.520005886628371,
+          "v14_return": 514.205320315863,
+          "v16_return": 687.6063889881444,
+          "v14ctl_return": 369.12325361596913,
+          "v16_below_control": true,
+          "control_below_v14": false
+        },
+        "obstacles_3cm": {
+          "v14_falls": 98,
+          "v16_falls": 100,
+          "v14ctl_falls": 100,
+          "v14_ci95": [
+            0.9299882086824253,
+            0.9944980324993383
+          ],
+          "v16_ci95": [
+            0.9630065012310038,
+            1.0
+          ],
+          "v14ctl_ci95": [
+            0.9630065012310038,
+            1.0
+          ],
+          "v14_displacement": 2.855240024391492,
+          "v16_displacement": 3.135422740282692,
+          "v14ctl_displacement": 2.5009282082397046,
+          "v14_return": 222.37098162226263,
+          "v16_return": 244.07938064793845,
+          "v14ctl_return": 189.62880190154203,
+          "v16_below_control": false,
+          "control_below_v14": false
+        },
+        "obstacles_10cm": {
+          "v14_falls": 100,
+          "v16_falls": 100,
+          "v14ctl_falls": 100,
+          "v14_ci95": [
+            0.9630065012310038,
+            1.0
+          ],
+          "v16_ci95": [
+            0.9630065012310038,
+            1.0
+          ],
+          "v14ctl_ci95": [
+            0.9630065012310038,
+            1.0
+          ],
+          "v14_displacement": 1.6288872121520128,
+          "v16_displacement": 1.6224283470743714,
+          "v14ctl_displacement": 1.6057928315664598,
+          "v14_return": 108.70032370865607,
+          "v16_return": 110.01584054439627,
+          "v14ctl_return": 112.43609511285554,
+          "v16_below_control": false,
+          "control_below_v14": false
+        }
+      },
+      "gait": {
+        "flat": {
+          "v14": {
+            "episodes_used": 99,
+            "steady_velocity": 1.0175925023874561,
+            "cadence_hz": 4.124760460295244,
+            "step_length_m": 0.2467034176124299
+          },
+          "v16": {
+            "episodes_used": 99,
+            "steady_velocity": 1.0832768927240317,
+            "cadence_hz": 6.321827904715605,
+            "step_length_m": 0.17135501140674664
+          },
+          "v14ctl": {
+            "episodes_used": 99,
+            "steady_velocity": 1.0251861633661485,
+            "cadence_hz": 4.061469104529756,
+            "step_length_m": 0.2524175703374817
+          }
+        },
+        "push_180": {
+          "v14": {
+            "episodes_used": 98,
+            "steady_velocity": 1.0067659860800193,
+            "cadence_hz": 4.162284936468989,
+            "step_length_m": 0.24187819946178263
+          },
+          "v16": {
+            "episodes_used": 96,
+            "steady_velocity": 1.0841060464494046,
+            "cadence_hz": 6.3426499933895775,
+            "step_length_m": 0.17092320206526912
+          },
+          "v14ctl": {
+            "episodes_used": 93,
+            "steady_velocity": 1.0139836833905385,
+            "cadence_hz": 4.119439005312688,
+            "step_length_m": 0.24614606068516642
+          }
+        }
+      },
+      "forced_lift": {
+        "0.0": {
+          "v14_falls": 6,
+          "v16_falls": 2,
+          "v14ctl_falls": 8
+        },
+        "0.4": {
+          "v14_falls": 22,
+          "v16_falls": 14,
+          "v14ctl_falls": 33
+        }
+      },
+      "gate_control_cadence_ok": true,
+      "v16_fewer_push_falls_than_control": true
+    },
+    "24": {
+      "transfer": {
+        "push_180": {
+          "v14_falls": 29,
+          "v16_falls": 8,
+          "v14ctl_falls": 19,
+          "v14_ci95": [
+            0.21014835693844297,
+            0.3853889125445355
+          ],
+          "v16_ci95": [
+            0.04109346127318457,
+            0.1499810776927723
+          ],
+          "v14ctl_ci95": [
+            0.12514751467908536,
+            0.27778845455769235
+          ],
+          "v14_displacement": 11.065716188482805,
+          "v16_displacement": 13.15373928267622,
+          "v14ctl_displacement": 12.665526211092732,
+          "v14_return": 993.079765176742,
+          "v16_return": 1268.9411618249724,
+          "v14ctl_return": 1132.5037870970448,
+          "v16_below_control": false,
+          "control_below_v14": false
+        },
+        "push_strong": {
+          "v14_falls": 64,
+          "v16_falls": 29,
+          "v14ctl_falls": 66,
+          "v14_ci95": [
+            0.5423540237328172,
+            0.7272877966118639
+          ],
+          "v16_ci95": [
+            0.21014835693844297,
+            0.3853889125445355
+          ],
+          "v14ctl_ci95": [
+            0.56277728776086,
+            0.7453847926330613
+          ],
+          "v14_displacement": 8.582804063146886,
+          "v16_displacement": 11.781218928331358,
+          "v14ctl_displacement": 9.175822723302172,
+          "v14_return": 727.4736479493102,
+          "v16_return": 1097.6904037633385,
+          "v14ctl_return": 776.2552513971907,
+          "v16_below_control": true,
+          "control_below_v14": false
+        },
+        "push_timing": {
+          "v14_falls": 41,
+          "v16_falls": 14,
+          "v14ctl_falls": 29,
+          "v14_ci95": [
+            0.3186731295420407,
+            0.5079857002363788
+          ],
+          "v16_ci95": [
+            0.08526343626497376,
+            0.2213718828487036
+          ],
+          "v14ctl_ci95": [
+            0.21014835693844297,
+            0.3853889125445355
+          ],
+          "v14_displacement": 10.306674821406375,
+          "v16_displacement": 12.849766379463341,
+          "v14ctl_displacement": 11.854923541324005,
+          "v14_return": 902.5535419796314,
+          "v16_return": 1229.455719996531,
+          "v14ctl_return": 1042.7345498750449,
+          "v16_below_control": false,
+          "control_below_v14": false
+        },
+        "flat": {
+          "v14_falls": 8,
+          "v16_falls": 5,
+          "v14ctl_falls": 3,
+          "v14_ci95": [
+            0.04109346127318457,
+            0.1499810776927723
+          ],
+          "v16_ci95": [
+            0.021543679017992173,
+            0.1117504698741045
+          ],
+          "v14ctl_ci95": [
+            0.010254523944281516,
+            0.08451936489857499
+          ],
+          "v14_displacement": 12.333508747147016,
+          "v16_displacement": 13.36358847434537,
+          "v14ctl_displacement": 13.92309386397403,
+          "v14_return": 1145.439725292045,
+          "v16_return": 1316.520874861761,
+          "v14ctl_return": 1273.337721073695,
+          "v16_below_control": false,
+          "control_below_v14": false
+        },
+        "uneven": {
+          "v14_falls": 60,
+          "v16_falls": 43,
+          "v14ctl_falls": 26,
+          "v14_ci95": [
+            0.5020025860174634,
+            0.6905987142287374
+          ],
+          "v16_ci95": [
+            0.33733298455633143,
+            0.5278461052713281
+          ],
+          "v14ctl_ci95": [
+            0.18404698413091963,
+            0.3537098952781987
+          ],
+          "v14_displacement": 7.441462357797983,
+          "v16_displacement": 10.344530997811425,
+          "v14ctl_displacement": 10.599277270687924,
+          "v14_return": 769.6470535931446,
+          "v16_return": 1048.972086944796,
+          "v14ctl_return": 1102.462422908847,
+          "v16_below_control": false,
+          "control_below_v14": true
+        },
+        "obstacles_2cm": {
+          "v14_falls": 100,
+          "v16_falls": 87,
+          "v14ctl_falls": 91,
+          "v14_ci95": [
+            0.9630065012310038,
+            1.0
+          ],
+          "v16_ci95": [
+            0.7901964848675458,
+            0.922428326043397
+          ],
+          "v14ctl_ci95": [
+            0.8377378707781101,
+            0.9519274602313131
+          ],
+          "v14_displacement": 3.3961358047870704,
+          "v16_displacement": 5.730159328044025,
+          "v14ctl_displacement": 5.319476846648549,
+          "v14_return": 266.678705240289,
+          "v16_return": 505.4780796282858,
+          "v14ctl_return": 444.493402877795,
+          "v16_below_control": false,
+          "control_below_v14": true
+        },
+        "obstacles_3cm": {
+          "v14_falls": 100,
+          "v16_falls": 100,
+          "v14ctl_falls": 100,
+          "v14_ci95": [
+            0.9630065012310038,
+            1.0
+          ],
+          "v16_ci95": [
+            0.9630065012310038,
+            1.0
+          ],
+          "v14ctl_ci95": [
+            0.9630065012310038,
+            1.0
+          ],
+          "v14_displacement": 2.107270976327299,
+          "v16_displacement": 2.2255226119168228,
+          "v14ctl_displacement": 2.1529696001147687,
+          "v14_return": 151.71389456019256,
+          "v16_return": 167.71555790376186,
+          "v14ctl_return": 157.6233431926952,
+          "v16_below_control": false,
+          "control_below_v14": false
+        },
+        "obstacles_10cm": {
+          "v14_falls": 100,
+          "v16_falls": 100,
+          "v14ctl_falls": 100,
+          "v14_ci95": [
+            0.9630065012310038,
+            1.0
+          ],
+          "v16_ci95": [
+            0.9630065012310038,
+            1.0
+          ],
+          "v14ctl_ci95": [
+            0.9630065012310038,
+            1.0
+          ],
+          "v14_displacement": 1.5786655619856886,
+          "v16_displacement": 1.6012553993345562,
+          "v14ctl_displacement": 1.5891290956253048,
+          "v14_return": 106.450910612404,
+          "v16_return": 114.44167583690607,
+          "v14ctl_return": 112.33034075010954,
+          "v16_below_control": false,
+          "control_below_v14": false
+        }
+      },
+      "gait": {
+        "flat": {
+          "v14": {
+            "episodes_used": 96,
+            "steady_velocity": 1.0144900011921372,
+            "cadence_hz": 4.156062433586339,
+            "step_length_m": 0.2440988357137638
+          },
+          "v16": {
+            "episodes_used": 95,
+            "steady_velocity": 1.0926500718266252,
+            "cadence_hz": 6.360371517027864,
+            "step_length_m": 0.17179029069314639
+          },
+          "v14ctl": {
+            "episodes_used": 99,
+            "steady_velocity": 1.108596250370135,
+            "cadence_hz": 4.154333080366861,
+            "step_length_m": 0.2668530011734728
+          }
+        },
+        "push_180": {
+          "v14": {
+            "episodes_used": 92,
+            "steady_velocity": 0.9979696145263333,
+            "cadence_hz": 4.164086788765006,
+            "step_length_m": 0.23966109861564946
+          },
+          "v16": {
+            "episodes_used": 95,
+            "steady_velocity": 1.085544902806219,
+            "cadence_hz": 6.340147607012337,
+            "step_length_m": 0.17121760723765853
+          },
+          "v14ctl": {
+            "episodes_used": 96,
+            "steady_velocity": 1.0792051275584142,
+            "cadence_hz": 4.176976771592074,
+            "step_length_m": 0.2583699135935272
+          }
+        }
+      },
+      "forced_lift": {
+        "0.0": {
+          "v14_falls": 8,
+          "v16_falls": 5,
+          "v14ctl_falls": 3
+        },
+        "0.4": {
+          "v14_falls": 41,
+          "v16_falls": 35,
+          "v14ctl_falls": 53
+        }
+      },
+      "gate_control_cadence_ok": true,
+      "v16_fewer_push_falls_than_control": true
+    },
+    "25": {
+      "transfer": {
+        "push_180": {
+          "v14_falls": 28,
+          "v16_falls": 0,
+          "v14ctl_falls": 9,
+          "v14_ci95": [
+            0.2013968515708077,
+            0.3748802878875508
+          ],
+          "v16_ci95": [
+            0.0,
+            0.03699349876899627
+          ],
+          "v14ctl_ci95": [
+            0.04807253976868698,
+            0.16226212922188998
+          ],
+          "v14_displacement": 12.06584553656967,
+          "v16_displacement": 14.932289631182533,
+          "v14ctl_displacement": 13.39361416457602,
+          "v14_return": 1108.24502310367,
+          "v16_return": 1567.442882741948,
+          "v14ctl_return": 1271.5542149235444,
+          "v16_below_control": true,
+          "control_below_v14": true
+        },
+        "push_strong": {
+          "v14_falls": 67,
+          "v16_falls": 8,
+          "v14ctl_falls": 38,
+          "v14_ci95": [
+            0.5730534371634074,
+            0.754368773255134
+          ],
+          "v16_ci95": [
+            0.04109346127318457,
+            0.1499810776927723
+          ],
+          "v14ctl_ci95": [
+            0.2909759918806736,
+            0.4779024478238856
+          ],
+          "v14_displacement": 8.974000014278461,
+          "v16_displacement": 14.305754933398271,
+          "v14ctl_displacement": 11.181243693597132,
+          "v14_return": 777.1911021160503,
+          "v16_return": 1468.3170175209918,
+          "v14ctl_return": 1023.024494969238,
+          "v16_below_control": true,
+          "control_below_v14": true
+        },
+        "push_timing": {
+          "v14_falls": 36,
+          "v16_falls": 3,
+          "v14ctl_falls": 17,
+          "v14_ci95": [
+            0.2727122033881362,
+            0.45764597626718284
+          ],
+          "v16_ci95": [
+            0.010254523944281516,
+            0.08451936489857499
+          ],
+          "v14ctl_ci95": [
+            0.10893566075403192,
+            0.2554800484335057
+          ],
+          "v14_displacement": 11.394602259339706,
+          "v16_displacement": 14.826992733669687,
+          "v14ctl_displacement": 13.167405069840221,
+          "v14_return": 1025.0615725301761,
+          "v16_return": 1540.457234161665,
+          "v14ctl_return": 1230.9199750913185,
+          "v16_below_control": true,
+          "control_below_v14": true
+        },
+        "flat": {
+          "v14_falls": 3,
+          "v16_falls": 0,
+          "v14ctl_falls": 3,
+          "v14_ci95": [
+            0.010254523944281516,
+            0.08451936489857499
+          ],
+          "v16_ci95": [
+            0.0,
+            0.03699349876899627
+          ],
+          "v14ctl_ci95": [
+            0.010254523944281516,
+            0.08451936489857499
+          ],
+          "v14_displacement": 13.617926259634194,
+          "v16_displacement": 14.935224775687116,
+          "v14ctl_displacement": 13.92688234270091,
+          "v14_return": 1306.2257082089034,
+          "v16_return": 1600.6930888594181,
+          "v14ctl_return": 1356.2322565388888,
+          "v16_below_control": false,
+          "control_below_v14": false
+        },
+        "uneven": {
+          "v14_falls": 50,
+          "v16_falls": 91,
+          "v14ctl_falls": 31,
+          "v14_ci95": [
+            0.40383152963549296,
+            0.596168470364507
+          ],
+          "v16_ci95": [
+            0.8377378707781101,
+            0.9519274602313131
+          ],
+          "v14ctl_ci95": [
+            0.22779697154852568,
+            0.4062605579836929
+          ],
+          "v14_displacement": 9.725059671367898,
+          "v16_displacement": 5.243456679353333,
+          "v14ctl_displacement": 11.252763150146318,
+          "v14_return": 973.0710621364146,
+          "v16_return": 567.8703349186476,
+          "v14ctl_return": 1214.4230782629506,
+          "v16_below_control": false,
+          "control_below_v14": false
+        },
+        "obstacles_2cm": {
+          "v14_falls": 98,
+          "v16_falls": 100,
+          "v14ctl_falls": 73,
+          "v14_ci95": [
+            0.9299882086824253,
+            0.9944980324993383
+          ],
+          "v16_ci95": [
+            0.9630065012310038,
+            1.0
+          ],
+          "v14ctl_ci95": [
+            0.6356788315330401,
+            0.8073041590332216
+          ],
+          "v14_displacement": 3.7700601881065103,
+          "v16_displacement": 3.362120479829991,
+          "v14ctl_displacement": 6.985341626115797,
+          "v14_return": 294.5520470978606,
+          "v16_return": 292.8331785820085,
+          "v14ctl_return": 627.284961545928,
+          "v16_below_control": false,
+          "control_below_v14": true
+        },
+        "obstacles_3cm": {
+          "v14_falls": 100,
+          "v16_falls": 100,
+          "v14ctl_falls": 100,
+          "v14_ci95": [
+            0.9630065012310038,
+            1.0
+          ],
+          "v16_ci95": [
+            0.9630065012310038,
+            1.0
+          ],
+          "v14ctl_ci95": [
+            0.9630065012310038,
+            1.0
+          ],
+          "v14_displacement": 1.7579788257005284,
+          "v16_displacement": 2.093755200955862,
+          "v14ctl_displacement": 2.449829182514709,
+          "v14_return": 115.69076458180294,
+          "v16_return": 168.6163454961265,
+          "v14ctl_return": 176.21525659638522,
+          "v16_below_control": false,
+          "control_below_v14": false
+        },
+        "obstacles_10cm": {
+          "v14_falls": 100,
+          "v16_falls": 100,
+          "v14ctl_falls": 100,
+          "v14_ci95": [
+            0.9630065012310038,
+            1.0
+          ],
+          "v16_ci95": [
+            0.9630065012310038,
+            1.0
+          ],
+          "v14ctl_ci95": [
+            0.9630065012310038,
+            1.0
+          ],
+          "v14_displacement": 1.6163190280099509,
+          "v16_displacement": 1.6030702341770187,
+          "v14ctl_displacement": 1.6174289010160832,
+          "v14_return": 107.09243748760666,
+          "v16_return": 125.22001118375428,
+          "v14ctl_return": 106.6056238971479,
+          "v16_below_control": false,
+          "control_below_v14": false
+        }
+      },
+      "gait": {
+        "flat": {
+          "v14": {
+            "episodes_used": 100,
+            "steady_velocity": 1.0648925748022355,
+            "cadence_hz": 3.8754317259432356,
+            "step_length_m": 0.27478037289975815
+          },
+          "v16": {
+            "episodes_used": 100,
+            "steady_velocity": 1.163150815882353,
+            "cadence_hz": 6.431470588235295,
+            "step_length_m": 0.18085301019801525
+          },
+          "v14ctl": {
+            "episodes_used": 98,
+            "steady_velocity": 1.1059811960562,
+            "cadence_hz": 3.8047552354275047,
+            "step_length_m": 0.29068392777490487
+          }
+        },
+        "push_180": {
+          "v14": {
+            "episodes_used": 97,
+            "steady_velocity": 1.0575924653402777,
+            "cadence_hz": 3.9468346336055373,
+            "step_length_m": 0.2679596597068824
+          },
+          "v16": {
+            "episodes_used": 100,
+            "steady_velocity": 1.1629002230882353,
+            "cadence_hz": 6.415588235294118,
+            "step_length_m": 0.18126166774400584
+          },
+          "v14ctl": {
+            "episodes_used": 97,
+            "steady_velocity": 1.0956006930299396,
+            "cadence_hz": 3.8937682400547184,
+            "step_length_m": 0.28137285669948947
+          }
+        }
+      },
+      "forced_lift": {
+        "0.0": {
+          "v14_falls": 6,
+          "v16_falls": 0,
+          "v14ctl_falls": 3
+        },
+        "0.4": {
+          "v14_falls": 44,
+          "v16_falls": 95,
+          "v14ctl_falls": 15
+        }
+      },
+      "gate_control_cadence_ok": true,
+      "v16_fewer_push_falls_than_control": true
+    }
+  }
+}
