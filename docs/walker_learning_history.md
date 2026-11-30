@@ -4143,3 +4143,106 @@ a real but moderate effect can come out inconclusive.
   The hashes above identify them, but they are not backed up.
 
 Training has not started.
+
+## 2026-11-30 — v16 Cadence-Shaping Continuation: Result (inconclusive; v14 retained)
+
+**Verdict under the registered rules.**
+- Gate: **passes** (5/5).
+- Primary: **inconclusive**, with 3/5 wins.
+- Retention: **passes**.
+- Decision: **v14 is retained**. v16 is not adopted, and the conditional
+  attribution control is not run, as rule 5 specifies.
+
+All five seeds moved the same way, and by more than the prior expected.
+Every seed fell less under the 180 N push. The two misses, seeds 22 and 23,
+halved their falls but did not separate their Wilson intervals from v14's.
+
+**Provenance.**
+- The 2026-11-29 entry's training command ran at 5M steps per seed. It
+  finished 2026-11-30T03:56Z with exit 0; see `training_launch.txt`.
+- The evaluation ran at commit e3fce9a with `--policies v14,v16`, from
+  04:03 to 04:32Z, rc 0.
+- The scorer, `scripts/walker_v16_score.py`, was committed (5acaace) before
+  any v16 result existed and was not changed afterwards.
+- Frozen v14 reproduced its registered counts exactly:
+  - push_180 falls: 26, 27, 21, 29, 28
+  - flat falls: 12, 5, 6, 8, 3
+- The two recorders agree on every fall count.
+- The frozen v14 checkpoints are now backed up outside `outputs/`, with
+  hashes verified (see `training_launch.txt`). This supersedes the
+  pre-registration's "not backed up" limit.
+
+**Per seed** (falls out of 100; `*` marks a v16 Wilson interval entirely
+below v14's):
+
+| Seed | Flat cadence (Hz) | push_180 falls | Win needs ≤ | Flat falls | Flat displacement (m) |
+|---|---|---|---:|---|---|
+| 21 | 4.08 → 6.33 | 26 → **1*** | 10 | 12 → 0 | 12.58 → 14.31 |
+| 22 | 3.95 → 6.39 | 27 → 13 | 11 | 5 → 1 | 13.22 → 14.55 |
+| 23 | 4.12 → 6.32 | 21 → 11 | 7 | 6 → 2 | 12.64 → 13.78 |
+| 24 | 4.16 → 6.36 | 29 → **8*** | 13 | 8 → 5 | 12.33 → 13.36 |
+| 25 | 3.88 → 6.43 | 28 → **0*** | 12 | 3 → 0 | 13.62 → 14.94 |
+
+- **Gate.** v16's flat cadence is 6.32–6.43 Hz, at or above 5.5 Hz in 5/5
+  seeds. The 5M steps made the faster clock stable: v16 falls on flat less
+  than v14 in every seed. The untrained sanity check had fallen in 3/5.
+- **Retention.** Flat falls dropped in every seed, and displacement rose by
+  8–14%. Both criteria hold in 5/5 seeds.
+
+**Reported, not scored.**
+- **Pooled paired fall difference (v16 − v14), 500 paired episodes,**
+  bootstrapped within seed:
+  - push_180: **−19.6 points [−24.0, −15.2]**
+  - flat: −5.2 points [−7.8, −2.8]
+- **Gait.**
+  - Step length shortened from 0.24–0.28 m to 0.17–0.18 m.
+  - Steady velocity rose by 0.06–0.10 m/s, to 1.08–1.16 m/s.
+  - push_180 cadence matches flat (6.28–6.42 Hz).
+- **Per-push 60-step survival** on push_180 rose from 0.971–0.989 to
+  0.991–1.000.
+- **Held-out pushes.**
+  - push_strong (240 N): lower in 5/5 seeds, separated in 5/5. Falls went
+    from 59/67/68/64/67 to 29/33/39/29/8.
+  - push_timing: lower in 5/5 seeds, separated in 4/5. Falls went from
+    36/35/26/41/36 to 4/12/12/14/3.
+- **Uneven terrain: mixed.** Falls went 68 → 13, 22 → 23, 26 → 21,
+  60 → 43, and 50 → **91**.
+- **Obstacles.**
+  - 2 cm: lower in 4/5 seeds. Seed 25 went 98 → 100.
+  - 3 cm and 10 cm: both policies stay at 93–100 falls, so v16 does not
+    unlock obstacles.
+- **Forced-lift probe at dose 0.4: mixed.** Falls went 17 → 33, 15 → 11,
+  22 → 14, 41 → 35, and 44 → **95**.
+- **Return.** Flat return rose in every seed, from 1145–1309 to 1317–1601.
+- **Seed 25** has the best push results (0/100 on push_180, 8 on
+  push_strong), but it is the worst seed on uneven terrain and the
+  forced-lift probe. Its gait is specialised, not uniformly more robust.
+
+**Reading.** The primary rule was built to need a cut of about 14–16
+points in each seed. v16 cut by 25, 14, 10, 21 and 28 points. The pooled
+paired interval excludes zero by a wide margin. By the pre-registration,
+it cannot turn an inconclusive result into a holding one.
+
+Two reasons for caution remain:
+1. **Attribution is open, whatever the verdict.** v16 had 5M more push_180
+   training steps than frozen v14. Without the unchanged-v14 continuation,
+   none of the gain can be credited to cadence. Some of it may come only
+   from extra training.
+2. **Specialisation.** Push and flat robustness improve together, while
+   uneven terrain and the forced-lift probe regress badly in seed 25. This
+   matches a gait tuned to the training terrain, not a general robustness
+   gain.
+
+The prior, "refuted or inconclusive", was right on the verdict and wrong
+on size. The measured effect is larger than the 2026-11-28 slopes
+suggested. Refuted is ruled out: no seed got worse.
+
+**Next step (not pre-registered here).** To settle attribution, run the
+unchanged-v14 5M continuation from the same frozen checkpoints and compare
+it with v16 under the primary rule. Pre-register it separately before
+training. A repeat of the primary on fresh episode seeds would be a
+second, independent test of H-cadence-shaping. It must be registered as
+such, not counted as a re-scoring of this one.
+
+Records: `docs/experiments/v16_cadence_2026-11-29/` (`scores.json`, per-seed
+`eval_seed_*.json.gz` and `gait_seed_*.json.gz`, logs, `README.md`).
