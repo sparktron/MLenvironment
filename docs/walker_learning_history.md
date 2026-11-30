@@ -4503,3 +4503,153 @@ can regress badly.
 
 Records: `docs/experiments/v16_control_2026-11-30/` (`scores.json`, per-seed
 `eval_seed_*.json.gz` and `gait_seed_*.json.gz`, logs, `README.md`).
+
+## 2026-11-30 — v16 Adoption Test on Fresh Episode Seeds (pre-registration)
+
+**Question.** Should v16 replace frozen v14 as the adopted walker policy?
+
+The attribution control (previous entry) credited v16's push_180 gain to the
+clock change. Two problems remain:
+- Every v16 number so far comes from episode seeds `seed..seed+99`. Those
+  seeds have been used by every registered walker evaluation since
+  2026-11-27, and they overlap the first training episodes.
+- v16 seed 25 collapsed on uneven terrain (91 falls against v14's 50) and on
+  the forced-lift probe (95 against 44). The original v16 retention rule
+  checked only flat ground, so it could not catch this.
+
+This test settles adoption on episodes no earlier run has seen, with explicit
+retention criteria for both failure modes. Nothing is trained. The arms are
+the existing checkpoints:
+- frozen v14, `final_model.zip` hash prefixes `dcc805f0225834b0`,
+  `c06c1e47c14262d4`, `5e38e06b8f3c904f`, `56f540dac2c3985c`,
+  `99e3ffdb96e44f1c`;
+- v16, hash prefixes `3850c8828f18bad2`, `d187257b7fcc4529`,
+  `c7a05dbc844b8325`, `8b0329a1f2ad6007`, `eb7282bdd2eb8e56`.
+
+Both sets are backed up read-only under `~/checkpoint_backups/MLenvironment/`.
+
+**Prior, stated before evaluation.**
+- I expect the primary to **hold**. The push_180 gain was −19.6 points
+  [−24.0, −15.2] on the old episodes and is consistent across all three
+  held-out push conditions. Nothing in it looks episode-specific.
+- I expect adoption to **fail on retention**, through seed 25's uneven and
+  forced-lift collapse. Both looked like properties of the checkpoint, not of
+  the episodes: the control's seed 25, trained from the same start, does not
+  show them. I would put adoption at roughly 15%.
+- The test is still worth running. It turns "seed 25 looks specialised" into
+  a registered finding on unseen episodes, and the next intervention depends
+  on it (see "What follows").
+
+**Episodes.**
+- 200 stochastic episodes per condition per seed, with episode seeds
+  `2_000_000 + 1000·s` to `2_000_000 + 1000·s + 199` for training seed s.
+  For seed 21 that is 2,021,000–2,021,199.
+- These seeds are disjoint from:
+  - the training resets, which start at the training seed plus the worker
+    rank, so 21–44;
+  - the best-model evaluation, which starts at 1,000,000 for 20 episodes;
+  - every earlier registered evaluation, which used 21–124.
+- Policy sampling noise is reseeded from the same base, so the action noise
+  is fresh too.
+- 200 episodes, not 100, because the retention criteria need tighter
+  intervals on uneven terrain and the forced-lift probe than push_180 does.
+
+**Evaluation.** Two changes are frozen in the commit that registers this
+entry:
+- `--episode-seed-base` is added to `scripts/walker_v14_evaluation.py` and
+  `scripts/walker_gait_speed.py`.
+  - The default is unchanged. A 2-episode run on the default path reproduced
+    the registered seed-25 v14 episodes exactly (flat, push_180, uneven).
+  - A 2-episode run on fresh seeds confirmed that both recorders log the same
+    episodes (2,025,000 and 2,025,001).
+- `scripts/walker_v16_adoption_score.py` is the scorer.
+
+For each seed s in 21–25, run:
+- `walker_v14_evaluation.py --seed s --policies v14,v16 --episodes 200
+  --episode-seed-base <2000000+1000·s>`, then `gzip -n` the output;
+- `walker_gait_speed.py` with the same arguments.
+
+Outputs go to `docs/experiments/v16_adoption_<date>/`. The scorer refuses to
+score unless all of these hold:
+- the episode bases and counts are as registered;
+- both policies' checkpoints match the hash prefixes above;
+- the recorders saw the same files and episode seeds and agree on every flat
+  and push_180 fall.
+
+**Decision rules.** Every pooled statistic is v16 − v14 in points over
+1,000 paired episodes. Its 95% interval comes from 2000 bootstrap draws
+(rng seed 0) that resample episodes within each seed.
+
+1. **Primary (push_180).** Same form as the attribution control.
+   - **Holds:** the interval lies entirely below **−5 points**, and v16 falls
+     less than v14 in at least 4/5 seeds.
+   - **Refuted:** the interval lies entirely above −5 points.
+   - **Inconclusive:** anything else.
+2. **Retention.** All three must pass.
+   - **a. Flat.** In at least 4/5 seeds, v16 falls at most 10 points more
+     than v14, and in at least 4/5 seeds v16's forward displacement is at
+     least 90% of v14's. These are the original v16 criteria, unchanged.
+   - **b. Uneven** (2.5 cm heightfield). The pooled interval's upper end is
+     at most **+5 points**, and **no** seed has v16's Wilson fall interval
+     entirely above v14's.
+   - **c. Forced lift** (dose 0.4). The same two conditions as uneven.
+3. **Adopt v16** only if the primary holds and all three retention checks
+   pass. Otherwise v14 stays adopted.
+
+The per-seed condition in b and c is deliberately strict. Adoption makes the
+v16 recipe the base for later work. A recipe that collapses on a terrain in
+one seed in five is not a safe base, however good its pooled number looks.
+
+**Disclosed: these rules applied to the old episodes.** The rules were
+written knowing the 2026-11-29 counts. Applied to those episodes (100 per
+seed, `seed..seed+99`):
+- primary: **holds**, at −19.6 [−24.0, −15.2] with 5/5 seeds;
+- flat retention: passes, 5/5 and 5/5;
+- uneven: pooled −7.0 [−12.4, −1.6], which passes, but seed 25 clearly
+  regressed (50 → 91), so it **fails**;
+- forced lift: pooled +9.8 [+4.8, +15.0], and seed 25 clearly regressed
+  (44 → 95), so it **fails**;
+- adopt: **no**.
+
+So these rules would not adopt v16 on the evidence already in hand. The test
+asks whether that holds on fresh episodes. I chose the criteria to match what
+adoption should require, not to reach or avoid that answer. Requiring the
+per-seed condition in only 4/5 seeds would let a known single-seed collapse
+through. Dropping it would hide the collapse in the pool.
+
+**Power, stated in advance.** Interval half-widths are scaled from the old
+episodes to 1,000 per policy:
+- push_180 about 3.1 points, so the primary holds if the true D is about −8
+  or lower;
+- uneven about 3.8 points and forced lift about 3.6 points. Non-inferiority
+  therefore needs a pooled point estimate of about +1 or lower.
+
+**What follows.**
+- **Adopted:** v16 replaces v14 as the adopted walker policy. Frozen v14
+  stays as the reference.
+- **Primary holds, retention fails** (the expected outcome): v14 stays
+  adopted. The cadence push gain is confirmed on unseen episodes. The next
+  candidate is a cadence continuation that keeps terrain robustness, for
+  example one that adds uneven terrain to the training mix. It needs its own
+  pre-registration.
+- **Primary does not hold:** v16's push gain did not replicate on fresh
+  episodes. Record that, and reopen the attribution result, since it used
+  the old episodes.
+
+**Reported, not scored.**
+- Per-seed falls with Wilson intervals on all eight transfer conditions and
+  both forced-lift doses.
+- Pooled flat D.
+- Cadence and step length.
+- Displacement and return.
+
+**Limits.**
+- These are fresh episodes, not fresh training runs. One checkpoint per arm
+  per seed is evaluated. The bootstrap covers episode noise, not run-to-run
+  training noise. The control's seed 23 showed that training noise is large.
+- "Uneven" is the single registered 2.5 cm heightfield, and "forced lift" is
+  the single registered dose-0.4 probe. Other terrains are reported only.
+- The old-episode results were known when the rules were set (disclosed
+  above).
+
+Evaluation has not started.
