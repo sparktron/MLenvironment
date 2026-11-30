@@ -1,0 +1,19 @@
+2026-11-30T02:25:19Z
+## master...origin/master
+1670a4f40e6b6c52955708c5e04cb6d11fdf8a00
+Available logical CPUs: 20
+3.11.16 (main, Sep 29 2026, 14:59:26) [Clang 22.1.3 ]
+{'stable-baselines3': '2.8.0', 'torch': '2.15.0', 'pybullet': '3.2.7', 'numpy': '2.2.6', 'gymnasium': '1.2.3'}
+3640755e851660d8d0254ce6238b6e017d01e181e7c30d74f334ad64be1625d9  src/rl_framework/configs/experiments/walker_reward_v16_cadence_continuation.yaml
+dcc805f0225834b0690198844ec4055b91e5e6a9142f1eea6092650a289fcefd  outputs/walker_reward_v14_push_continuation/seed_21/checkpoints/final_model.zip
+ecbc395fb62580c7f7a6d47951181976793a2d90e88158e8aad17f4aaa8164f3  outputs/walker_reward_v14_push_continuation/seed_21/checkpoints/final_model_vecnormalize.pkl
+c06c1e47c14262d414e0e9400acdf7288c26abe5a1561df406573f6d7699ef52  outputs/walker_reward_v14_push_continuation/seed_22/checkpoints/final_model.zip
+44a4a767ee4d732ad45544d37398a68b76567b2115f3fe52368b46a7ade95867  outputs/walker_reward_v14_push_continuation/seed_22/checkpoints/final_model_vecnormalize.pkl
+5e38e06b8f3c904fa72f8920f1576a2ef8bbe1e6a0960387eb851ade83cc2318  outputs/walker_reward_v14_push_continuation/seed_23/checkpoints/final_model.zip
+7e98151e6d3b437653317876b86d0f7657611429f8ab2a0ca46a164c25b425f9  outputs/walker_reward_v14_push_continuation/seed_23/checkpoints/final_model_vecnormalize.pkl
+56f540dac2c3985c7c5715fb4d4f1cf43ee4fc9678bbed752d3eba591e98dfa5  outputs/walker_reward_v14_push_continuation/seed_24/checkpoints/final_model.zip
+23076f97ad4a37c419a96c46469a2b58fc5838cb27bd60b1f02b46688b0c9dc3  outputs/walker_reward_v14_push_continuation/seed_24/checkpoints/final_model_vecnormalize.pkl
+99e3ffdb96e44f1ca565bbbf9df4f77140b4e4854ce2cc45ecaac2a2e689dacb  outputs/walker_reward_v14_push_continuation/seed_25/checkpoints/final_model.zip
+91d969cda20abad10657fa8147dd45c659e516b8cae2d548d2a7fe6c1b0b2b76  outputs/walker_reward_v14_push_continuation/seed_25/checkpoints/final_model_vecnormalize.pkl
+Frozen v14 backup: ~/checkpoint_backups/MLenvironment/walker_reward_v14_push_continuation_frozen (SHA256SUMS verified against the pre-registration and the 2026-11-27 evaluation records)
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONUNBUFFERED=1 python -m rl_framework.cli.main multi-seed --config-name walker_reward_v16_cadence_continuation --seeds 21,22,23,24,25 --max-workers 1 --resume outputs/walker_reward_v14_push_continuation/seed_{seed}/checkpoints/final_model.zip
