@@ -4246,3 +4246,149 @@ such, not counted as a re-scoring of this one.
 
 Records: `docs/experiments/v16_cadence_2026-11-29/` (`scores.json`, per-seed
 `eval_seed_*.json.gz` and `gait_seed_*.json.gz`, logs, `README.md`).
+
+## 2026-11-30 — v16 Attribution Control: Unchanged-v14 Continuation (pre-registration)
+
+**Question (H-attribution).** v16 cut push_180 falls by 19.6 points
+[−24.0, −15.2] against frozen v14 (2026-11-30 result). Does the cadence
+change cause that gain? The alternative is the 5M extra push_180 training
+steps that v16 also received.
+
+This test cannot change the v16 verdict, which stays inconclusive with v14
+retained. The 2026-11-29 rule 5 ran this control only if v16's primary
+held, which it did not. So this is a separate follow-up, registered on its
+own.
+
+**Prior, stated before training.** I expect extra training alone to recover
+some of the gain, but not most of it. v14 had already had 5M push_180
+steps. My point guess for the control is 5–10 points fewer push_180 falls
+than frozen v14, which would leave v16 − control near −10 to −15. Credited
+is the most likely verdict, and inconclusive the main alternative.
+
+**Arm.** [`walker_reward_v14_push_control_continuation`](../src/rl_framework/configs/experiments/walker_reward_v14_push_control_continuation.yaml)
+is v14's config with only its header and experiment name changed. The
+resolved configs are identical apart from the name.
+- The separate name keeps the run out of v14's output directory, so the
+  frozen checkpoints it resumes from are never overwritten.
+- Training matches v16 except for the clock: 5M steps, seeds 21–25, 24
+  envs, seeds run sequentially.
+- Each seed resumes from the same frozen v14 `final_model.zip` that v16
+  resumed from. The hashes are in the 2026-11-29 entry, and the files are
+  backed up outside `outputs/`.
+- Launch command:
+
+```bash
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONUNBUFFERED=1 python -m rl_framework.cli.main multi-seed --config-name walker_reward_v14_push_control_continuation --seeds 21,22,23,24,25 --max-workers 1 --resume outputs/walker_reward_v14_push_continuation/seed_{seed}/checkpoints/final_model.zip
+```
+
+The v16 checkpoints are now backed up too, at
+`~/checkpoint_backups/MLenvironment/walker_reward_v16_cadence_continuation/`,
+read-only with `SHA256SUMS`. All ten files match the hashes in v16's
+evaluation records. First 16 hex digits of each `final_model.zip`:
+- 21: `3850c8828f18bad2`
+- 22: `d187257b7fcc4529`
+- 23: `c7a05dbc844b8325`
+- 24: `8b0329a1f2ad6007`
+- 25: `eb7282bdd2eb8e56`
+
+**Evaluation.** The evaluator and scorer are frozen in the commit that
+registers this entry.
+- `v14ctl` is added to `scripts/walker_v14_evaluation.py`, which
+  `walker_gait_speed.py` shares.
+- The scorer is `scripts/walker_v16_control_score.py`. It was smoke-tested
+  on two stand-ins, built from the v16 records by copying v14 or v16 into
+  the `v14ctl` slot. Those stand-ins scored credited and void, as
+  intended.
+
+For each seed s in 21–25, run:
+- `walker_v14_evaluation.py --seed s --policies v14,v16,v14ctl`, then
+  `gzip -n` the output;
+- `walker_gait_speed.py --seed s --policies v14,v16,v14ctl`.
+
+Episode seeds and counts match the 2026-11-29 run: 100 stochastic episodes
+on `seed..seed+99`. Outputs go to `docs/experiments/v16_control_<date>/`.
+
+The scorer refuses to score unless all of these hold:
+- frozen v14 reproduces push_180 falls 26/27/21/29/28 and flat falls
+  12/5/6/8/3;
+- v16 reproduces push_180 falls 1/13/11/8/0 and flat falls 0/1/2/5/0, from
+  the checkpoints listed above;
+- the two recorders agree on every fall count.
+
+**Why the primary is pooled, not per seed (a deviation from the 2026-11-29
+sketch).** Rule 5 of the v16 entry sketched the per-seed Wilson rule:
+v16's interval entirely below the control's, in 4–5 seeds. v16's counts are
+now known. Under that rule, v16 wins a seed only if the control falls at
+least this often:
+
+| Seed | 21 | 22 | 23 | 24 | 25 |
+|---|---:|---:|---:|---:|---:|
+| v16 push_180 falls | 1 | 13 | 11 | 8 | 0 |
+| Control must fall ≥ | 10 | 29 | 27 | 22 | 8 |
+| Frozen v14 fell | 26 | 27 | 21 | 29 | 28 |
+
+In seeds 22 and 23, the control would have to fall more than frozen v14.
+So 4/5 is nearly unreachable unless extra training makes v14 worse. The
+rule would almost always fail to credit cadence, whatever the truth.
+
+The primary is therefore the paired comparison over all 500 episodes. The
+2026-11-30 result showed it resolves about ±4.4 points. The rules were
+chosen knowing v16's counts but not the control's.
+
+**Decision rules.**
+
+1. **Gate (separation).** The control's mean flat cadence must be at most
+   **4.5 Hz** in at least 4/5 seeds. Frozen v14 runs at 3.88–4.16 Hz.
+   - If the gate fails, the test is **void**. The control would have drifted
+     toward v16's cadence and would no longer isolate it.
+   - Cadence uses the same steady-window measure as the v16 gate.
+2. **Primary.** D is the pooled paired push_180 fall difference, v16 −
+   control, in points. Its 95% bootstrap interval comes from 2000 draws
+   (rng seed 0) that resample episodes within each seed, jointly for all
+   three policies.
+   - **Cadence credited:** the interval lies entirely below **−5 points**,
+     and v16 falls less than the control in at least 4/5 seeds.
+   - **Refuted:** the interval lies entirely above −5 points. Extra push
+     training then explains all but at most 5 of v16's 19.6 points.
+   - **Inconclusive:** anything else.
+3. **What follows.** Adoption is not retested here; v14 stays the adopted
+   policy either way.
+   - **Credited:** cadence becomes a supported push-robustness mechanism.
+     Adopting v16 would then need its own registered test on fresh episode
+     seeds, judged on push_180 and on the uneven and forced-lift
+     regressions.
+   - **Refuted:** v16's gain is credited to extra training. Whether the
+     control should replace v14 is a separate registered question.
+
+**Reported, not scored.**
+- The share of v16's gain that the control does not reach,
+  (control − v16) / (v14 − v16), pooled, with the same bootstrap.
+- The control vs frozen v14 on push_180 and flat, pooled and per seed with
+  Wilson intervals.
+- Flat D.
+- Cadence and step length on both conditions.
+- Held-out pushes, uneven terrain, obstacles, and the forced-lift probe.
+  This shows whether v16's uneven and forced-lift regressions (seed 25:
+  91 and 95 falls) also come from extra training.
+- Displacement and return.
+
+**Power, stated in advance.**
+- The interval half-width is about 4.4 points.
+- **Credited** needs D at about −9.5 or lower: the control can cut push_180
+  falls by at most about 10 of v16's 19.6 points.
+- **Refuted** needs D at about −0.6 or higher: the control must match v16
+  almost exactly.
+- A control landing between those, cutting roughly 10–19 points, is
+  inconclusive. That band is wide.
+
+**Limits.**
+- There is one training run per arm per seed. The bootstrap covers episode
+  noise, not run-to-run training noise. A control run that is lucky or
+  unlucky is part of D.
+- Shortening the clock also shortens the double-support and swing windows,
+  as the v16 entry noted. "Cadence credited" means credit for the clock
+  change as a package.
+- The episode seeds overlap with training, as in v14 and v16.
+- v16's counts were known when the rules were chosen (see above).
+
+Training has not started.
