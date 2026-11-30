@@ -4653,3 +4653,110 @@ episodes to 1,000 per policy:
   above).
 
 Evaluation has not started.
+
+## 2026-11-30 — v16 Adoption Test on Fresh Episode Seeds: Result (not adopted; v14 retained)
+
+**Verdict under the registered rules.**
+- Primary: **holds**. On push_180, v16 − v14 = **−21.4 points
+  [−24.6, −18.4]**, with v16 falling less in 5/5 seeds.
+- Retention fails on two of the three checks, uneven terrain and the
+  forced-lift probe. So **v16 is not adopted, and v14 stays the adopted
+  walker policy.**
+- This is the outcome predicted in the pre-registration: the primary holds
+  and retention fails through seed 25.
+
+**Provenance.**
+- The evaluation ran at registration commit e3333b0, from 21:17 to 22:15Z,
+  rc 0.
+- It recorded 200 episodes per condition per seed, starting at episode seed
+  2,000,000 + 1000·s.
+- The scorer's provenance check passed: episode bases and counts were as
+  registered, all ten checkpoints matched the registered hash prefixes, and
+  the two recorders agreed on files, episode seeds and every flat and
+  push_180 fall.
+
+**Per seed** (falls out of 200, v14 → v16; `*` marks a v16 Wilson interval
+entirely below v14's, `!` one entirely above it):
+
+| Seed | Flat cadence (Hz) | push_180 | Flat | Uneven | Forced lift 0.4 |
+|---|---|---:|---:|---:|---:|
+| 21 | 4.11 → 6.32 | 62 → 7* | 22 → 1* | 145 → 27* | 30 → **69!** |
+| 22 | 3.94 → 6.39 | 47 → 18* | 7 → 2 | 48 → 54 | 27 → 38 |
+| 23 | 4.19 → 6.33 | 55 → 12* | 16 → 7 | 65 → 36* | 48 → 37 |
+| 24 | 4.14 → 6.34 | 56 → 20* | 18 → 3* | 127 → 95* | 71 → 56 |
+| 25 | 3.87 → 6.43 | 54 → 3* | 5 → 2 | 91 → **192!** | 62 → **194!** |
+
+**Rules, one by one.**
+1. **Primary.** −21.4 [−24.6, −18.4], 5/5 seeds: **holds**. Wilson
+   separation came in 5/5 seeds, against 3/5 on the old 100-episode test.
+2. **Retention.**
+   - **a. Flat:** passes, 5/5 seeds on falls and 5/5 on displacement. Pooled
+     flat falls drop by 5.3 points [−7.0, −3.7].
+   - **b. Uneven:** **fails**. The pooled change is −7.2 [−11.0, −3.7], which
+     passes non-inferiority, but seed 25 clearly regresses: its interval is
+     [0.92, 0.98] against v14's [0.39, 0.52].
+   - **c. Forced lift at dose 0.4:** **fails** on both conditions.
+     - The pooled change is +15.6 [+12.2, +18.9], well above +5.
+     - Seed 25 regresses clearly, [0.94, 0.99] against [0.25, 0.38].
+     - So does seed 21, [0.28, 0.41] against [0.11, 0.21]. On the old
+       episodes seed 21 had pointed the same way (17 → 33) without Wilson
+       separation.
+3. **Adopt:** **no**.
+
+**Reported, not scored.**
+- **The push gain replicates on unseen episodes and is slightly larger:**
+  −21.4 here against −19.6 on the old episodes. The held-out pushes agree:
+  - push_strong goes from 132–144 falls to 22–71, separated in 5/5 seeds;
+  - push_timing goes from 68–85 to 5–29, separated in 5/5.
+- **Seed 25's collapse is a property of the checkpoint.** Fresh episodes
+  reproduce it at twice the sample size: it falls in 96% of uneven episodes
+  and 97% of forced-lift episodes. The attribution control showed it comes
+  with the clock change, not with extra training.
+- **Exploratory, not registered: leaving seed 25 out.**
+  - Uneven pooled becomes about −21.6 points, from 385 to 212 falls over 800
+    episodes.
+  - Forced lift becomes about +3.0, from 176 to 200.
+  - Forced lift would still fail on seed 21's clear regression.
+  - So the failure is not seed 25 alone: forced lift is a weaker point of
+    the shorter clock in general, and catastrophic in seed 25.
+- **Forced lift without the lift (dose 0.0)** is flat-like, and v16 falls
+  less there in 5/5 seeds (22/7/16/18/5 → 1/2/7/3/2). The dose-0.4 deficit
+  is specific to forced early lift-off, where the short 0.12 s swing leaves
+  less room to recover.
+- **Gait.** v16's flat cadence is 6.32–6.43 Hz against v14's 3.87–4.19 Hz.
+  Its step length is 0.17–0.18 m against 0.24–0.28 m. Its steady velocity is
+  1.09–1.17 m/s against 1.01–1.07 m/s.
+- **Flat displacement and return are higher for v16 in 5/5 seeds:**
+  - displacement 13.67–14.90 m against 12.12–13.53 m;
+  - return 1333–1591 against 1127–1323.
+- **Obstacles.** At 2 cm, v16 is better in 3/5 seeds (separated) and worse
+  in seed 25 (194 → 200). At 3 cm and 10 cm, both policies fail almost every
+  episode.
+
+**Reading.** The registered evidence now supports three claims:
+- cadence (the clock-change package) is the main push-robustness lever:
+  credited by the attribution control and replicated on unseen episodes;
+- that package costs forced-lift robustness on average;
+- in one seed in five, it produces a policy that cannot handle uneven
+  terrain or a forced lift at all.
+
+That makes v16 a better push specialist, not a better default. The prior
+was right on every registered rule. The one surprise is seed 21's
+forced-lift regression clearing Wilson separation, which shows the cost is
+not confined to seed 25.
+
+**Limits.**
+- One checkpoint per arm per seed: fresh episodes, not fresh training runs.
+- "Uneven" and "forced lift" are the single registered 2.5 cm heightfield
+  and dose-0.4 probe.
+- The old-episode counts were known when the rules were set. That was
+  disclosed, and the fresh episodes reached the same verdict.
+
+**Next (pre-register first).** A cadence continuation that keeps terrain
+and lift-off robustness, for example v16's clock with uneven terrain and
+forced-lift-style perturbations in the training mix. It must be judged on
+these same three retention checks, on fresh episode seeds. Until then, v14
+stays adopted, and v16 is kept as the reference push specialist.
+
+Records: `docs/experiments/v16_adoption_2026-11-30/` (`scores.json`, per-seed
+`eval_seed_*.json.gz` and `gait_seed_*.json.gz`, logs, `README.md`).
