@@ -4392,3 +4392,114 @@ chosen knowing v16's counts but not the control's.
 - v16's counts were known when the rules were chosen (see above).
 
 Training has not started.
+
+## 2026-11-30 — v16 Attribution Control: Result (cadence credited)
+
+**Verdict under the registered rules.**
+- Gate: **passes** (5/5).
+- Primary: **cadence credited**. D = v16 − control = **−16.6 points
+  [−21.0, −12.6]** on push_180. The interval lies entirely below −5, and
+  v16 falls less than the control in 5/5 seeds.
+- Extra push training alone does not explain v16's gain. The change from
+  the 0.55 s to the 0.31 s clock does, taken as a package with its shorter
+  double-support and swing windows.
+- v14 stays the adopted policy. Under the registration, adopting v16 needs
+  its own test on fresh episode seeds.
+
+**Provenance.**
+- Training used the registered command. It finished 2026-11-30T18:52Z with
+  exit 0 in all five seeds (see `training_launch.txt`).
+- The control checkpoints are backed up read-only at
+  `~/checkpoint_backups/MLenvironment/walker_reward_v14_push_control_continuation/`.
+- The evaluation ran at commit 32adaab with `--policies v14,v16,v14ctl`,
+  from 18:53 to 19:36Z, rc 0.
+- The scorer, `scripts/walker_v16_control_score.py`, was committed with the
+  pre-registration (0e8303b) and not changed afterwards.
+- Frozen v14 and v16 reproduced their registered counts:
+  - v14 push_180 falls 26/27/21/29/28 and flat 12/5/6/8/3;
+  - v16 push_180 falls 1/13/11/8/0 and flat 0/1/2/5/0.
+- v16's checkpoint hashes matched the registered prefixes, and the two
+  recorders agree on every fall count.
+
+**Per seed** (push_180 falls out of 100; `*` marks a v16 Wilson interval
+entirely below the control's, reported only):
+
+| Seed | Flat cadence, control (Hz) | v14 | v16 | Control | Control − v14 |
+|---|---:|---:|---:|---:|---:|
+| 21 | 3.91 | 26 | 1 | 21* | −5 |
+| 22 | 3.84 | 27 | 13 | 21 | −6 |
+| 23 | 4.06 | 21 | 11 | **46*** | **+25** |
+| 24 | 4.15 | 29 | 8 | 19 | −10 |
+| 25 | 3.80 | 28 | 0 | 9* | −19 |
+
+- **Gate.** The control's flat cadence stayed at 3.80–4.15 Hz, at or below
+  4.5 Hz in 5/5 seeds. Its step length stayed long, at 0.25–0.29 m, against
+  v16's 0.17–0.18 m. The arms differ in cadence as intended.
+
+**Reported, not scored.**
+- **Pooled push_180:**
+  - control − v14 is −3.0 points [−8.2, +2.0]. Extra training alone gives
+    no measurable pooled gain.
+  - The share of v16's gain the control does not reach is
+    **0.85 [0.63, 1.13]**.
+- **Training variance is large.** Per seed, control − v14 ranges from −19
+  to +25 points. Seed 23's control got much worse, falling in 46 episodes
+  against v14's 21.
+- **Leave-one-seed-out D** (exploratory, not registered): −15.7, −18.8,
+  **−12.0** (without seed 23), −18.0 and −18.5. No single seed carries the
+  verdict.
+- **Pooled flat:**
+  - v16 − control: −2.6 [−4.8, −0.6]
+  - control − v14: −2.6 [−5.4, +0.2]
+- **Held-out pushes.**
+  - push_strong (240 N): v16 is below the control in 5/5 seeds (Wilson
+    separated in 5/5). Falls went from control 62/58/72/66/38 to v16
+    29/33/39/29/8.
+  - push_timing: v16 is lower in 5/5 seeds, Wilson separated in 3/5.
+- **Uneven terrain: mixed.**
+  - The control fell 47/28/59/26/31 times; v16 fell 13/23/21/43/91.
+  - v16's seed 25 regression, 91 falls, does **not** appear in the
+    control's seed 25 (31). The same holds for the forced-lift probe at
+    dose 0.4: v16 fell 95 times, the control 15.
+  - So seed 25's specialisation comes with the cadence change, not with
+    extra training.
+- **Forced-lift probe at dose 0.4.** The control fell 24/15/33/53/15
+  times; v16 fell 33/11/14/35/95.
+- **Speed.**
+  - The control's flat displacement (12.64–13.93 m) and steady velocity
+    (1.03–1.11 m/s) are close to v14's.
+  - v16 stays faster, at 13.36–14.94 m and 1.08–1.16 m/s.
+  - v16's flat return is higher than the control's in 5/5 seeds.
+
+**Reading.** The prior expected credited, with the control 5–10 points
+better than v14. The verdict matched. The control did slightly less than
+expected: −3.0 pooled, and a large regression in one seed.
+
+The clock change accounts for most of v16's push_180 gain, at least 0.63
+on the bootstrap interval. It also carries the held-out push gains, which
+argues against the gain being learning of the training schedule alone.
+
+It does not transfer uniformly. Seed 25 trades away uneven-terrain and
+forced-lift robustness. That trade is part of the cadence package, not of
+the extra training.
+
+The 2026-11-28 observational slopes, 2–9 points per push before
+compounding, understated the size of the intervention. Shaping cadence is
+a stronger lever than within-policy cadence variation suggested.
+
+**Limits.**
+- There is one training run per arm per seed. Seed 23 shows that
+  run-to-run variance is of the same order as the effect in a single seed.
+  The pooled verdict and the leave-one-out check are what carry it.
+- "Cadence" means the clock change as a package: it also shortens the
+  double-support window (55 → 31 ms) and swing (0.22 → 0.12 s).
+- The episode seeds overlap with training. v16's counts were known when the
+  rules were set, as disclosed in the pre-registration.
+
+**Next step (pre-register first).** Run an adoption test of v16 against
+v14 on fresh episode seeds. Judge it on push_180, with explicit retention
+criteria for uneven terrain and the forced-lift probe. Seed 25 shows these
+can regress badly.
+
+Records: `docs/experiments/v16_control_2026-11-30/` (`scores.json`, per-seed
+`eval_seed_*.json.gz` and `gait_seed_*.json.gz`, logs, `README.md`).
