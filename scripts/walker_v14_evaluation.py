@@ -25,6 +25,8 @@ CONFIGS = {
     "lowvel": "walker_low_velocity_candidate",
     # The 2026-11-29 cadence-shaping continuation, compared against frozen v14.
     "v16": "walker_reward_v16_cadence_continuation",
+    # The 2026-11-30 attribution control: v14 continued 5M steps, config unchanged.
+    "v14ctl": "walker_reward_v14_push_control_continuation",
 }
 REGISTERED_POLICIES = ("v9", "v14")
 
