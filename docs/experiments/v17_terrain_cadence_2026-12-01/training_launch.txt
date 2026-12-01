@@ -1,0 +1,21 @@
+2026-12-01T14:27:06Z
+## master...origin/master
+79d838766acf1b12a2ba1166eb20f21a1c0fdcc2
+Available logical CPUs: 20
+3.11.16 (main, Sep 29 2026, 14:59:26) [Clang 22.1.3 ]
+{'stable-baselines3': '2.8.0', 'torch': '2.15.0', 'pybullet': '3.2.7', 'numpy': '2.2.6', 'gymnasium': '1.2.3'}
+7421cab9484138edd0a81d81556eee97955512c3021840dca401aeb35d0154cb  src/rl_framework/configs/experiments/walker_reward_v17_terrain_cadence_continuation.yaml
+3850c8828f18bad2fe8153fac92d0f3af8319bf2f23dd37202b1c55099bbbabc  outputs/walker_reward_v16_cadence_continuation/seed_21/checkpoints/final_model.zip
+d187257b7fcc45294894999411da42e6613e08f09cff9986b3223ec02b90db18  outputs/walker_reward_v16_cadence_continuation/seed_22/checkpoints/final_model.zip
+c7a05dbc844b8325baece568a4736297dc0c170418c755dcb9adb7a7987c4beb  outputs/walker_reward_v16_cadence_continuation/seed_23/checkpoints/final_model.zip
+8b0329a1f2ad60070d5c775f3a80535638d4c5a857925f0561cc5faf65a62cc0  outputs/walker_reward_v16_cadence_continuation/seed_24/checkpoints/final_model.zip
+eb7282bdd2eb8e5612a722ddcaafe876cde8cf636a2eb09fd0930dad3758c145  outputs/walker_reward_v16_cadence_continuation/seed_25/checkpoints/final_model.zip
+33a57239c244a0654bda1737f1d1a5e387f41bc047d056f5d28c435f221588f1  outputs/walker_reward_v16_cadence_continuation/seed_21/checkpoints/final_model_vecnormalize.pkl
+79769d657062df9de8995d971815d51bc2e67bba2ae6c9f86ae8d4fda21013bc  outputs/walker_reward_v16_cadence_continuation/seed_22/checkpoints/final_model_vecnormalize.pkl
+1f7866f6dcb8bf31d1e8482f513ed39e53aa6d44b3333311b48bfe0f0b344787  outputs/walker_reward_v16_cadence_continuation/seed_23/checkpoints/final_model_vecnormalize.pkl
+2c93354ebc1437550150475c11c97a353a72bb2ee80735b082a82f417ba825ed  outputs/walker_reward_v16_cadence_continuation/seed_24/checkpoints/final_model_vecnormalize.pkl
+5c78730a4d189616e44e87f9b9a2ad88932d2b282907225003f66a9ae63787e3  outputs/walker_reward_v16_cadence_continuation/seed_25/checkpoints/final_model_vecnormalize.pkl
+v16 backup: ~/checkpoint_backups/MLenvironment/walker_reward_v16_cadence_continuation (SHA256SUMS re-verified; all 10 resume files byte-identical to the backup at launch)
+Training log: outputs/walker_reward_v17_terrain_cadence_continuation_train.log
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONUNBUFFERED=1 python -m rl_framework.cli.main multi-seed --config-name walker_reward_v17_terrain_cadence_continuation --seeds 21,22,23,24,25 --max-workers 1 --resume outputs/walker_reward_v16_cadence_continuation/seed_{seed}/checkpoints/final_model.zip
+Finished: 2026-12-01T15:54Z (all five final_model.zip written; exit 0; no tracebacks in the log). Seed finish times 14:46, 15:04, 15:21, 15:37, 15:54Z. v17 checkpoints backed up read-only to ~/checkpoint_backups/MLenvironment/walker_reward_v17_terrain_cadence_continuation (SHA256SUMS); final_model.zip prefixes: 21 3610f72d27a19b40, 22 7272ae54c889c996, 23 fe778282302b012e, 24 613c218a582cbdb5, 25 b4e1e3bb819bba16
