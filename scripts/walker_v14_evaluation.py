@@ -27,6 +27,8 @@ CONFIGS = {
     "v16": "walker_reward_v16_cadence_continuation",
     # The 2026-11-30 attribution control: v14 continued 5M steps, config unchanged.
     "v14ctl": "walker_reward_v14_push_control_continuation",
+    # The 2026-12-01 terrain-robust cadence continuation: v16 plus uneven terrain.
+    "v17": "walker_reward_v17_terrain_cadence_continuation",
 }
 REGISTERED_POLICIES = ("v9", "v14")
 
