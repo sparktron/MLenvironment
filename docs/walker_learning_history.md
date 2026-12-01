@@ -4760,3 +4760,185 @@ stays adopted, and v16 is kept as the reference push specialist.
 
 Records: `docs/experiments/v16_adoption_2026-11-30/` (`scores.json`, per-seed
 `eval_seed_*.json.gz` and `gait_seed_*.json.gz`, logs, `README.md`).
+
+## 2026-12-01 — v17 Terrain-Robust Cadence Continuation From v16 (pre-registration)
+
+**Question.** Can v16's cadence push gain be kept while restoring the
+uneven-terrain and forced-lift robustness it lost?
+
+The adoption test (previous entry) did not adopt v16 because of two
+failures:
+- Uneven retention failed on seed 25 (91 → 192 of 200).
+- Forced-lift retention failed pooled (+15.6 points [+12.2, +18.9]) and in
+  seeds 21 and 25.
+
+The registered next step was a cadence continuation that keeps terrain
+robustness. v16 trained only on push_180, which is pushes on flat ground, so
+it never saw a surface that moves the foot's touchdown away from the clock's
+schedule.
+
+**Hypothesis (H-terrain-cadence).** Continuing v16 with uneven terrain in half
+the training episodes gives a policy that keeps the cadence and the push gain
+and passes all three adoption retention checks against frozen v14.
+
+The mechanism, stated so it can be wrong: uneven ground makes the swing foot
+land early or late relative to the clock. Learning to absorb that is the same
+skill as absorbing a forced swing-leg lift. If the two skills are separate,
+uneven passes and forced lift still fails.
+
+**Intervention.**
+[`walker_reward_v17_terrain_cadence_continuation`](../src/rl_framework/configs/experiments/walker_reward_v17_terrain_cadence_continuation.yaml)
+is the v16 config with two changes:
+- the experiment name;
+- the training terrain. It becomes a `terrain.mix` that draws one terrain per
+  episode, with equal weights, from:
+  - v16's push_180 terrain, unchanged;
+  - the 2.5 cm uneven heightfield, which is exactly the adoption test's uneven
+    condition.
+
+Everything else stays at v16's settings:
+- the 0.31 s clock and the 4.5 Hz touchdown cap;
+- all reward weights;
+- physics, the 37-dim observation and termination;
+- PPO hyperparameters;
+- the checkpoint's normalizer.
+
+The resume provenance check in the smoke test confirms that terrain is the
+only key that differs from the v16 checkpoints' config.
+
+**Forced lift is not trained on.** It stays a held-out probe. The environment
+has no training-time swing perturbation, and the probe is an action offset
+injected by the evaluator. If forced lift fails while uneven passes, the
+following arm adds a swing perturbation to training. That arm needs new
+environment code and its own pre-registration.
+
+**Why continue from v16 rather than v14.** The cadence took v16's whole 5M
+budget to stabilise from v14 (2026-11-29 disclosure: v14 under the fast clock
+fell in 3 of 5 episodes). Starting from v16 keeps the cadence and spends the
+budget on terrain. It also tests whether seed 25's collapsed checkpoint can be
+repaired, not just avoided.
+
+**Training.**
+- 5M steps, seeds 21–25, 24 envs, seeds run sequentially. About 2¼ hours,
+  going by the control run.
+- Each seed starts from its own v16 `final_model.zip`. The hash prefixes are:
+  - 21: `3850c8828f18bad2`
+  - 22: `d187257b7fcc4529`
+  - 23: `c7a05dbc844b8325`
+  - 24: `8b0329a1f2ad6007`
+  - 25: `eb7282bdd2eb8e56`
+  These are backed up read-only under
+  `~/checkpoint_backups/MLenvironment/walker_reward_v16_cadence_continuation/`.
+- Launch command:
+
+```bash
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONUNBUFFERED=1 python -m rl_framework.cli.main multi-seed --config-name walker_reward_v17_terrain_cadence_continuation --seeds 21,22,23,24,25 --max-workers 1 --resume outputs/walker_reward_v16_cadence_continuation/seed_{seed}/checkpoints/final_model.zip
+```
+
+**Disclosure: a smoke test before registering.** This is not a result.
+- 40 resets of the v17 env drew 16 push and 24 uneven episodes.
+- A 1,024-step resumed training run from v16 seed 21 completed (rc 0). It
+  continued v16's step count, about 20M, and wrote its outputs to the
+  scratchpad, not to `outputs/`.
+- No v17 policy was evaluated.
+
+**Evaluation.** The evaluator and scorer are frozen in the commit that
+registers this entry:
+- `v17` is added to `scripts/walker_v14_evaluation.py`, and with it to
+  `walker_gait_speed.py`, which shares its config table;
+- the new scorer is `scripts/walker_v17_score.py`.
+
+Run details:
+- Frozen v14, v16 and v17 are evaluated together with
+  `--policies v14,v16,v17 --episodes 200`.
+- Episode seeds are fresh: `3_000_000 + 1000·s` through
+  `3_000_000 + 1000·s + 199` for training seed s. These are disjoint from:
+  - training, best-model evaluation and every earlier registered evaluation;
+  - the adoption test's 2,000,000 block.
+- The evaluation conditions are the same as the adoption test's.
+- Outputs go to `docs/experiments/v17_terrain_cadence_<date>/`.
+- The scorer refuses to score unless:
+  - the episode seeds and counts match;
+  - v14 and v16 match their registered hashes;
+  - the two recorders used the same files and agree on every flat and
+    push_180 fall.
+- v17's hashes are recorded in the result entry.
+
+**Decision rules.** All pooled statistics are paired, in points, over 1,000
+episodes (5 seeds × 200), with a 95% bootstrap interval of 2,000 draws
+(rng 0) resampling episodes within seed. These are the adoption test's rules
+with v17 in v16's place.
+
+0. **Gate: cadence kept.** v17's mean flat cadence must be at least **5.5 Hz**
+   in at least 4/5 seeds.
+   - The gate decides only whether the result can be read as a *cadence*
+     continuation.
+   - It does not change the adoption verdict. If the gate fails and v17 is
+     adopted, it is adopted as a terrain continuation, and the cadence push
+     mechanism is not claimed for it.
+1. **Primary: push_180, v17 − v14.**
+   - **Holds** when the interval lies entirely below −5 points and v17 falls
+     less than v14 in at least 4/5 seeds.
+   - **Refuted** when the interval lies entirely above −5.
+   - Otherwise **inconclusive**.
+2. **Retention against frozen v14.** All three checks must pass.
+   - a. **Flat.** In at least 4/5 seeds, falls are no more than +10 points
+     over v14's. In at least 4/5 seeds, displacement is at least 90% of
+     v14's.
+   - b. **Uneven.** The pooled interval's upper end is at most +5 points, and
+     no seed has v17's Wilson fall interval entirely above v14's.
+   - c. **Forced lift, dose 0.4.** The same two conditions as uneven.
+3. **Adopt v17** only if the primary holds and all three retention checks
+   pass. Otherwise v14 stays adopted.
+4. **Secondary: push gain kept, v17 − v16 on push_180.** Kept when the pooled
+   interval's upper end is at most +5 points. This informs the reading and
+   the next step. It does not change adoption.
+
+**What follows.**
+- **Adopted:** v17 replaces v14. Record it in STATUS. The forced-lift
+  mechanism (uneven training transferring to swing perturbations) is then
+  supported but not isolated, because uneven was the only change.
+- **Not adopted, forced lift the only failure:** the next candidate adds a
+  training-time swing-leg perturbation. That needs new environment code and
+  is pre-registered first.
+- **Not adopted, uneven fails:** half the budget on uneven was not enough, or
+  the clock's short swing cannot cope with uneven ground. Seed 25 decides
+  which reading is more likely, and the next arm is chosen from that. Do not
+  extend the budget without a pre-registration.
+- **Push gain not kept (secondary fails):** halving push training cost
+  push robustness. Mixing competes again, as v12 suggested (with caveats,
+  2026-11-18). The cadence result itself stands; it was credited
+  separately.
+- **Primary fails:** report it. v14 stays adopted.
+
+**Prior, stated before training.**
+- **Gate:** I expect it to pass. The phase clock still pays for the 0.31 s
+  schedule on both terrains.
+- **Primary:** I expect it to hold. v16's gain over v14 was −21.4 points
+  [−24.6, −18.4], so v17 can lose a third of it and still clear −5.
+- **Flat:** I expect it to pass. v16 passed with room to spare.
+- **Uneven:** I expect it to pass in most seeds, since it is now
+  in-distribution. Seed 25 is the risk: starting from a checkpoint that falls
+  in 96% of uneven episodes may not recover in 2.5M uneven steps.
+- **Forced lift:** I expect this to be the deciding check, and more likely to
+  fail than pass. The forced-lift deficit is specific to the short swing,
+  and v17's swing is the same length.
+- **Overall:** adoption at roughly 25–30%. Push gain kept at roughly 70%.
+
+**Power.** The adoption test's interval half-widths are 3.1 points on
+push_180, 3.8 on uneven and 3.6 on forced lift. v17 should be similar.
+- A pooled forced-lift change below about +1 point passes non-inferiority.
+- A seed passes the clear-regression check unless the two Wilson intervals
+  separate: about a 14–17 point gap at 200 episodes and these rates.
+
+**Limits.**
+- Uneven at 2.5 cm is both a training terrain and a retention probe, so the
+  uneven check is in-distribution. Forced lift, push_strong, push_timing and
+  obstacles are the held-out probes.
+- One training run per seed. The attribution control showed that run-to-run
+  variance is large (its seed 23).
+- There is no "v16 continued 5M on push_180 only" control. If v17 differs
+  from v16, the extra 5M steps and the terrain are not separated.
+- The forced-lift probe is a single dose and pulse length.
+
+Training has not started.
