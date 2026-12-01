@@ -4942,3 +4942,86 @@ push_180, 3.8 on uneven and 3.6 on forced lift. v17 should be similar.
 - The forced-lift probe is a single dose and pulse length.
 
 Training has not started.
+
+## 2026-12-01 — v17 Terrain-Robust Cadence Continuation From v16: Result (not adopted; v14 retained)
+
+**Verdict: not adopted. v14 stays adopted.** Forced lift is the only failing
+check, which is the registered branch "not adopted, forced lift the only
+failure". Uneven retention, which sank v16, now passes by a wide margin,
+including seed 25.
+
+**Run.** Pre-registered in the previous entry (79d8387). Training finished
+2026-12-01 15:54Z with exit 0 (b239d67). The evaluation ran from commit
+b239d67, 16:15–17:19Z, exit 0, with `--policies v14,v16,v17 --episodes 200`
+and episode seeds `3_000_000 + 1000·s` onwards. Records and scores are in
+[`docs/experiments/v17_terrain_cadence_2026-12-01/`](experiments/v17_terrain_cadence_2026-12-01/).
+The scorer's provenance check passed: episode seeds and counts match, v14 and
+v16 match their registered hashes, and the two recorders agree. v17
+`final_model.zip` hash prefixes:
+- 21: `3610f72d27a19b40`
+- 22: `7272ae54c889c996`
+- 23: `fe778282302b012e`
+- 24: `613c218a582cbdb5`
+- 25: `b4e1e3bb819bba16`
+
+**Registered rules.** All paired, pooled over 1,000 episodes, 95% bootstrap.
+
+| Rule | Result | Outcome |
+|---|---|---|
+| 0. Gate: flat cadence ≥ 5.5 Hz in ≥ 4/5 seeds | 6.37–6.43 Hz in 5/5 (v14 3.9–4.2, v16 6.3–6.4) | **passes** |
+| 1. Primary: push_180, v17 − v14 | −23.0 points [−26.3, −19.7]; v17 lower in 5/5 | **holds** |
+| 2a. Flat retention | falls within +10 points in 5/5; displacement ≥ 90% in 5/5 | **passes** |
+| 2b. Uneven retention | pooled −40.3 [−43.7, −37.0]; no seed clearly regressed | **passes** |
+| 2c. Forced-lift retention (dose 0.4) | pooled +20.1 [+16.4, +23.8]; seeds 21, 22, 25 clearly regressed | **fails** |
+| 3. Adopt v17 | primary holds, 2c fails | **not adopted** |
+| 4. Secondary: push_180, v17 − v16 | +1.7 [−0.4, +3.8] (upper ≤ +5) | **push gain kept** |
+
+**Falls per 200 episodes, v14 / v16 / v17.**
+
+| Seed | push_180 | flat | uneven | forced lift 0.4 |
+|---|---|---|---|---|
+| 21 | 64 / 6 / 10 | 24 / 3 / 4 | 144 / 29 / 21 | 35 / 91 / 111 |
+| 22 | 62 / 15 / 19 | 9 / 3 / 2 | 42 / 53 / 4 | 31 / 26 / 61 |
+| 23 | 67 / 16 / 24 | 12 / 5 / 3 | 58 / 39 / 9 | 45 / 29 / 54 |
+| 24 | 48 / 17 / 13 | 19 / 7 / 8 | 130 / 96 / 22 | 76 / 76 / 47 |
+| 25 | 60 / 0 / 5 | 14 / 0 / 2 | 94 / 190 / 9 | 61 / 193 / 176 |
+
+**Reported, not registered** (pooled falls out of 1,000, v14 / v16 / v17):
+- push_strong 715 / 245 / 349 and push_timing 359 / 93 / 133. v17 keeps most
+  of v16's gain on held-out pushes, but gives back about 10 and 4 points of
+  it. Halving push training costs something at forces above the training
+  force, even though push_180 itself is kept.
+- obstacles_2cm 911 / 741 / 740; obstacles_3cm 991 / 989 / 962. Obstacles
+  are unchanged; 10 cm stays at 1,000 falls for all three.
+- forced lift, v17 − v16: +3.4 [−0.1, +7.0]. Uneven training did not help
+  forced lift at all, and may have made it slightly worse.
+
+**Against the prior.** Gate, primary, flat and secondary went as expected.
+Uneven passed better than expected: seed 25 recovered completely (190 → 9),
+so a collapsed checkpoint can be repaired by in-distribution training. Forced
+lift failed, as I expected was more likely.
+
+**The mechanism was wrong.** The entry stated the mechanism so it could be
+wrong: uneven ground and a forced swing lift would be the same skill. They
+are not. Uneven falls dropped 34 points relative to v16 while forced-lift
+falls did not move (+3.4). Learning to absorb an early or late touchdown on
+rough ground does not transfer to an injected swing-leg perturbation. Seed 25
+shows it most clearly: uneven 190 → 9, forced lift 193 → 176.
+
+**What this supports.**
+- The cadence push gain survives terrain mixing (secondary kept, gate
+  passed), which strengthens the earlier credit to cadence.
+- The uneven failure was a training-distribution gap, not a limit of the
+  short swing.
+- The forced-lift deficit is a separate, specific weakness of the cadence
+  policies. It is not repaired by uneven ground, and v14 at its slower
+  cadence remains better at it in four of five seeds.
+
+**Limits.** Same as registered: one training run per seed; no
+push-only 5M v16 continuation to separate the extra steps from the terrain;
+uneven is in-distribution; forced lift is a single dose and pulse length.
+
+**Next (as registered).** The next candidate adds a training-time swing-leg
+perturbation. It needs new environment code and its own pre-registration
+before any training. v14 stays adopted; v17 replaces v16 as the reference
+cadence policy, since it matches v16 on push_180 and is far better on uneven.
