@@ -197,6 +197,49 @@ class DomainRandomizationConfig:
 
 
 @dataclass
+class SwingPerturbationConfig:
+    """Training-time swing-leg lift pulses (off unless ``probability`` > 0).
+
+    The training counterpart of ``scripts/walker_forced_lift.py``: after a
+    foot's raw lift-off, with probability ``probability``, the next
+    ``pulse_steps`` airborne control steps add ``dose * (hip -0.6, knee +1.0)``
+    to that leg's clipped normalized action, which is then clipped again. The
+    dose is drawn uniformly from ``dose_range`` once per pulse. Draws use a
+    dedicated RNG so enabling it leaves every other random stream unchanged.
+    It is a training perturbation: evaluation envs drop it.
+    """
+
+    probability: float = 0.0
+    dose_range: list[float] = field(default_factory=lambda: [0.4, 0.4])
+    pulse_steps: int = 8
+
+    @classmethod
+    def from_dict(cls, raw: dict[str, Any]) -> SwingPerturbationConfig:
+        _reject_unknown_keys(raw, cls, "environment.swing_perturbation")
+        out = cls(
+            probability=float(raw.get("probability", 0.0)),
+            dose_range=[float(v) for v in raw.get("dose_range", [0.4, 0.4])],
+            pulse_steps=int(raw.get("pulse_steps", 8)),
+        )
+        if not 0.0 <= out.probability <= 1.0:
+            raise ValueError("swing_perturbation.probability must be in [0, 1]")
+        if len(out.dose_range) != 2 or not (
+            0.0 <= out.dose_range[0] <= out.dose_range[1]
+        ):
+            raise ValueError(
+                "swing_perturbation.dose_range must be [low, high] with "
+                "0 <= low <= high"
+            )
+        if out.pulse_steps < 1:
+            raise ValueError("swing_perturbation.pulse_steps must be at least 1")
+        return out
+
+    @property
+    def enabled(self) -> bool:
+        return self.probability > 0.0 and self.dose_range[1] > 0.0
+
+
+@dataclass
 class ResetRandomizationConfig:
     position_xy_noise: float = 0.02
     yaw_noise: float = 0.1

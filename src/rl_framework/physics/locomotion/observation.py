@@ -128,6 +128,7 @@ STEP_INFO_KEYS = frozenset(
         "stance_completion_event",
         "termination_reason",
         "push_applied",
+        "swing_pulse",
         "terrain_preset",
     }
 )

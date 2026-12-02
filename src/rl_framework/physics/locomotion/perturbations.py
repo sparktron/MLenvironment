@@ -1,4 +1,4 @@
-"""Perturbations: lateral pushes, domain randomisation and action latency."""
+"""Perturbations: lateral pushes, swing-leg lifts, domain randomisation, latency."""
 
 from __future__ import annotations
 
@@ -7,7 +7,10 @@ from collections import deque
 import numpy as np
 import pybullet as p
 
-from rl_framework.physics.locomotion.config import DomainRandomizationConfig
+from rl_framework.physics.locomotion.config import (
+    DomainRandomizationConfig,
+    SwingPerturbationConfig,
+)
 from rl_framework.physics.locomotion.robot import FRICTION_LINK_IDS
 from rl_framework.physics.locomotion.terrain import PushSpec
 
@@ -64,6 +67,89 @@ class PushController:
             physicsClientId=self._connection,
         )
         self.ticks_remaining -= 1
+
+
+# Action indices (hip, knee) per leg, right then left, and the per-unit-dose
+# direction. These are the forced-lift probe's (scripts/walker_forced_lift.py):
+# at this ratio the foot rises with little fore-aft shift.
+SWING_LEG_JOINTS = ((0, 1), (3, 4))
+SWING_LIFT_DIRECTION = (-0.6, 1.0)
+
+
+class SwingPerturber:
+    """Adds forced-lift pulses to a leg's action after its raw lift-off.
+
+    Mirrors the evaluator's probe step for step. Contacts are the previous
+    step's; a leg's pulse covers its first ``pulse_steps`` airborne steps after
+    a contact-to-air transition, and whether a lift-off gets a pulse (and its
+    dose) is drawn at the transition. Contacts start as both down at reset.
+    """
+
+    def __init__(self, cfg: SwingPerturbationConfig, seed: int):
+        self.cfg = cfg
+        self._rng = self._make_rng(seed)
+        self.reset()
+
+    @staticmethod
+    def _make_rng(seed: int) -> np.random.Generator:
+        # Dedicated stream: drawing from the env RNG would shift terrain,
+        # push and noise draws relative to an unperturbed run.
+        return np.random.default_rng([int(seed), 0x5717])
+
+    def reseed(self, seed: int) -> None:
+        self._rng = self._make_rng(seed)
+
+    def reset(self) -> None:
+        self._contact = [True, True]
+        self._since_liftoff = [self.cfg.pulse_steps, self.cfg.pulse_steps]
+        self._dose = [0.0, 0.0]
+        self.pulses_started = 0
+
+    def apply(self, action: np.ndarray) -> tuple[np.ndarray, bool]:
+        """Return the perturbed, re-clipped action and whether a pulse acted."""
+        if not self.cfg.enabled:
+            return action, False
+        out = action
+        active = False
+        for leg, (hip, knee) in enumerate(SWING_LEG_JOINTS):
+            if (
+                not self._contact[leg]
+                and self._since_liftoff[leg] < self.cfg.pulse_steps
+                and self._dose[leg] > 0.0
+            ):
+                if not active:
+                    out = action.copy()
+                    active = True
+                out[hip] += self._dose[leg] * SWING_LIFT_DIRECTION[0]
+                out[knee] += self._dose[leg] * SWING_LIFT_DIRECTION[1]
+        if active:
+            out = np.clip(out, -1.0, 1.0)
+        return out, active
+
+    def observe(self, contacts: tuple[bool, bool]) -> None:
+        """Advance lift-off bookkeeping with this step's foot contacts."""
+        if not self.cfg.enabled:
+            return
+        for leg in (0, 1):
+            now = bool(contacts[leg])
+            if self._contact[leg] and not now:
+                self._since_liftoff[leg] = 0
+                low, high = self.cfg.dose_range
+                if self._rng.random() < self.cfg.probability:
+                    self._dose[leg] = float(self._rng.uniform(low, high))
+                    self.pulses_started += 1
+                else:
+                    self._dose[leg] = 0.0
+            elif not now:
+                self._since_liftoff[leg] += 1
+            self._contact[leg] = now
+
+
+def without_training_perturbations(env_cfg: dict) -> dict:
+    """Evaluation envs score the policy, not the training perturbation."""
+    if not env_cfg.get("swing_perturbation"):
+        return env_cfg
+    return {k: v for k, v in env_cfg.items() if k != "swing_perturbation"}
 
 
 class DomainRandomizer:
