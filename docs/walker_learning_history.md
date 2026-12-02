@@ -5025,3 +5025,192 @@ uneven is in-distribution; forced lift is a single dose and pulse length.
 perturbation. It needs new environment code and its own pre-registration
 before any training. v14 stays adopted; v17 replaces v16 as the reference
 cadence policy, since it matches v16 on push_180 and is far better on uneven.
+
+## 2026-12-02 — v18 Swing-Perturbation Continuation From v17 (pre-registration)
+
+**Question.** Does training under forced swing-leg lifts repair the
+forced-lift regression that the short-clock cadence policies carry, while
+keeping their push gain and terrain robustness?
+
+v17 (previous entry) failed only forced lift: +20.1 points [+16.4, +23.8]
+against v14, with seeds 21, 22 and 25 clearly regressed, and no better than
+v16 (+3.4 [−0.1, +7.0]). Uneven training did not transfer to swing
+perturbations. The registered next arm was a training-time swing-leg
+perturbation, which needed new environment code.
+
+**Hypothesis (H-swing-train).** Continuing v17 with forced-lift pulses on a
+quarter of raw lift-offs gives a policy that keeps the cadence and the push
+gain, keeps uneven and flat retention, and passes forced-lift retention
+against frozen v14.
+
+The mechanism, stated so it can be wrong: the forced-lift deficit is a skill
+the policy never practised, not a limit of the 0.31 s swing. If the short
+swing physically leaves too little room to recover, training under the pulse
+will not close the gap, and forced lift still fails.
+
+**New environment code.** `environment.swing_perturbation` (default off) adds
+the evaluator's forced-lift probe to training:
+- On a leg's raw contact-to-air transition, a pulse is drawn with
+  `probability`, and its dose uniformly from `dose_range`.
+- For the leg's first `pulse_steps` airborne steps, `dose × (−0.6, +1.0)` is
+  added to that leg's (hip, knee) action, then the action is clipped again.
+  This happens before action latency, as in the probe.
+- Contacts are the previous step's, both down at reset, exactly as in
+  `scripts/walker_forced_lift.py`. A test checks that an env with
+  probability 1 and dose 0.4 reproduces a hand-applied probe rollout
+  bit-for-bit, and that a disabled section leaves rollouts unchanged.
+- Draws come from a dedicated RNG (`[seed, 0x5717]`), so terrain, push and
+  noise streams are unchanged.
+- `info["swing_pulse"]` reports whether a pulse acted on the step.
+- **Every evaluation env drops the section** (`TaskSpec.evaluation_env_config`):
+  CLI `eval`, best-model evaluation during training, `walker_diagnostics`,
+  `walker_v14_evaluation.py` and `walker_gait_speed.py`. The evaluator's
+  probe therefore never stacks on a training pulse, and v18's other
+  conditions are scored unperturbed, like v14's and v17's.
+
+**Intervention.**
+[`walker_reward_v18_swing_perturbation_continuation`](../src/rl_framework/configs/experiments/walker_reward_v18_swing_perturbation_continuation.yaml)
+is the v17 config with two changes:
+- the experiment name;
+- `environment.swing_perturbation`: `probability 0.25`, `dose_range [0.2, 0.6]`,
+  `pulse_steps 8`, on all training terrains.
+
+Everything else stays at v17's settings: the 50/50 push_180/uneven mix, the
+0.31 s clock and 4.5 Hz touchdown cap, all reward weights, physics,
+observation, termination, PPO hyperparameters and the checkpoint's
+normalizer. The resume provenance check in the smoke test confirms that
+`swing_perturbation` is the only key that differs from the v17 checkpoints'
+config.
+
+**Why these values.** The range brackets the registered probe dose (0.4) so
+the policy cannot learn one exact offset. A quarter of lift-offs keeps most
+steps unperturbed, so flat and push gaits still get most of the training.
+The pulse length is the probe's.
+
+**Forced lift is now in-distribution.** The dose-0.4, 8-step probe is inside
+the training range. Passing forced-lift retention would show the skill was
+trainable, not that it generalises. push_strong, push_timing and obstacles
+stay held out.
+
+**Training.**
+- 5M steps, seeds 21–25, 24 envs, seeds run sequentially. About 2¼ hours,
+  going by v17.
+- Each seed starts from its own v17 `final_model.zip`. The hash prefixes are:
+  - 21: `3610f72d27a19b40`
+  - 22: `7272ae54c889c996`
+  - 23: `fe778282302b012e`
+  - 24: `613c218a582cbdb5`
+  - 25: `b4e1e3bb819bba16`
+  These match the result entry and are backed up under
+  `~/checkpoint_backups/MLenvironment/walker_reward_v17_terrain_cadence_continuation/`.
+- Launch command:
+
+```bash
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONUNBUFFERED=1 python -m rl_framework.cli.main multi-seed --config-name walker_reward_v18_swing_perturbation_continuation --seeds 21,22,23,24,25 --max-workers 1 --resume outputs/walker_reward_v17_terrain_cadence_continuation/seed_{seed}/checkpoints/final_model.zip
+```
+
+**Disclosure: a smoke test before registering.** This is not a result.
+- Ten stochastic episodes of frozen v17 seed 21 in the v18 training env
+  (episode seeds 500–509): 143 raw lift-offs per episode on average (raw
+  contact chatter counts, as in the probe), about 36 pulses, and a pulse
+  acting on 25% of steps. One episode fell. No other outcome was looked at.
+- A 1,024-step resumed training run from v17 seed 21 completed (rc 0). It
+  continued v17's step count, about 25M, and wrote its outputs to the
+  scratchpad, not to `outputs/`.
+- No v18 policy was evaluated.
+
+The pulse rate is higher than the ~21 per episode I estimated from cadence,
+because raw contact transitions include chatter. I kept probability 0.25
+rather than tune it on this number: the probe counts lift-offs the same way,
+so the training and probe distributions match.
+
+**Evaluation.** The evaluator and scorer are frozen in the commit that
+registers this entry:
+- `v18` is added to `scripts/walker_v14_evaluation.py`, and with it to
+  `walker_gait_speed.py`, which shares its config table;
+- the new scorer is `scripts/walker_v18_score.py`.
+
+Run details:
+- Frozen v14, v17 and v18 are evaluated together with
+  `--policies v14,v17,v18 --episodes 200`.
+- Episode seeds are fresh: `4_000_000 + 1000·s` through
+  `4_000_000 + 1000·s + 199` for training seed s. They are disjoint from
+  training, best-model evaluation and every earlier registered evaluation
+  (including the 2,000,000 and 3,000,000 blocks).
+- The evaluation conditions are the same as the v17 test's.
+- Outputs go to `docs/experiments/v18_swing_perturbation_<date>/`.
+- The scorer refuses to score unless the episode seeds and counts match, v14
+  and v17 match their registered hashes, and the two recorders used the same
+  files and agree on every flat and push_180 fall. v18's hashes are recorded
+  in the result entry.
+
+**Decision rules.** These are v17's rules with v18 as the candidate and v17
+as the reference. All pooled statistics are paired, in points, over 1,000
+episodes (5 seeds × 200), with a 95% bootstrap interval of 2,000 draws
+(rng 0) resampling episodes within seed.
+
+0. **Gate: cadence kept.** v18's mean flat cadence must be at least **5.5 Hz**
+   in at least 4/5 seeds. As before, it decides only whether the result can
+   be read as a cadence continuation, not adoption.
+1. **Primary: push_180, v18 − v14.** **Holds** when the interval lies
+   entirely below −5 points and v18 falls less than v14 in at least 4/5
+   seeds. **Refuted** when it lies entirely above −5. Otherwise
+   **inconclusive**.
+2. **Retention against frozen v14.** All three checks must pass.
+   - a. **Flat.** In at least 4/5 seeds, falls are no more than +10 points
+     over v14's, and displacement is at least 90% of v14's.
+   - b. **Uneven.** The pooled interval's upper end is at most +5 points, and
+     no seed has v18's Wilson fall interval entirely above v14's.
+   - c. **Forced lift, dose 0.4.** The same two conditions as uneven.
+3. **Adopt v18** only if the primary holds and all three retention checks
+   pass. Otherwise v14 stays adopted.
+4. **Secondary, against v17.** These inform the reading and the next step;
+   they do not change adoption.
+   - a. **Push gain kept:** v18 − v17 on push_180 has upper end at most
+     +5 points.
+   - b. **Uneven gain kept:** v18 − v17 on uneven has upper end at most
+     +5 points.
+   - c. **Lift trained:** v18 − v17 on forced lift has upper end below 0.
+
+**What follows.**
+- **Adopted:** v18 replaces v14 as the adopted walker. Record in STATUS that
+  its forced-lift robustness is in-distribution, and that a held-out swing
+  perturbation (another dose or pulse length) is the next probe.
+- **Not adopted, forced lift fails but 4c holds:** training helps but not
+  enough. A larger budget or probability is a new arm, pre-registered first.
+- **Not adopted, forced lift fails and 4c fails:** the pulse was not learned
+  at this budget, which supports the short-swing limit reading. The next
+  candidate would change the clock, not the training mix.
+- **Push or uneven gain lost (4a or 4b fails):** the perturbation competes
+  with the other skills. Report it; it bears on any later mix.
+- **Primary fails:** report it. v14 stays adopted.
+
+**Prior, stated before training.**
+- **Gate:** I expect it to pass. Pulses shorten some swings but the clock
+  still pays for its schedule.
+- **Primary:** I expect it to hold. v17's gain is −23.0 points, so v18 can
+  lose most of it and still clear −5.
+- **Flat and uneven:** I expect both to pass, with flat displacement the
+  closer of the two if the policy learns a more cautious swing.
+- **Forced lift:** in-distribution now, so I expect a clear improvement over
+  v17 (4c holds, about 70%). Passing retention against v14 needs v18 to
+  remove the whole +20-point gap; I put that at about 40%.
+- **Overall:** adoption at roughly 35%.
+
+**Power.** v17's interval half-widths were 3.3 points on push_180, 3.4 on
+uneven and 3.7 on forced lift; v18 should be similar. A pooled forced-lift
+change below about +1 point passes non-inferiority, and a seed fails the
+clear-regression check only if its Wilson interval separates from v14's
+(about a 14–17 point gap at 200 episodes).
+
+**Limits.**
+- Forced lift at dose 0.4 is in-distribution; uneven at 2.5 cm still is too.
+  The held-out probes are push_strong, push_timing and obstacles.
+- One training run per seed.
+- There is no "v17 continued 5M without the perturbation" control. If v18
+  differs from v17, the extra 5M steps and the perturbation are not
+  separated. v16 → v17's push_180 change (+1.7) suggests extra steps alone
+  move push little, but that was a different change.
+- The forced-lift probe is a single dose and pulse length.
+
+Training has not started.
