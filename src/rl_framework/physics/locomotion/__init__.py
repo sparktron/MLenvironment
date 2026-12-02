@@ -9,8 +9,9 @@ def _train_callbacks(cfg, paths, slot):
 
 
 def _evaluation_env_config(env_cfg, training_cfg):
+    from .perturbations import without_training_perturbations
     from .velocity_target_ramp_callback import ramp_end_env_config
-    return ramp_end_env_config(env_cfg, training_cfg)
+    return without_training_perturbations(ramp_end_env_config(env_cfg, training_cfg))
 
 
 def _studies():

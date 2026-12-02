@@ -29,6 +29,7 @@ from rl_framework.physics.locomotion.config import (
     LIVE_PARAMS,
     VALID_CLEARANCE_POINTS,
     DomainRandomizationConfig,
+    SwingPerturbationConfig,
     GaitConfig,
     ObservationConfig,
     ResetRandomizationConfig,
@@ -45,6 +46,7 @@ from rl_framework.physics.locomotion.observation import ObservationLayout
 from rl_framework.physics.locomotion.perturbations import (
     ActionLatency,
     DomainRandomizer,
+    SwingPerturber,
     PushController,
 )
 from rl_framework.physics.locomotion.rewards import WalkerReward
@@ -139,6 +141,10 @@ class WalkerBulletEnv(gym.Env):
         self._latency = ActionLatency()
         self._randomizer = DomainRandomizer(self._connection)
         self._pushes = PushController(self._connection)
+        self.swing_perturbation = SwingPerturbationConfig.from_dict(
+            get_section(cfg, "swing_perturbation")
+        )
+        self._swing = SwingPerturber(self.swing_perturbation, seed)
 
         self.terrain = TerrainManager(
             self._connection,
@@ -300,6 +306,7 @@ class WalkerBulletEnv(gym.Env):
         if seed is not None:
             self._rng = np.random.default_rng(seed)
             self.terrain.reseed(seed)
+            self._swing.reseed(seed)
 
         # Draw this episode's terrain before anything builds it, so the first
         # reset and every later one go through the same path.
@@ -326,6 +333,7 @@ class WalkerBulletEnv(gym.Env):
         )
         self.step_count = 0
         self._pushes.reset()
+        self._swing.reset()
         action_shape = self.action_space.shape
         if action_shape is None:
             raise RuntimeError("Walker action space must have a fixed shape")
@@ -414,6 +422,9 @@ class WalkerBulletEnv(gym.Env):
     def step(self, action: np.ndarray):
         sim = self.sim
         action = np.clip(np.asarray(action, dtype=np.float32), -1.0, 1.0)
+        # Training-time forced lift: added to the policy's action before
+        # latency, exactly where the evaluator's probe adds it.
+        action, swing_pulse = self._swing.apply(action)
         # Action latency: buffer the current action and apply the delayed one.
         action = self._latency.delay(action, self.domain_rand.action_latency_steps)
         applied_action = action * sim.action_scale
@@ -433,6 +444,7 @@ class WalkerBulletEnv(gym.Env):
 
         pos, quat, lin_vel, ang_vel, diverged = self._read_base_state()
         feet = self.sensor.snapshot()
+        self._swing.observe(feet.foot_contacts)
         gait_step = self._gait_tracker.update(
             step=self.step_count,
             contacts=feet.foot_contacts,
@@ -568,6 +580,7 @@ class WalkerBulletEnv(gym.Env):
             ),
             "termination_reason": termination_reason,
             "push_applied": push_applied,
+            "swing_pulse": swing_pulse,
             # Which terrain this episode actually ran on. Constant without a
             # mix; with one it is the only way to attribute an episode, since
             # a mixed run's aggregate hides which terrain produced a fall.

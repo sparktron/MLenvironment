@@ -20,6 +20,7 @@ from rl_framework.physics.locomotion.config import (
     VALID_CLEARANCE_POINTS,
     GaitConfig,
     SimConfig,
+    SwingPerturbationConfig,
 )
 from rl_framework.physics.locomotion.rewards import VELOCITY_MODES, WalkerReward
 from rl_framework.physics.locomotion.terminations import WalkerTermination
@@ -170,6 +171,11 @@ def validate_config(cfg: dict[str, Any]) -> None:
             "environment.gait.clearance_point must be one of "
             f"{sorted(VALID_CLEARANCE_POINTS)}, got {clearance_point!r}"
         )
+
+    swing = env_cfg.get("swing_perturbation") or {}
+    if not isinstance(swing, dict):
+        raise ValueError("environment.swing_perturbation must be a mapping")
+    SwingPerturbationConfig.from_dict(swing)
 
     terrain = env_cfg.get("terrain") or {}
     _validate_terrain_spec(terrain, "environment.terrain")
