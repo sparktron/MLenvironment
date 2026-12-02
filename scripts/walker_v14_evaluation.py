@@ -29,6 +29,8 @@ CONFIGS = {
     "v14ctl": "walker_reward_v14_push_control_continuation",
     # The 2026-12-01 terrain-robust cadence continuation: v16 plus uneven terrain.
     "v17": "walker_reward_v17_terrain_cadence_continuation",
+    # The 2026-12-02 swing-perturbation continuation: v17 plus forced-lift pulses.
+    "v18": "walker_reward_v18_swing_perturbation_continuation",
 }
 REGISTERED_POLICIES = ("v9", "v14")
 
