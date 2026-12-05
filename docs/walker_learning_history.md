@@ -5478,3 +5478,69 @@ registered reference (v17) is weak relative to v14, so beating it is a low
 bar. `dose_0.7` saturates v17. Doses were calibrated on v14 and v17, and two
 v18 smoke numbers were seen before the rules were fixed (disclosed in the
 pre-registration).
+
+## 2026-12-05 — v19 obstacle continuation from v18 (pre-registration)
+
+**Hypothesis.** Adding 2.5 cm obstacle exposure improves held-out 3 cm
+passage with recovery in at least four of five seeds. Repeated 3 cm
+courses still end in falls in nearly every v18 episode. The earlier paired v14 diagnostic found that
+loaded front-face foot contact preceded the fall in 67.7% of adverse 3 cm
+replays. It also found post-crossing falls, so passage includes recovery.
+That diagnostic used v14. v18's shorter gait may fail differently.
+
+**Intervention.** Use `walker_reward_v19_obstacle_continuation` to
+continue the five v18 final checkpoints (seeds 21–25) for 5M steps each.
+Add fixed 2.5 cm obstacles at weight 1 to the existing weight-1 180 N push
+and 2.5 cm uneven terrains. Each terrain occupies one third of episode
+starts in expectation. The production obstacle builder uses randomized
+spacing. v18's gait, reward, observation, physics and training-time swing
+perturbation are unchanged. Train sequentially by seed with 24 CPU
+environments, using the seed-matched v18 normalizer.
+
+```bash
+source .venv/bin/activate
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONUNBUFFERED=1 python -m rl_framework.cli.main multi-seed \
+  --config-name walker_reward_v19_obstacle_continuation --seeds 21,22,23,24,25 --max-workers 1 \
+  --resume 'outputs/walker_reward_v18_swing_perturbation_continuation/seed_{seed}/checkpoints/final_model.zip'
+```
+
+**Evaluation.** Compare the frozen v18 control with the v19 final
+checkpoints. Use 200 stochastic episodes per policy, seed and condition,
+with fresh paired episode seeds `6_000_000 + 1000 * seed + index`.
+Use the registered v14 first-obstacle geometry and definitions on a single
+3 cm box, and the standard randomized-spacing 3 cm transfer course.
+Evaluate flat, uneven 2.5 cm, push_180, push_strong, push_timing and forced
+lift (dose 0.4, eight steps). Also report the reverse pulse (dose 0.2) as
+a known v18 weakness. Evaluation uses frozen observation normalization
+and disables the training perturbation. Freeze the evaluator and scorer
+before testing either policy on the fresh block.
+
+**Decision rules.**
+
+- **Primary.** A single-box success requires both feet and torso past the
+  far edge followed by 60 steps without a fall. Count a win when v19's
+  95% Wilson success interval lies entirely above v18's. The hypothesis
+  holds at 4–5 wins, is refuted at 0–1, and is otherwise inconclusive.
+  Report first-contact type, passage, post-crossing falls, and course distance.
+- **Repeated course.** v19's 3 cm fall interval must lie entirely below
+  v18's in at least 3/5 seeds.
+- **Retention.** For flat, at least 4/5 seeds must have both falls within
+  +10 points of v18 and displacement at least 90% of v18. For each push
+  condition, uneven, and the dose-0.4 lift probe, the upper end of the
+  95% interval for the pooled fall difference must be at most +5 points.
+  No seed's
+  v19 fall interval may lie entirely above v18's. Use 2,000 bootstrap
+  draws, RNG seed 0, resampling paired episodes within seed. Report the
+  reverse pulse separately.
+- **Adoption.** Adopt only if the primary, repeated-course and all
+  retention checks pass. If the primary holds and the repeated-course
+  check fails, inspect repeated exposure before revising the policy.
+
+The v15 protocol remains the historical proposal from v14. This arm tests
+the obstacle target from the adopted v18 base and keeps its existing
+training terrains in the mix. The comparison measures the full continuation,
+including the extra updates and changed terrain proportions. The 3 cm
+height is held out, and a 10 cm claim is outside this experiment.
+
+A construction smoke test reset and stepped the three training terrains
+and checked finite observations and rewards. It evaluated no policy.

@@ -142,10 +142,10 @@ crossing after loaded front-face foot contact (67.7%, 95% interval
 3 cm hypothesis holds pooled. v14 has shin collision disabled. Evidence
 is in `docs/experiments/v14_first_obstacle_2026-11-27/`.
 
-**Next walker experiment:** v15 is pre-registered in the ledger as a
-terrain-only continuation on fixed-height 2.5 cm obstacles, scored on
-3 cm passage with recovery, repeated 3 cm falls, and flat/push retention.
-Training is pending.
+**Next walker experiment:** v19 is pre-registered in the ledger. It adds
+fixed-height 2.5 cm obstacles to the adopted v18 walker's training mix
+and keeps push, uneven, and swing-perturbation practice. Adoption depends
+on 3 cm passage with recovery, repeated 3 cm falls, and retention.
 
 Research decisions the 2026-11-14 review raised and left to the owner: whether
 lateral push recovery is in scope (the robot has no hip roll; v14 assumes yes
