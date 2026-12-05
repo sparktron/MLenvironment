@@ -5544,3 +5544,70 @@ height is held out, and a 10 cm claim is outside this experiment.
 
 A construction smoke test reset and stepped the three training terrains
 and checked finite observations and rewards. It evaluated no policy.
+
+## 2026-12-05 — v19 obstacle continuation: evaluator and scorer frozen (addendum)
+
+This addendum leaves the pre-registration above unchanged. It was written
+while v19 training was running, before either policy ran on the registered
+episode block.
+
+**Frozen at commit 2b88597.** `scripts/walker_v19_evaluation.py` records the
+test, and `scripts/walker_v19_score.py` scores it. The evaluation runs once
+per seed with default arguments, so 200 episodes for v18 and v19 on episode
+seeds `6_000_000 + 1000 * seed + index`:
+
+```bash
+source .venv/bin/activate
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=scripts python scripts/walker_v19_evaluation.py \
+  --seed 21 --out docs/experiments/v19_obstacle_continuation_2026-12-05/v19_seed_21.json.gz
+PYTHONPATH=scripts python scripts/walker_v19_score.py \
+  --dir docs/experiments/v19_obstacle_continuation_2026-12-05 \
+  --out docs/experiments/v19_obstacle_continuation_2026-12-05/scores.json
+```
+
+What each evaluation part reuses:
+
+- **Transfer conditions and forced lift.** These run through
+  `walker_v14_evaluation.evaluate` unchanged.
+- **Single box.** This reuses the v14 first-obstacle `replay`: one 3 cm box
+  at x 1.10–1.30 m, plus the flat pairing arm.
+- **Reverse pulse.** This is the swing probe's `reverse` (dose 0.2), run
+  after its warm-up episode.
+
+**Readings fixed before results.** The registration left four points open.
+They are settled here and coded into the scorer:
+
+1. **Single-box denominator.** Every episode counts. A fall before the box,
+   a stall, or a crossing censored by the time limit inside 60 steps is not
+   a success. Censored crossings are counted and reported.
+2. **Flat retention.** The fall rule and the displacement rule must both
+   hold *in the same seed*, in at least 4/5 seeds.
+3. **"No seed clearly worse".** This applies to each pooled retention
+   condition: push_180, push_strong, push_timing, uneven and lift 0.4.
+   Flat has its own rule.
+4. **Pairing.** A 3 cm box replay that does not match its flat arm bitwise
+   before first contact is recorded, not aborted. The scorer refuses to
+   score if any replay is unmatched.
+
+The scorer also refuses if any of these fail: the episode seeds and counts,
+v18's registered checkpoint hashes, and the v19 checkpoint and normalizer,
+which are checked against `outputs/` when present.
+
+**Smoke test.** v18 alone ran 2 episodes per condition on the
+off-registration block 7,921,000 (seed 21). This shows only that the
+pipeline runs, so no rate is reported. One process takes about 16 s per
+episode per policy across all conditions, which is roughly 2 h per seed for
+both policies. No policy has been evaluated on the registered block.
+
+**Priors, stated before any v19 checkpoint exists:**
+
+| Prediction | Prior |
+|---|---|
+| Primary holds (4–5 wins) | ~50% |
+| Primary refuted (0–1 wins) | ~20% |
+| Repeated course passes (≥3/5) | ~50% |
+| Flat retention passes | ~85% |
+| All five pooled retention conditions pass | ~55%; push_strong is the likeliest failure, because push exposure drops from 1/2 to 1/3 of episodes |
+| v19 adopted | ~25% |
+| Reverse v19 − v18 interval includes 0 | ~65% |
+| v18's single-box success is below v14's registered 39% (194/500) | ~55%, because v18's shorter step may catch the front face more often |
