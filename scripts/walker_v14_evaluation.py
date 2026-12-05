@@ -31,6 +31,8 @@ CONFIGS = {
     "v17": "walker_reward_v17_terrain_cadence_continuation",
     # The 2026-12-02 swing-perturbation continuation: v17 plus forced-lift pulses.
     "v18": "walker_reward_v18_swing_perturbation_continuation",
+    # The 2026-12-05 obstacle continuation: v18 plus 2.5 cm obstacles.
+    "v19": "walker_reward_v19_obstacle_continuation",
 }
 REGISTERED_POLICIES = ("v9", "v14")
 
