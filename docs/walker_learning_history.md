@@ -5416,3 +5416,65 @@ steps and return per probe.
   - `stance`: about 35%.
 - At least one weakness flag against v14: about 40%. v14 falls far less
   than v17 at high doses, so `dose_0.7` is the likeliest.
+
+## 2026-12-05 — Held-Out Swing-Perturbation Probe of v18: Result (holds; one weakness flag)
+
+Run from commit eb8aef7 as registered (previous entry): 5 seeds × 200
+episodes from block 5,000,000 + 1000·s, 7 probes, v14/v17/v18. Provenance
+checks passed. Evidence: `docs/experiments/v18_swing_probe_2026-12-05/`.
+An earlier identical run from the same commit (output to the gitignored
+`outputs/_reports/`) produced byte-identical records, so this is a
+deterministic replication, not a second draw.
+
+**Outcome by rule** (fall rate in points, paired, 95% bootstrap):
+0. Validity: `trained` v18 − v17 −34.5 [−37.6, −31.3]. **Valid.**
+1. Primary: held-out v18 − v17 −17.1 [−18.5, −15.6]; v18 has fewer held-out
+   falls in 5/5 seeds. **H-swing-general holds.**
+2. Per probe, v18 − v17: `dose_0.7` −27.8 [−30.8, −24.7], `late` −11.5
+   [−14.0, −8.9], `reverse` −5.8 [−9.4, −2.2], `stance` −7.3 [−10.1, −4.3],
+   `hip_only` −33.0 [−36.7, −29.3]. **Generalises to all five.**
+3. Weakness flag: `reverse` v18 − v14 +8.8 [+5.4, +12.3]. **One flag.**
+
+Pooled falls of 1,000, v14/v17/v18: `none` 62/28/18, `trained` 247/437/92,
+`dose_0.7` 707/903/625, `late` 95/162/47, `reverse` 201/347/289, `stance`
+104/238/165, `hip_only` 396/729/399.
+
+**Reported, not scored, and it qualifies the headline.** Against v14, v18
+has **no net held-out gain**: +0.4 [−1.1, +1.9]. v17 was worse than v14 on
+every perturbed probe (+6.7 to +33.3 points). So most of v18's gain over v17
+recovers what the cadence lineage (v16 → v17) lost; it does not add swing
+robustness beyond v14. v18 beats v14 near the trained pulse (`dose_0.7`
+−8.2 [−11.8, −4.5], `late` −4.8 [−7.0, −2.6]), ties on `hip_only` (+0.3),
+and is worse on the two probes furthest from training: `reverse` (flagged)
+and `stance` (+6.1 [+3.2, +8.9], not flagged). Per seed, held-out v18 − v14
+is +9.7, +10.5, −9.0, −18.6, +9.6 for seeds 21–25.
+
+Unregistered sensitivity check: dropping any one seed leaves held-out
+v18 − v17 between −14.8 and −19.4 with every interval below −13. Seed 25's
+v17 collapses on `stance` (161/200), which inflates that probe's v18 − v17.
+
+**Mechanism.** In part. v18 learned more than a reflex to one offset: it
+copes with a higher dose, later timing and a different direction
+(`hip_only`). It is weakest when the pulse drives the swing foot down
+(`reverse`) or hits the stance leg. This matches the pre-calibration smoke
+run (6/6 falls at reverse 0.4).
+
+**Priors against outcome.** Validity (~95%): yes. Primary (~45%): yes. Per
+probe, every prior was below 70% and all five generalised, including
+`dose_0.7` and `reverse` at ~25%. Weakness flag (~40%): yes, but on
+`reverse`, not on `dose_0.7`, where v18 beat v14. The priors were anchored
+on v18's smoke falls outside the registered doses, not on how weak v17 is
+relative to v14.
+
+**Decision (as registered).** Holds on at least three probes, so the next
+walker arm targets **obstacles**. The `reverse` weakness goes into STATUS as
+a known weakness of the adopted walker; it does not revisit v18's adoption.
+The broader-distribution arm (random timing, direction and leg) was not
+triggered. It remains the direct remedy if the `reverse` and `stance`
+weaknesses matter later.
+
+**Limits.** Flat terrain, action-space pulses only, stochastic actions. The
+registered reference (v17) is weak relative to v14, so beating it is a low
+bar. `dose_0.7` saturates v17. Doses were calibrated on v14 and v17, and two
+v18 smoke numbers were seen before the rules were fixed (disclosed in the
+pre-registration).
