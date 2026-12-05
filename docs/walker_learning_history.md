@@ -5304,3 +5304,115 @@ They are backed up read-only under
 - The registered follow-up probe is a **held-out swing perturbation**: other
   doses (for example 0.8) and pulse lengths, and a pulse on the stance leg or
   at mid-swing, against v14 and v17. Pre-register it before running.
+
+## 2026-12-05 — Held-Out Swing-Perturbation Probe of v18 (pre-registration)
+
+**Question.** Does v18's forced-lift robustness generalise to swing
+perturbations it was never trained on, or did training teach it the one
+pulse it saw?
+
+v18 (previous entry) was adopted with forced lift −38.8 points
+[−42.1, −35.4] against v17. That probe (dose 0.4, 8 steps from lift-off,
+hip −0.6 / knee +1.0 on the lifting leg) is inside v18's training
+distribution (dose 0.2–0.6, same pulse), so the result shows trainability,
+not generalisation.
+
+**Hypothesis (H-swing-general).** Against v17, the same policy before
+perturbation training, v18 falls less under held-out swing perturbations.
+
+The mechanism, stated so it can be wrong: perturbation training taught a
+general swing-recovery skill (re-placing the foot, catching the torso), not
+a reflex to one offset. If it taught the reflex, v18 is no better than v17
+off the trained pulse, and on the reversed pulse it may be worse.
+
+**Probe** (`scripts/walker_swing_probe.py`, new). On flat ground, with the
+policy sampling stochastically and in the loop, it adds an action offset in
+these seven conditions:
+
+| Probe | Offset | In training? |
+|---|---|---|
+| `none` | none (paired baseline) | — |
+| `trained` | dose 0.4, 8 steps from lift-off, lifting leg | yes (validity check) |
+| `dose_0.7` | dose 0.7, otherwise as trained | no: above the 0.2–0.6 range |
+| `late` | dose 0.4, starting 4 steps after lift-off | no: mid-swing timing |
+| `reverse` | dose 0.2, direction hip +0.6 / knee −1.0 (foot driven down) | no: direction |
+| `stance` | dose 0.4 on the *other* leg while it is down, first 8 steps of each swing | no: leg |
+| `hip_only` | dose 0.4, direction hip −1.0 / knee 0 | no: direction |
+
+- Lift-off bookkeeping is the env's `SwingPerturber`'s, on raw contacts. A
+  unit test checks that `trained` gives the same offsets as the training
+  perturbation, step for step. On checkpoints, `trained` reproduces
+  `walker_forced_lift.run_dose` exactly.
+- **A cold-start quirk found while building it.** The first episode a freshly
+  built evaluation env runs differs from a later replay of the same seed
+  (`run_dose` shows this too; one `reset()` does not fix it). The probe runs
+  and discards a warm-up episode on seed `first − 1`, so all seven probes are
+  paired episode for episode. Earlier registered forced-lift numbers carry
+  this quirk on their first dose-0 episode only (1 of 200 per seed).
+- **Calibration, disclosed.** Doses were chosen on v14 and v17 only, 12
+  episodes × seeds 21, 23 and 25, on episode block 910000+ (disjoint from
+  the registered block).
+  - v17 falls in 30–36 of 36 episodes at every dose of 0.5 or more, so
+    `dose_0.7` saturates v17. There the contrast asks only whether v18
+    survives at all.
+  - Reverse 0.2 puts v17 at about 40%.
+  - In a 6-episode smoke run before calibration (block 900000+, seed 21),
+    v18 fell in 6/6 at dose 0.8 and in 6/6 at reverse 0.4. Those two
+    numbers were seen before the rules below were fixed.
+
+**Run.** `PYTHONPATH=scripts python scripts/walker_swing_probe.py --seed s
+--policies v14,v17,v18 --episodes 200 --episode-seed-base 5000000+1000·s`
+for s = 21–25, five processes in parallel with `OMP_NUM_THREADS=1`
+(about 40 min), records gzipped to
+`docs/experiments/v18_swing_probe_2026-12-05/probe_seed_<s>.json.gz`.
+Scored by `scripts/walker_swing_probe_score.py`. It refuses to score unless
+the episode seeds, counts, probe definitions and all three checkpoints match:
+- v14 as registered 2026-11-29;
+- v17 from its 2026-12-01 result;
+- v18 from its 2026-12-05 result: 21 `89a96c67c4d44c6c`, 22
+  `f8a44ae7b8e749d9`, 23 `e35880d939ae35e5`, 24 `ba9e4c8c821ccbb8`, 25
+  `84c5b0b0b2091dd5`.
+
+**Rules.** Fall rate in points, paired by episode, pooled over 5 seeds ×
+200 episodes, with a 95% bootstrap interval (2000 draws, rng 0) resampling
+episodes within seed (within seed × probe when pooling probes).
+0. **Validity.** On `trained`, the v18 − v17 interval lies entirely below 0.
+   If it does not, the probe is not measuring what v18 learned and the
+   result is void.
+1. **Primary (H-swing-general).** v18 − v17 pooled over the five held-out
+   probes.
+   - Holds when the interval lies entirely below −5 points and v18 falls
+     less than v17 (summed over the held-out probes) in at least 4/5 seeds.
+   - Refuted when the interval lies entirely above −5 points.
+   - Otherwise inconclusive.
+2. **Per probe** (informs the reading). v18 generalises to a probe when its
+   v18 − v17 interval lies entirely below 0.
+3. **Weakness flag.** A held-out probe on which the v18 − v14 interval lies
+   entirely above +5 points is recorded in STATUS as a known weakness of the
+   adopted walker. This probe does not by itself revisit v18's adoption: no
+   policy was selected on these perturbations.
+
+Reported, not scored: v18 − v14 and v17 − v14 per probe, the pooled
+held-out v18 − v14, per-seed counts with Wilson separation, and the pulse
+steps and return per probe.
+
+**Decisions.**
+- Holds: swing-perturbation training generalises. The next walker arm
+  targets obstacles, the remaining unsolved condition (3 cm and 10 cm fail
+  for every policy).
+- Refuted, or holds on fewer than three probes: the training taught the
+  trained pulse. The next arm broadens the training distribution (random
+  timing, direction and leg) before moving on.
+- Inconclusive: report it. More episodes alone do not justify a rerun.
+
+**Prior.**
+- Validity holds: about 95% (it replicates a −38.8-point result).
+- Primary holds: about 45%.
+- Per probe, v18 generalises:
+  - `late`: about 65%;
+  - `hip_only`: about 55%;
+  - `dose_0.7`: about 25% (v18 fell 6/6 at 0.8 in the smoke run);
+  - `reverse`: about 25% (6/6 at reverse 0.4);
+  - `stance`: about 35%.
+- At least one weakness flag against v14: about 40%. v14 falls far less
+  than v17 at high doses, so `dose_0.7` is the likeliest.
