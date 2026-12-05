@@ -1,0 +1,553 @@
+{
+  "validity": {
+    "trained_v18_minus_v17": {
+      "points": -34.5,
+      "ci95": [
+        -37.6,
+        -31.3
+      ]
+    },
+    "valid": true
+  },
+  "primary": {
+    "held_out_v18_minus_v17_points": -17.080000000000002,
+    "ci95": [
+      -18.54,
+      -15.620000000000001
+    ],
+    "seeds_v18_fewer_falls": 5,
+    "verdict": "holds"
+  },
+  "per_probe": {
+    "generalises": [
+      "dose_0.7",
+      "late",
+      "reverse",
+      "stance",
+      "hip_only"
+    ],
+    "does_not_generalise": []
+  },
+  "weakness_flags": [
+    "reverse"
+  ],
+  "reported": {
+    "held_out_v18_minus_v14": {
+      "points": 0.44,
+      "ci95": [
+        -1.08,
+        1.94
+      ]
+    },
+    "v18_minus_v17": {
+      "none": {
+        "points": -1.0,
+        "ci95": [
+          -2.3,
+          0.3
+        ]
+      },
+      "trained": {
+        "points": -34.5,
+        "ci95": [
+          -37.6,
+          -31.3
+        ]
+      },
+      "dose_0.7": {
+        "points": -27.800000000000004,
+        "ci95": [
+          -30.8,
+          -24.7
+        ]
+      },
+      "late": {
+        "points": -11.5,
+        "ci95": [
+          -14.000000000000002,
+          -8.897500000000013
+        ]
+      },
+      "reverse": {
+        "points": -5.800000000000001,
+        "ci95": [
+          -9.4,
+          -2.1999999999999997
+        ]
+      },
+      "stance": {
+        "points": -7.3,
+        "ci95": [
+          -10.102500000000001,
+          -4.3
+        ]
+      },
+      "hip_only": {
+        "points": -33.0,
+        "ci95": [
+          -36.7,
+          -29.299999999999997
+        ]
+      }
+    },
+    "v18_minus_v14": {
+      "none": {
+        "points": -4.3999999999999995,
+        "ci95": [
+          -6.102499999999999,
+          -2.8000000000000003
+        ]
+      },
+      "trained": {
+        "points": -15.5,
+        "ci95": [
+          -18.5,
+          -12.3
+        ]
+      },
+      "dose_0.7": {
+        "points": -8.200000000000001,
+        "ci95": [
+          -11.802499999999998,
+          -4.5
+        ]
+      },
+      "late": {
+        "points": -4.8,
+        "ci95": [
+          -7.000000000000001,
+          -2.6
+        ]
+      },
+      "reverse": {
+        "points": 8.799999999999999,
+        "ci95": [
+          5.4,
+          12.3
+        ]
+      },
+      "stance": {
+        "points": 6.1,
+        "ci95": [
+          3.2,
+          8.902499999999987
+        ]
+      },
+      "hip_only": {
+        "points": 0.3,
+        "ci95": [
+          -3.9,
+          4.3999999999999995
+        ]
+      }
+    },
+    "v17_minus_v14": {
+      "none": {
+        "points": -3.4000000000000004,
+        "ci95": [
+          -5.2,
+          -1.6
+        ]
+      },
+      "trained": {
+        "points": 19.0,
+        "ci95": [
+          15.3975,
+          22.6
+        ]
+      },
+      "dose_0.7": {
+        "points": 19.6,
+        "ci95": [
+          16.400000000000002,
+          22.900000000000002
+        ]
+      },
+      "late": {
+        "points": 6.7,
+        "ci95": [
+          3.9,
+          9.4
+        ]
+      },
+      "reverse": {
+        "points": 14.6,
+        "ci95": [
+          11.0,
+          18.0
+        ]
+      },
+      "stance": {
+        "points": 13.4,
+        "ci95": [
+          10.5,
+          16.1
+        ]
+      },
+      "hip_only": {
+        "points": 33.300000000000004,
+        "ci95": [
+          29.297499999999996,
+          37.2
+        ]
+      }
+    }
+  },
+  "per_seed": {
+    "21": {
+      "none": {
+        "v14_falls": 22,
+        "v17_falls": 3,
+        "v18_falls": 8,
+        "v18_below_v17": false,
+        "v18_above_v17": false,
+        "v18_below_v14": false,
+        "v18_above_v14": false
+      },
+      "trained": {
+        "v14_falls": 36,
+        "v17_falls": 102,
+        "v18_falls": 22,
+        "v18_below_v17": true,
+        "v18_above_v17": false,
+        "v18_below_v14": false,
+        "v18_above_v14": false
+      },
+      "dose_0.7": {
+        "v14_falls": 100,
+        "v17_falls": 196,
+        "v18_falls": 160,
+        "v18_below_v17": true,
+        "v18_above_v17": false,
+        "v18_below_v14": false,
+        "v18_above_v14": true
+      },
+      "late": {
+        "v14_falls": 26,
+        "v17_falls": 31,
+        "v18_falls": 14,
+        "v18_below_v17": false,
+        "v18_above_v17": false,
+        "v18_below_v14": false,
+        "v18_above_v14": false
+      },
+      "reverse": {
+        "v14_falls": 56,
+        "v17_falls": 90,
+        "v18_falls": 130,
+        "v18_below_v17": false,
+        "v18_above_v17": true,
+        "v18_below_v14": false,
+        "v18_above_v14": true
+      },
+      "stance": {
+        "v14_falls": 30,
+        "v17_falls": 12,
+        "v18_falls": 26,
+        "v18_below_v17": false,
+        "v18_above_v17": false,
+        "v18_below_v14": false,
+        "v18_above_v14": false
+      },
+      "hip_only": {
+        "v14_falls": 76,
+        "v17_falls": 172,
+        "v18_falls": 55,
+        "v18_below_v17": true,
+        "v18_above_v17": false,
+        "v18_below_v14": false,
+        "v18_above_v14": false
+      },
+      "held_out_falls": {
+        "v14": 288,
+        "v17": 501,
+        "v18": 385
+      },
+      "v18_fewer_held_out_falls_than_v17": true
+    },
+    "22": {
+      "none": {
+        "v14_falls": 8,
+        "v17_falls": 0,
+        "v18_falls": 1,
+        "v18_below_v17": false,
+        "v18_above_v17": false,
+        "v18_below_v14": false,
+        "v18_above_v14": false
+      },
+      "trained": {
+        "v14_falls": 34,
+        "v17_falls": 62,
+        "v18_falls": 31,
+        "v18_below_v17": true,
+        "v18_above_v17": false,
+        "v18_below_v14": false,
+        "v18_above_v14": false
+      },
+      "dose_0.7": {
+        "v14_falls": 113,
+        "v17_falls": 161,
+        "v18_falls": 145,
+        "v18_below_v17": false,
+        "v18_above_v17": false,
+        "v18_below_v14": false,
+        "v18_above_v14": true
+      },
+      "late": {
+        "v14_falls": 17,
+        "v17_falls": 40,
+        "v18_falls": 17,
+        "v18_below_v17": true,
+        "v18_above_v17": false,
+        "v18_below_v14": false,
+        "v18_above_v14": false
+      },
+      "reverse": {
+        "v14_falls": 14,
+        "v17_falls": 9,
+        "v18_falls": 10,
+        "v18_below_v17": false,
+        "v18_above_v17": false,
+        "v18_below_v14": false,
+        "v18_above_v14": false
+      },
+      "stance": {
+        "v14_falls": 20,
+        "v17_falls": 21,
+        "v18_falls": 26,
+        "v18_below_v17": false,
+        "v18_above_v17": false,
+        "v18_below_v14": false,
+        "v18_above_v14": false
+      },
+      "hip_only": {
+        "v14_falls": 67,
+        "v17_falls": 182,
+        "v18_falls": 138,
+        "v18_below_v17": true,
+        "v18_above_v17": false,
+        "v18_below_v14": false,
+        "v18_above_v14": true
+      },
+      "held_out_falls": {
+        "v14": 231,
+        "v17": 413,
+        "v18": 336
+      },
+      "v18_fewer_held_out_falls_than_v17": true
+    },
+    "23": {
+      "none": {
+        "v14_falls": 17,
+        "v17_falls": 6,
+        "v18_falls": 0,
+        "v18_below_v17": false,
+        "v18_above_v17": false,
+        "v18_below_v14": true,
+        "v18_above_v14": false
+      },
+      "trained": {
+        "v14_falls": 37,
+        "v17_falls": 46,
+        "v18_falls": 6,
+        "v18_below_v17": true,
+        "v18_above_v17": false,
+        "v18_below_v14": true,
+        "v18_above_v14": false
+      },
+      "dose_0.7": {
+        "v14_falls": 130,
+        "v17_falls": 189,
+        "v18_falls": 78,
+        "v18_below_v17": true,
+        "v18_above_v17": false,
+        "v18_below_v14": true,
+        "v18_above_v14": false
+      },
+      "late": {
+        "v14_falls": 18,
+        "v17_falls": 17,
+        "v18_falls": 7,
+        "v18_below_v17": false,
+        "v18_above_v17": false,
+        "v18_below_v14": false,
+        "v18_above_v14": false
+      },
+      "reverse": {
+        "v14_falls": 34,
+        "v17_falls": 83,
+        "v18_falls": 17,
+        "v18_below_v17": true,
+        "v18_above_v17": false,
+        "v18_below_v14": false,
+        "v18_above_v14": false
+      },
+      "stance": {
+        "v14_falls": 15,
+        "v17_falls": 17,
+        "v18_falls": 13,
+        "v18_below_v17": false,
+        "v18_above_v17": false,
+        "v18_below_v14": false,
+        "v18_above_v14": false
+      },
+      "hip_only": {
+        "v14_falls": 85,
+        "v17_falls": 150,
+        "v18_falls": 77,
+        "v18_below_v17": true,
+        "v18_above_v17": false,
+        "v18_below_v14": false,
+        "v18_above_v14": false
+      },
+      "held_out_falls": {
+        "v14": 282,
+        "v17": 456,
+        "v18": 192
+      },
+      "v18_fewer_held_out_falls_than_v17": true
+    },
+    "24": {
+      "none": {
+        "v14_falls": 12,
+        "v17_falls": 16,
+        "v18_falls": 5,
+        "v18_below_v17": false,
+        "v18_above_v17": false,
+        "v18_below_v14": false,
+        "v18_above_v14": false
+      },
+      "trained": {
+        "v14_falls": 84,
+        "v17_falls": 59,
+        "v18_falls": 15,
+        "v18_below_v17": true,
+        "v18_above_v17": false,
+        "v18_below_v14": true,
+        "v18_above_v14": false
+      },
+      "dose_0.7": {
+        "v14_falls": 177,
+        "v17_falls": 157,
+        "v18_falls": 64,
+        "v18_below_v17": true,
+        "v18_above_v17": false,
+        "v18_below_v14": true,
+        "v18_above_v14": false
+      },
+      "late": {
+        "v14_falls": 23,
+        "v17_falls": 33,
+        "v18_falls": 6,
+        "v18_below_v17": true,
+        "v18_above_v17": false,
+        "v18_below_v14": true,
+        "v18_above_v14": false
+      },
+      "reverse": {
+        "v14_falls": 77,
+        "v17_falls": 34,
+        "v18_falls": 59,
+        "v18_below_v17": false,
+        "v18_above_v17": true,
+        "v18_below_v14": false,
+        "v18_above_v14": false
+      },
+      "stance": {
+        "v14_falls": 21,
+        "v17_falls": 27,
+        "v18_falls": 22,
+        "v18_below_v17": false,
+        "v18_above_v17": false,
+        "v18_below_v14": false,
+        "v18_above_v14": false
+      },
+      "hip_only": {
+        "v14_falls": 77,
+        "v17_falls": 83,
+        "v18_falls": 38,
+        "v18_below_v17": true,
+        "v18_above_v17": false,
+        "v18_below_v14": true,
+        "v18_above_v14": false
+      },
+      "held_out_falls": {
+        "v14": 375,
+        "v17": 334,
+        "v18": 189
+      },
+      "v18_fewer_held_out_falls_than_v17": true
+    },
+    "25": {
+      "none": {
+        "v14_falls": 3,
+        "v17_falls": 3,
+        "v18_falls": 4,
+        "v18_below_v17": false,
+        "v18_above_v17": false,
+        "v18_below_v14": false,
+        "v18_above_v14": false
+      },
+      "trained": {
+        "v14_falls": 56,
+        "v17_falls": 168,
+        "v18_falls": 18,
+        "v18_below_v17": true,
+        "v18_above_v17": false,
+        "v18_below_v14": true,
+        "v18_above_v14": false
+      },
+      "dose_0.7": {
+        "v14_falls": 187,
+        "v17_falls": 200,
+        "v18_falls": 178,
+        "v18_below_v17": true,
+        "v18_above_v17": false,
+        "v18_below_v14": false,
+        "v18_above_v14": false
+      },
+      "late": {
+        "v14_falls": 11,
+        "v17_falls": 41,
+        "v18_falls": 3,
+        "v18_below_v17": true,
+        "v18_above_v17": false,
+        "v18_below_v14": false,
+        "v18_above_v14": false
+      },
+      "reverse": {
+        "v14_falls": 20,
+        "v17_falls": 131,
+        "v18_falls": 73,
+        "v18_below_v17": true,
+        "v18_above_v17": false,
+        "v18_below_v14": false,
+        "v18_above_v14": true
+      },
+      "stance": {
+        "v14_falls": 18,
+        "v17_falls": 161,
+        "v18_falls": 78,
+        "v18_below_v17": true,
+        "v18_above_v17": false,
+        "v18_below_v14": false,
+        "v18_above_v14": true
+      },
+      "hip_only": {
+        "v14_falls": 91,
+        "v17_falls": 142,
+        "v18_falls": 91,
+        "v18_below_v17": true,
+        "v18_above_v17": false,
+        "v18_below_v14": false,
+        "v18_above_v14": false
+      },
+      "held_out_falls": {
+        "v14": 327,
+        "v17": 675,
+        "v18": 423
+      },
+      "v18_fewer_held_out_falls_than_v17": true
+    }
+  }
+}

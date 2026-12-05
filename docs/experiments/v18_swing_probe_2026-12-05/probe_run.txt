@@ -1,0 +1,5 @@
+Commit: eb8aef71aed7a72b64eaf2e82f35a05794689df5
+Started: 2026-12-05T15:00:58Z
+Command per seed s: OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=scripts python scripts/walker_swing_probe.py --seed s --policies v14,v17,v18 --episodes 200 --episode-seed-base 5000000+1000*s --out docs/experiments/v18_swing_probe_2026-12-05/probe_seed_s.json
+Finished: 2026-12-05T15:55:19Z
+Exit: 0
