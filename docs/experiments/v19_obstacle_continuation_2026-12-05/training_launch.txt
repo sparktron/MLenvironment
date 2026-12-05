@@ -1,0 +1,20 @@
+2026-12-05T16:55:00Z
+66072031af9e0ba08747b9fbfb87696800a8dffb
+## master...origin/master
+?? docs/experiments/v19_obstacle_continuation_2026-12-05/
+Python 3.11.16
+{'stable-baselines3': '2.8.0', 'pybullet': '3.2.7', 'torch': '2.15.0', 'numpy': '2.2.6', 'gymnasium': '1.2.3'}
+CPU(s):                                  20
+Model name:                              Intel(R) Core(TM) i9-10900K CPU @ 3.70GHz
+34f680cf82d9ac614f139a31512e3f24ca915dd501789089f0f8ab896b6960a6  src/rl_framework/configs/experiments/walker_reward_v19_obstacle_continuation.yaml
+89a96c67c4d44c6c1d142da520131ae25b0fbbba7f1e6d1c80dbc6ad8d7775e2  outputs/walker_reward_v18_swing_perturbation_continuation/seed_21/checkpoints/final_model.zip
+13f57261ee343ab2b5e3338e3c6f5f9cf07bf121082451c515cc8819ce564a6d  outputs/walker_reward_v18_swing_perturbation_continuation/seed_21/checkpoints/final_model_vecnormalize.pkl
+f8a44ae7b8e749d97e24a61f14587a832fd63347a89ec0caafdd813a28f93748  outputs/walker_reward_v18_swing_perturbation_continuation/seed_22/checkpoints/final_model.zip
+36768c42a849b91ff7e97c652b2d81272afcaa02b944cf13d1d4b9aa9ae1b7ab  outputs/walker_reward_v18_swing_perturbation_continuation/seed_22/checkpoints/final_model_vecnormalize.pkl
+e35880d939ae35e5c33a2716229089e006b767dd49c1215f03eba8fc1c80077a  outputs/walker_reward_v18_swing_perturbation_continuation/seed_23/checkpoints/final_model.zip
+f23c021d737533f1b3fa51dc3183ef604a5ad0ba79059d140a3fa36e02eb231f  outputs/walker_reward_v18_swing_perturbation_continuation/seed_23/checkpoints/final_model_vecnormalize.pkl
+ba9e4c8c821ccbb8df039f68e56c17ef9fdac89e80976e65c3267f2dc4b6cb0b  outputs/walker_reward_v18_swing_perturbation_continuation/seed_24/checkpoints/final_model.zip
+99b137f5828cb04a4be29f93cf7e33f03b7cc1f5fb9faa2ad968dbe55996d7be  outputs/walker_reward_v18_swing_perturbation_continuation/seed_24/checkpoints/final_model_vecnormalize.pkl
+84c5b0b0b2091dd553ab5b6059cce7eccf3835ac653467a02d353eef664a7b61  outputs/walker_reward_v18_swing_perturbation_continuation/seed_25/checkpoints/final_model.zip
+2fb5d7162d880d9f496a76e9e2987373d25b47a67feadbf038f32ea4954acd09  outputs/walker_reward_v18_swing_perturbation_continuation/seed_25/checkpoints/final_model_vecnormalize.pkl
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONUNBUFFERED=1 python -m rl_framework.cli.main multi-seed --config-name walker_reward_v19_obstacle_continuation --seeds 21\,22\,23\,24\,25 --max-workers 1 --resume outputs/walker_reward_v18_swing_perturbation_continuation/seed_\{seed\}/checkpoints/final_model.zip
