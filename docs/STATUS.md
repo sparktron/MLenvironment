@@ -147,7 +147,10 @@ fixed-height 2.5 cm obstacles to the adopted v18 walker's training mix
 and keeps push, uneven, and swing-perturbation practice. Adoption depends
 on 3 cm passage with recovery, repeated 3 cm falls, and retention.
 Training launched on December 5 from the five v18 final checkpoints.
-Seed 21 began updating and seeds 22–25 are queued. Evaluation is pending.
+Seed 21 began updating and seeds 22–25 are queued. The evaluator and
+scorer (`scripts/walker_v19_evaluation.py`, `scripts/walker_v19_score.py`)
+were frozen at commit 2b88597 before any evaluation on the registered block;
+evaluation waits for training to finish.
 The launch record is in `docs/experiments/v19_obstacle_continuation_2026-12-05/`.
 
 Research decisions the 2026-11-14 review raised and left to the owner: whether
