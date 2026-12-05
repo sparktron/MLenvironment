@@ -5214,3 +5214,93 @@ clear-regression check only if its Wilson interval separates from v14's
 - The forced-lift probe is a single dose and pulse length.
 
 Training has not started.
+
+## 2026-12-05 — v18 Swing-Perturbation Continuation From v17: Result (adopted; replaces v14)
+
+**Verdict: adopted. v18 replaces v14 as the adopted walker.** Every registered
+rule passes: the gate, the primary, all three retention checks, and all three
+secondaries. This is the registered branch "adopted", with the caveat it
+names: v18's forced-lift robustness is in-distribution.
+
+**Run.** Pre-registered in the previous v18 entry (915c9b8). Training ran
+2026-12-05 02:56–04:39Z with exit 0 (981ca63); the resume provenance check
+found `swing_perturbation` the only differing key in all five seeds. The
+evaluation ran from commit 981ca63, 04:57–05:57Z, exit 0, with
+`--policies v14,v17,v18 --episodes 200` and episode seeds
+`4_000_000 + 1000·s` onwards. Records and scores are in
+[`docs/experiments/v18_swing_perturbation_2026-12-04/`](experiments/v18_swing_perturbation_2026-12-04/).
+The scorer's provenance check passed: episode seeds and counts match, v14 and
+v17 match their registered hashes, and the two recorders agree. v18
+`final_model.zip` hash prefixes:
+- 21: `89a96c67c4d44c6c`
+- 22: `f8a44ae7b8e749d9`
+- 23: `e35880d939ae35e5`
+- 24: `ba9e4c8c821ccbb8`
+- 25: `84c5b0b0b2091dd5`
+
+They are backed up read-only under
+`~/checkpoint_backups/MLenvironment/walker_reward_v18_swing_perturbation_continuation/`.
+
+**Registered rules** (paired, points, 1,000 episodes, 95% bootstrap):
+0. **Gate: passes.** Flat cadence 6.34–6.44 Hz in 5/5 seeds (v14 3.87–4.18).
+1. **Primary: holds.** push_180 v18 − v14 = **−22.3 [−25.4, −19.2]**, v18
+   lower in 5/5 seeds (falls per seed, v14 → v18: 78→31, 59→15, 55→12,
+   56→9, 47→5).
+2. **Retention against v14: all pass.**
+   - a. Flat: falls within +10 points in 5/5 seeds and displacement ≥ 90% of
+     v14's in 5/5. Pooled, v18 falls 6.0 points less than v14 [−7.9, −4.3].
+     The closest displacement is seed 25: 13.64 m against v14's 13.67 m.
+   - b. Uneven: **−40.0 [−43.3, −36.7]**, no seed clearly regressed.
+   - c. Forced lift, dose 0.4: **−18.5 [−21.7, −15.3]**, no seed clearly
+     regressed. Falls per seed, v14 / v17 / v18: 42/118/16, 35/68/32,
+     50/58/11, 83/67/16, 68/170/18.
+3. **Adopt: yes.**
+4. **Secondaries against v17: all hold.**
+   - a. Push gain kept: −1.7 [−4.0, +0.7].
+   - b. Uneven gain kept: +0.6 [−1.7, +2.8].
+   - c. Lift trained: **−38.8 [−42.1, −35.4]**. v17's forced-lift deficit is
+     gone, pooled and in every seed, including seed 25 (170 → 18).
+
+**Reported, not scored.**
+- **Held-out pushes improve further over v17.** Falls out of 1,000,
+  v14 / v17 / v18: push_strong 663 / 367 / 316, push_timing 361 / 128 / 92.
+  v18 is lower than v14 in 5/5 seeds on both (Wilson-separated); against
+  v17 only seed 25's push_strong separates (44 → 20).
+- **Obstacles stay hard.** At 2 cm, falls are 885 / 737 / 670 of 1,000;
+  v18 is clearly worse than v17 in seed 24 (167 → 192) and clearly better in
+  seed 23 (157 → 78). At 3 cm and 10 cm all three policies fail almost every
+  episode.
+- **Forced lift at dose 0.0** (the probe without the pulse) is 81 / 20 / 19:
+  v18's dose-0.4 gain is specific to the pulse, not to general stability.
+- **Gait.** Step length 0.165–0.180 m (v17 0.170–0.188, v14 0.241–0.276).
+  Flat displacement 13.64–14.65 m and return 1358–1542, close to v17's
+  (13.77–15.24 m, 1381–1585) and above v14's in 5/5 for return.
+- **Per-seed against v17 on push_180,** seed 21 rose 17 → 31 without Wilson
+  separation; the other four fell or held.
+
+**Reading.**
+- H-swing-train holds. The forced-lift deficit of the short-clock policies
+  was a skill they had not practised, not a limit of the 0.31 s swing: 5M
+  steps with pulses on a quarter of lift-offs removed it entirely, and v18
+  is now better than v14 on forced lift as well as on every push and terrain
+  condition scored.
+- Nothing measured was paid for it. Push, uneven and flat moved by less than
+  2 points against v17, and the held-out pushes improved.
+- The prior underestimated this. I put forced-lift retention at about 40%
+  and adoption at about 35%; both passed with wide margins.
+
+**Limits.**
+- Forced lift at dose 0.4 and 8 steps is inside the training distribution.
+  The forced-lift result shows trainability, not generalisation to other
+  swing perturbations.
+- One training run per seed; fresh episodes, not fresh training runs.
+- There is no "v17 continued 5M without the perturbation" control. Since v18
+  matches v17 on everything except forced lift, extra steps alone are an
+  unlikely explanation of the forced-lift change, but that is not tested.
+- 3 cm and 10 cm obstacles remain unsolved by every policy.
+
+**Next.**
+- v18 is the adopted walker; record it in STATUS.
+- The registered follow-up probe is a **held-out swing perturbation**: other
+  doses (for example 0.8) and pulse lengths, and a pulse on the stance leg or
+  at mid-swing, against v14 and v17. Pre-register it before running.
