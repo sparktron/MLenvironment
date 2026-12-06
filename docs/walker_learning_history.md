@@ -5681,3 +5681,50 @@ rule, reading and prior stands as registered.
 for example, "no robot-box closest distance under the collision margin before
 divergence". A future obstacle evaluator should use that check, or should
 register a tolerance for margin contacts.
+
+## 2026-12-06 — v19 obstacle continuation: result
+
+**Primary inconclusive (3/5 seed wins); v19 is not adopted.** Scored with
+`scripts/walker_v19_score_deviation.py` under the pairing deviation registered
+above. The verdict is identical under the observed, all-fail and all-succeed
+treatments. The full tables are in
+`docs/experiments/v19_obstacle_continuation_2026-12-05/README.md`.
+
+| Rule | Result |
+|---|---|
+| Primary (single 3 cm box, success = cross + 60 steps) | wins in seeds 21, 22, 24 → **inconclusive** |
+| Repeated 3 cm course | 3/5 → passes |
+| Flat retention | 5/5 → passes |
+| push_180 / push_strong / push_timing | +5.9 [+3.2, +8.5] / +11.9 [+7.8, +15.8] / +9.2 [+6.2, +12.2] points → **all fail** |
+| Uneven 2.5 cm | −2.7 [−4.7, −0.7] → passes |
+| Forced lift 0.4 | +13.6 [+10.7, +16.4] → **fails** |
+
+**What held.** Obstacle exposure improves obstacles. Pooled single-box success
+rose from 538/1,000 to 723/1,000 (+18.5 [+14.8, +22.5] points), with v19 ahead
+in every seed. Front-face entry falls dropped from 262 to 163 and
+post-crossing falls from 114 to 58. 2 cm course falls fell by 23.2 points and
+3 cm course falls by 10.3 points, and course distance rose 55%. Flat walking
+is unchanged in falls and 10–23% further.
+
+**What was refuted.** The hypothesis that 2.5 cm exposure gives clear 3 cm
+passage gains in at least four of five seeds: seeds 23 and 25 gained only 8
+and 19 successes. So was the assumption that keeping push and uneven terrain
+in the mix preserves their robustness. Push falls rose in every push test,
+concentrated in seeds 22, 23 and 25, and forced-lift falls rose 13.6 points
+even though the swing perturbation was unchanged. Seed 25 also collapsed on
+the reverse pulse (40 to 161 falls).
+
+**Also refuted (prior).** v18's single-box success, 53.8%, is well above v14's
+registered 39%, not below it.
+
+**Priors.** Of the eight stated priors, the repeated course, flat retention
+and the reverse interval including 0 came out as favoured (reverse barely:
+upper end 0.0). Primary-holds (~50%), all-pooled-retention (~55%) and
+adoption (~25%) did not. The priors expected at most a marginal push_strong
+failure, not a broad push and lift regression.
+
+**Decision.** v18 stays adopted. The pre-registration set no follow-up for an
+inconclusive primary with failed retention. A next obstacle arm should
+protect push and lift exposure, for example by keeping push at half of
+episodes or by adding obstacles without diluting the other terrains. It
+needs its own pre-registration.
