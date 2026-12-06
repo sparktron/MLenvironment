@@ -153,7 +153,7 @@ The evaluator and scorer (`scripts/walker_v19_evaluation.py`,
 final checkpoint existed and before any evaluation on the registered block
 (the freeze addendum's "before any v19 checkpoint exists" is corrected in the
 ledger: seed 21's intermediate checkpoints already existed). The registered
-evaluation is running for seeds 21–25.
+evaluation finished for seeds 21–25. The frozen scorer refused (2 of 2,000 box replays unmatched by near-contact inside the collision margin), so a pairing deviation was registered in the ledger before scoring.
 The launch record is in `docs/experiments/v19_obstacle_continuation_2026-12-05/`.
 
 Research decisions the 2026-11-14 review raised and left to the owner: whether
