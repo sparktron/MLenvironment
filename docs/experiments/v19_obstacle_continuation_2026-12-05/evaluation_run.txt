@@ -1,0 +1,14 @@
+Registered v19 evaluation run (launched 2026-12-06T00:54:20Z at commit d829b79; see evaluation_launch.txt)
+All five processes exited normally; no Traceback or Error in any log.
+Records written (UTC): seed 21 01:44:06, 22 01:48:57, 23 01:48:49, 24 01:44:02, 25 01:44:17.
+Wall time ~50-55 min per seed (the 2 h smoke estimate was pessimistic).
+
+Scoring: `walker_v19_score.py` (frozen at 2b88597) refused, per registered reading 4:
+  seed 21 v18 box: 1 unmatched (episode seed 6021195, record index 195)
+  seed 22 v19 box: 1 unmatched (episode seed 6022004, record index 4)
+Both reproduce exactly on re-run (deterministic). The 3 cm arm diverges from flat
+1 step (seed 21, step 77) and 5 steps (seed 22, step 127) before the first reported
+contact manifold, while the closest robot-box distance is 1.3 mm and 3.1 mm: a
+near-contact inside Bullet's collision margin that the solver acts on before
+getContactPoints reports a point (which also lags one tick after penetration).
+The box acted on the robot in both; this is not nondeterminism.
