@@ -5843,3 +5843,74 @@ and rewards. No policy was evaluated.
 | Uneven passes retention | ~70% |
 | v20 adopted | ~15% |
 | Pooled v20 single-box success lies between v18's and v19's (reported) | ~60% |
+
+## 2026-12-06 — v20: evaluator and scorer frozen (addendum)
+
+This addendum leaves the v20 pre-registration above unchanged. It was
+written before v20 training started, so no v20 checkpoint exists and no
+policy has run on the registered block.
+
+**Frozen at commit 39f2a18.** `scripts/walker_v20_evaluation.py` records the
+test and `scripts/walker_v20_score.py` scores it. The evaluation runs once
+per seed with default arguments: 200 episodes each for v18, v20 and v19 on
+episode seeds `8_000_000 + 1000 * seed + index`.
+
+```bash
+source .venv/bin/activate
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=scripts python scripts/walker_v20_evaluation.py \
+  --seed 21 --out docs/experiments/v20_obstacle_push_protected_2026-12-06/v20_seed_21.json.gz
+PYTHONPATH=scripts python scripts/walker_v20_score.py \
+  --dir docs/experiments/v20_obstacle_push_protected_2026-12-06 \
+  --out docs/experiments/v20_obstacle_push_protected_2026-12-06/scores.json
+```
+
+The transfer conditions, forced lift, reverse pulse, box geometry, crossing
+and contact definitions reuse v19's code unchanged. The scorer imports
+v19's constants, outcome classes and bootstrap. Only the pairing check and
+its treatment are new.
+
+**Readings fixed before results.**
+
+1. **Proximity timing.** The evaluator calls `getClosestPoints(robot, box,
+   distance=0.02)` after every physics tick inside a control step.
+   `first_proximity_step` is the control step containing the first hit. The
+   arms must match bitwise for steps 1 to `first_proximity_step − 1`.
+   Settling ticks during reset are not checked; the robot starts about
+   1 m from the box.
+2. **Treatment scope.** Every unmatched replay of every policy gets the
+   observed/fail/succeed treatment. Only v18's and v20's replays can change
+   the verdict. A "succeed" replay that never crossed takes its end step as
+   the crossing step, as in v19's deviation.
+3. **v19's checkpoints are registered** by the hashes in
+   `docs/experiments/v19_obstacle_continuation_2026-12-05/training_complete.txt`,
+   and v18's by its adopted hashes. Any other checkpoint is refused. v20's
+   checkpoint and normalizer are checked against `outputs/` when present,
+   and no two policies may share a checkpoint.
+4. **The verdict** is the primary verdict plus the adoption decision. The
+   v20 − v19 comparisons are reported with the same bootstrap and enter no
+   rule.
+
+**Proximity check validated on already-seen v19 data.** I re-ran the two
+replays that failed v19's manifold check, plus one control replay, with the
+frozen proximity trace. These episodes are from the v19 block and their
+outcomes were already disclosed, so this tests the check, not a policy.
+
+| Replay | First proximity step | First manifold step | First divergent step | Proximity check |
+|---|---|---|---|---|
+| seed 21 v18, 6,021,195 | 77 | 78 | 77 | matched |
+| seed 22 v19, 6,022,004 | 110 | 132 | 127 | matched |
+| seed 23 v18, 6,023,000 | 74 | 76 | 76 | matched |
+
+In all three, divergence starts at or after the first proximity step. In
+seed 22 the arms diverged five steps before the first manifold, which the
+v19 check missed.
+
+**Smoke test.** v18 and v19 (seed 21) ran 2 episodes per condition on the
+off-registration block 8,921,000. All four box replays matched, with
+proximity 0–2 steps before the first manifold. This shows only that the
+pipeline runs, so no rate is reported. v20 could not be smoke-tested
+because it is not yet trained. The v19 evaluation took about 50–55 min per
+seed for two policies. Three policies should take about 75–85 min per seed,
+with five seeds in parallel.
+
+The v20 priors stand as registered above.
