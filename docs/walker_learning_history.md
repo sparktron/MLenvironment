@@ -5728,3 +5728,118 @@ inconclusive primary with failed retention. A next obstacle arm should
 protect push and lift exposure, for example by keeping push at half of
 episodes or by adding obstacles without diluting the other terrains. It
 needs its own pre-registration.
+
+## 2026-12-06 — v20 obstacle continuation with push exposure protected (pre-registration)
+
+**Disclosure.** This design was chosen after the v19 result was known. v19
+raised single-box success but failed four of five pooled retention checks,
+and its push regressions sat in the seeds with the smallest box gain.
+v19 cut push exposure from 1/2 of episodes (v18) to 1/3. v20 tests whether
+restoring it keeps the obstacle gain without the push cost.
+
+**Hypothesis.** With push held at half of training episodes, 2.5 cm
+obstacle exposure still improves held-out 3 cm single-box passage with
+recovery in at least four of five seeds, and push retention against v18
+holds. Two risks are stated in advance:
+
+- Obstacle exposure drops from 1/3 (v19) to 1/4, so the box gain may
+  shrink below v19's 3/5 wins.
+- Forced lift regressed in v19 (+13.6 points) although the training swing
+  perturbation was unchanged, and uneven exposure drops from 1/2 (v18) to
+  1/4. Rebalancing push does not obviously address either.
+
+**Intervention.** Use `walker_reward_v20_obstacle_push_protected` to
+continue the five v18 final checkpoints (seeds 21–25) for 5M steps each.
+It is a copy of v19 except the experiment name and one weight: push_180
+weight 2, uneven 2.5 cm weight 1, obstacles 2.5 cm weight 1. In expectation
+that is push 1/2, uneven 1/4, obstacles 1/4 of episode starts. Gait (0.31 s
+cycle), training swing perturbation, reward, observation (37), physics and
+PPO settings are unchanged from v18 and v19. Train sequentially by seed
+with 24 CPU environments, from the seed-matched v18 checkpoint and
+normalizer.
+
+```bash
+source .venv/bin/activate
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONUNBUFFERED=1 python -m rl_framework.cli.main multi-seed \
+  --config-name walker_reward_v20_obstacle_push_protected --seeds 21,22,23,24,25 --max-workers 1 \
+  --resume 'outputs/walker_reward_v18_swing_perturbation_continuation/seed_{seed}/checkpoints/final_model.zip'
+```
+
+**Evaluation.** Compare the frozen v18 control (the adopted walker) with the
+v20 final checkpoints. Also run the v19 final checkpoints on the same
+episodes, as a reported mechanism comparison only; v19 enters no decision
+rule. Use 200 stochastic episodes per policy, seed and condition, with fresh
+paired episode seeds `8_000_000 + 1000 * seed + index`. Conditions, geometry
+and definitions are v19's: the single 3 cm box (x 1.10–1.30 m) with its flat
+arm, the randomized-spacing 2 cm, 3 cm and 10 cm courses, flat, uneven
+2.5 cm, push_180, push_strong, push_timing, forced lift (dose 0.4, eight
+steps), and the reverse pulse (dose 0.2) reported separately. Evaluation
+uses frozen observation normalization and disables the training
+perturbation. Freeze the evaluator and scorer before any policy runs on the
+fresh block; smoke-test them only on an off-registration block.
+
+**Pairing check, replaced.** v19's check required the box arm to match its
+flat arm bitwise before the first reported contact manifold. Two of 2,000
+replays failed it because Bullet's solver acts on near-contacts inside its
+collision margin (1.3 mm and 3.1 mm) one tick before `getContactPoints`
+reports them. v20 uses proximity instead: the box arm must match the flat
+arm bitwise (action, observation, torso x, z and forward velocity) for every
+control step before the first step at which `getClosestPoints(robot, box,
+distance=0.02)` returns any point. 0.02 m is Bullet's default
+contact-breaking threshold, roughly six times the larger v19 near-contact
+distance. A replay that never comes within 0.02 m must match for the whole
+episode. If any replay is still unmatched, the scorer does not refuse.
+It scores each unmatched replay by its observed outcome, recomputes the
+verdict with all unmatched replays counted as failures and again as
+successes, and reports "unresolved" if the verdict (primary plus adoption)
+differs between the three. This is the treatment registered for v19 on
+2026-12-06, now fixed in advance.
+
+**Decision rules.** v19's rules, unchanged, with v20 in place of v19:
+
+- **Primary.** A single-box success requires both feet and torso past the
+  far edge followed by 60 steps without a fall; every episode counts. Count
+  a win when v20's 95% Wilson success interval lies entirely above v18's.
+  The hypothesis holds at 4–5 wins, is refuted at 0–1, and is otherwise
+  inconclusive.
+- **Repeated course.** v20's 3 cm fall interval must lie entirely below
+  v18's in at least 3/5 seeds.
+- **Retention.** Flat: in at least 4/5 seeds, falls within +10 points of
+  v18 and displacement at least 90% of v18, both in the same seed. For
+  push_180, push_strong, push_timing, uneven and lift 0.4: the upper end of
+  the 95% interval for the pooled paired fall difference v20 − v18 must be
+  at most +5 points, and no seed's v20 fall interval may lie entirely above
+  v18's. 2,000 bootstrap draws, RNG seed 0, resampling paired episodes
+  within seed.
+- **Adoption.** Adopt v20 only if the primary, repeated-course and all
+  retention checks pass.
+
+**Reported, not scored.** v20 − v19 pooled differences in single-box success
+and in each push condition's falls, with the same bootstrap. These show
+whether rebalancing traded box gain for push robustness. The reverse pulse,
+first-contact type, post-crossing falls and course distance are reported
+for all three policies.
+
+The comparison measures the whole continuation: 5M more updates under a
+different terrain proportion, not push weighting alone. The 3 cm height is
+held out from 2.5 cm training, and no 10 cm claim is made.
+
+**Smoke test.** The v20 environment was built from the config and reset 400
+times from seed 8,021,000. Terrain draws were push 209, obstacles 106,
+uneven 85 (52%, 27%, 21% against 50%, 25%, 25%). Twelve episodes of random
+actions were stepped on all three terrains, with finite 37-D observations
+and rewards. No policy was evaluated.
+
+**Priors, stated before any v20 checkpoint exists:**
+
+| Prediction | Prior |
+|---|---|
+| Primary holds (4–5 wins) | ~35%; obstacle exposure is lower than v19's, which won 3/5 |
+| Primary refuted (0–1 wins) | ~20% |
+| Repeated course passes (≥3/5) | ~45% |
+| Flat retention passes | ~85% |
+| All three push conditions pass retention | ~50% |
+| Lift 0.4 passes retention | ~45%; v19's lift regression has no identified cause |
+| Uneven passes retention | ~70% |
+| v20 adopted | ~15% |
+| Pooled v20 single-box success lies between v18's and v19's (reported) | ~60% |
