@@ -1,0 +1,16 @@
+Registered v19 evaluation launched 2026-12-06T00:54:20Z
+Commit: d829b7992693357f066d648a92b5e4be073ab596 (evaluator and scorer frozen at 2b88597, unchanged since)
+Five detached processes, one per seed, default arguments (200 episodes per condition,
+policies v18,v19, parts transfer,box,reverse, episode seeds 6_000_000 + 1000*seed + index):
+  seed 21 pid 3371162
+  seed 22 pid 3371163
+  seed 23 pid 3371164
+  seed 24 pid 3371165
+  seed 25 pid 3371166
+Command (per seed s):
+  source .venv/bin/activate
+  OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONUNBUFFERED=1 PYTHONPATH=scripts nohup \
+    python scripts/walker_v19_evaluation.py --seed s \
+    --out docs/experiments/v19_obstacle_continuation_2026-12-05/v19_seed_s.json.gz > docs/experiments/v19_obstacle_continuation_2026-12-05/v19_seed_s.log 2>&1 &
+Expected wall time ~2 h per seed (smoke estimate), all seeds in parallel.
+No v19 checkpoint had been evaluated on the registered block before this launch.
