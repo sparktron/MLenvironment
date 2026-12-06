@@ -142,7 +142,7 @@ crossing after loaded front-face foot contact (67.7%, 95% interval
 3 cm hypothesis holds pooled. v14 has shin collision disabled. Evidence
 is in `docs/experiments/v14_first_obstacle_2026-11-27/`.
 
-**Next walker experiment:** v19 is pre-registered in the ledger. It adds
+**Last walker experiment:** v19 (ledger, 2026-12-05/06). It adds
 fixed-height 2.5 cm obstacles to the adopted v18 walker's training mix
 and keeps push, uneven, and swing-perturbation practice. Adoption depends
 on 3 cm passage with recovery, repeated 3 cm falls, and retention.
@@ -153,7 +153,7 @@ The evaluator and scorer (`scripts/walker_v19_evaluation.py`,
 final checkpoint existed and before any evaluation on the registered block
 (the freeze addendum's "before any v19 checkpoint exists" is corrected in the
 ledger: seed 21's intermediate checkpoints already existed). The registered
-evaluation finished for seeds 21–25. The frozen scorer refused (2 of 2,000 box replays unmatched by near-contact inside the collision margin), so a pairing deviation was registered in the ledger before scoring.
+evaluation finished for seeds 21–25 and was scored under a pairing deviation registered before scoring. **Result: primary inconclusive (3/5 seed wins); v19 is not adopted.** Single 3 cm box success rose from 53.8% to 72.3% and the 2/3 cm courses improved, but push_180, push_strong, push_timing and forced-lift retention failed (+5.9 to +13.6 points). v18 remains the adopted walker.
 The launch record is in `docs/experiments/v19_obstacle_continuation_2026-12-05/`.
 
 Research decisions the 2026-11-14 review raised and left to the owner: whether

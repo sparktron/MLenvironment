@@ -1,0 +1,1236 @@
+{
+  "primary": {
+    "wins": 3,
+    "verdict": "inconclusive"
+  },
+  "repeated_course": {
+    "seeds_v19_below_v18": 3,
+    "passes": true
+  },
+  "retention": {
+    "flat": {
+      "seeds_ok": 5,
+      "passes": true
+    },
+    "push_180": {
+      "v19_minus_v18_points": 5.8999999999999995,
+      "ci95": [
+        3.1975000000000002,
+        8.5
+      ],
+      "seeds_clearly_regressed": [
+        22,
+        25
+      ],
+      "passes": false
+    },
+    "push_strong": {
+      "v19_minus_v18_points": 11.899999999999999,
+      "ci95": [
+        7.7975,
+        15.8
+      ],
+      "seeds_clearly_regressed": [
+        22,
+        25
+      ],
+      "passes": false
+    },
+    "push_timing": {
+      "v19_minus_v18_points": 9.2,
+      "ci95": [
+        6.2,
+        12.2
+      ],
+      "seeds_clearly_regressed": [
+        22,
+        23,
+        25
+      ],
+      "passes": false
+    },
+    "uneven": {
+      "v19_minus_v18_points": -2.7,
+      "ci95": [
+        -4.7,
+        -0.7000000000000001
+      ],
+      "seeds_clearly_regressed": [],
+      "passes": true
+    },
+    "forced_lift": {
+      "v19_minus_v18_points": 13.600000000000001,
+      "ci95": [
+        10.7,
+        16.400000000000002
+      ],
+      "seeds_clearly_regressed": [
+        21,
+        22
+      ],
+      "passes": false
+    }
+  },
+  "adopt_v19": false,
+  "inspect_repeated_exposure": false,
+  "reported": {
+    "box_success_v19_minus_v18": {
+      "points": 18.5,
+      "ci95": [
+        14.799999999999999,
+        22.5
+      ]
+    },
+    "box_pooled": {
+      "v18": {
+        "episodes": 1000,
+        "successes": 538,
+        "success_ci95": [
+          0.5070132968347679,
+          0.5686958695157595
+        ],
+        "crossed": 652,
+        "approached": 993,
+        "episode_falls": 476,
+        "outcomes": {
+          "post_cross_fall_within_60": 114,
+          "pre_cross_fall_with_entry_contact": 262,
+          "pre_cross_fall_with_other_contact": 79,
+          "pre_cross_fall_without_loaded_contact": 7,
+          "success": 538
+        },
+        "first_contact": {
+          "foot_top": 785,
+          "none": 7,
+          "other": 7,
+          "toe_entry": 201
+        },
+        "flat_arm_successes": 984
+      },
+      "v19": {
+        "episodes": 1000,
+        "successes": 723,
+        "success_ci95": [
+          0.6944497558325041,
+          0.7498435098561161
+        ],
+        "crossed": 781,
+        "approached": 994,
+        "episode_falls": 297,
+        "outcomes": {
+          "post_cross_fall_within_60": 58,
+          "pre_cross_fall_with_entry_contact": 163,
+          "pre_cross_fall_with_other_contact": 50,
+          "pre_cross_fall_without_loaded_contact": 6,
+          "success": 723
+        },
+        "first_contact": {
+          "foot_top": 830,
+          "none": 6,
+          "other": 1,
+          "toe_entry": 163
+        },
+        "flat_arm_successes": 990
+      }
+    },
+    "reverse_v19_minus_v18": {
+      "points": -3.2,
+      "ci95": [
+        -6.5,
+        0.0
+      ]
+    },
+    "flat_v19_minus_v18": {
+      "points": 0.5,
+      "ci95": [
+        -0.7000000000000001,
+        1.7999999999999998
+      ]
+    },
+    "courses_v19_minus_v18": {
+      "obstacles_2cm": {
+        "points": -23.200000000000003,
+        "ci95": [
+          -26.700000000000003,
+          -19.6
+        ]
+      },
+      "obstacles_3cm": {
+        "points": -10.299999999999999,
+        "ci95": [
+          -12.3,
+          -8.3
+        ]
+      },
+      "obstacles_10cm": {
+        "points": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "course_displacement": {
+      "v18": 3.4668283949030694,
+      "v19": 5.366291157622837
+    }
+  },
+  "per_seed": {
+    "21": {
+      "box": {
+        "v18": {
+          "episodes": 200,
+          "successes": 79,
+          "success_ci95": [
+            0.3298410096426624,
+            0.46411650895781975
+          ],
+          "crossed": 101,
+          "approached": 197,
+          "episode_falls": 122,
+          "outcomes": {
+            "post_cross_fall_within_60": 22,
+            "pre_cross_fall_with_entry_contact": 70,
+            "pre_cross_fall_with_other_contact": 26,
+            "pre_cross_fall_without_loaded_contact": 3,
+            "success": 79
+          },
+          "first_contact": {
+            "foot_top": 156,
+            "none": 3,
+            "other": 5,
+            "toe_entry": 36
+          },
+          "flat_arm_successes": 192
+        },
+        "v19": {
+          "episodes": 200,
+          "successes": 150,
+          "success_ci95": [
+            0.6856590163422495,
+            0.8049183203232689
+          ],
+          "crossed": 159,
+          "approached": 199,
+          "episode_falls": 53,
+          "outcomes": {
+            "post_cross_fall_within_60": 9,
+            "pre_cross_fall_with_entry_contact": 29,
+            "pre_cross_fall_with_other_contact": 11,
+            "pre_cross_fall_without_loaded_contact": 1,
+            "success": 150
+          },
+          "first_contact": {
+            "foot_top": 171,
+            "none": 1,
+            "toe_entry": 28
+          },
+          "flat_arm_successes": 198
+        }
+      },
+      "transfer": {
+        "flat": {
+          "v18_falls": 11,
+          "v19_falls": 6,
+          "v18_ci95": [
+            0.03098534156570805,
+            0.09578699916966894
+          ],
+          "v19_ci95": [
+            0.013820314259191425,
+            0.06389429280963374
+          ],
+          "v18_displacement": 13.869642879961432,
+          "v19_displacement": 15.303017778133722,
+          "v19_below_v18": false,
+          "v19_above_v18": false
+        },
+        "uneven": {
+          "v18_falls": 19,
+          "v19_falls": 7,
+          "v18_ci95": [
+            0.061663102507449205,
+            0.14360161209441075
+          ],
+          "v19_ci95": [
+            0.01705554191525804,
+            0.07047061188687749
+          ],
+          "v18_displacement": 12.598230509939583,
+          "v19_displacement": 14.689158044124884,
+          "v19_below_v18": false,
+          "v19_above_v18": false
+        },
+        "obstacles_2cm": {
+          "v18_falls": 148,
+          "v19_falls": 48,
+          "v18_ci95": [
+            0.6750925434347003,
+            0.7958616997641975
+          ],
+          "v19_ci95": [
+            0.1860661595414933,
+            0.30373341032636736
+          ],
+          "v18_displacement": 7.451852529198672,
+          "v19_displacement": 12.214486704781661,
+          "v19_below_v18": true,
+          "v19_above_v18": false
+        },
+        "obstacles_3cm": {
+          "v18_falls": 200,
+          "v19_falls": 183,
+          "v18_ci95": [
+            0.9811546733310369,
+            0.9999999999999999
+          ],
+          "v19_ci95": [
+            0.8681041288487654,
+            0.9462542500159954
+          ],
+          "v18_displacement": 2.466420632206129,
+          "v19_displacement": 5.242474022808696,
+          "v19_below_v18": true,
+          "v19_above_v18": false
+        },
+        "obstacles_10cm": {
+          "v18_falls": 200,
+          "v19_falls": 200,
+          "v18_ci95": [
+            0.9811546733310369,
+            0.9999999999999999
+          ],
+          "v19_ci95": [
+            0.9811546733310369,
+            0.9999999999999999
+          ],
+          "v18_displacement": 1.5319001445854832,
+          "v19_displacement": 1.5645466516481674,
+          "v19_below_v18": false,
+          "v19_above_v18": false
+        },
+        "push_180": {
+          "v18_falls": 29,
+          "v19_falls": 20,
+          "v18_ci95": [
+            0.10289350613884998,
+            0.20048667579611365
+          ],
+          "v19_ci95": [
+            0.06567044845124734,
+            0.14940581288392302
+          ],
+          "v18_displacement": 13.265565791249474,
+          "v19_displacement": 14.715987757801235,
+          "v19_below_v18": false,
+          "v19_above_v18": false
+        },
+        "push_strong": {
+          "v18_falls": 83,
+          "v19_falls": 77,
+          "v18_ci95": [
+            0.34894285399844827,
+            0.4842608515352753
+          ],
+          "v19_ci95": [
+            0.3203330967849892,
+            0.4540013283488722
+          ],
+          "v18_displacement": 10.819651490828633,
+          "v19_displacement": 12.559521768017353,
+          "v19_below_v18": false,
+          "v19_above_v18": false
+        },
+        "push_timing": {
+          "v18_falls": 29,
+          "v19_falls": 34,
+          "v18_ci95": [
+            0.10289350613884998,
+            0.20048667579611365
+          ],
+          "v19_ci95": [
+            0.12427907881439243,
+            0.22815883678712312
+          ],
+          "v18_displacement": 13.11758867938636,
+          "v19_displacement": 13.949904655070622,
+          "v19_below_v18": false,
+          "v19_above_v18": false
+        }
+      },
+      "forced_lift": {
+        "v18_falls": 17,
+        "v19_falls": 78,
+        "v18_ci95": [
+          0.05374574998400461,
+          0.13189587115123463
+        ],
+        "v19_ci95": [
+          0.3250834308878392,
+          0.45906254097933263
+        ],
+        "v19_above_v18": true
+      },
+      "reverse": {
+        "v18_falls": 124,
+        "v19_falls": 41,
+        "v19_below_v18": true,
+        "v19_above_v18": false
+      },
+      "primary_win": true,
+      "flat_ok": true,
+      "course_win": true
+    },
+    "22": {
+      "box": {
+        "v18": {
+          "episodes": 200,
+          "successes": 168,
+          "success_ci95": [
+            0.782859297881253,
+            0.884325879983852
+          ],
+          "crossed": 187,
+          "approached": 200,
+          "episode_falls": 35,
+          "outcomes": {
+            "post_cross_fall_within_60": 19,
+            "pre_cross_fall_with_entry_contact": 4,
+            "pre_cross_fall_with_other_contact": 9,
+            "success": 168
+          },
+          "first_contact": {
+            "foot_top": 192,
+            "toe_entry": 8
+          },
+          "flat_arm_successes": 200
+        },
+        "v19": {
+          "episodes": 200,
+          "successes": 189,
+          "success_ci95": [
+            0.904213000830331,
+            0.9690146584342919
+          ],
+          "crossed": 190,
+          "approached": 198,
+          "episode_falls": 17,
+          "outcomes": {
+            "post_cross_fall_within_60": 1,
+            "pre_cross_fall_with_entry_contact": 7,
+            "pre_cross_fall_with_other_contact": 1,
+            "pre_cross_fall_without_loaded_contact": 2,
+            "success": 189
+          },
+          "first_contact": {
+            "foot_top": 192,
+            "none": 2,
+            "toe_entry": 6
+          },
+          "flat_arm_successes": 197
+        }
+      },
+      "transfer": {
+        "flat": {
+          "v18_falls": 0,
+          "v19_falls": 4,
+          "v18_ci95": [
+            0.0,
+            0.018845326668962936
+          ],
+          "v19_ci95": [
+            0.007804426362159347,
+            0.05028708724004507
+          ],
+          "v18_displacement": 14.643051497938266,
+          "v19_displacement": 16.617227203028257,
+          "v19_below_v18": false,
+          "v19_above_v18": false
+        },
+        "uneven": {
+          "v18_falls": 2,
+          "v19_falls": 3,
+          "v18_ci95": [
+            0.00274665810884896,
+            0.035721762026734716
+          ],
+          "v19_ci95": [
+            0.005114237753504752,
+            0.043165729115389295
+          ],
+          "v18_displacement": 13.749328582317265,
+          "v19_displacement": 15.917610194447107,
+          "v19_below_v18": false,
+          "v19_above_v18": false
+        },
+        "obstacles_2cm": {
+          "v18_falls": 58,
+          "v19_falls": 30,
+          "v18_ci95": [
+            0.23154025564693193,
+            0.35637478155403235
+          ],
+          "v19_ci95": [
+            0.10713593533492478,
+            0.20605579333334928
+          ],
+          "v18_displacement": 11.141342116229175,
+          "v19_displacement": 13.663664449668211,
+          "v19_below_v18": true,
+          "v19_above_v18": false
+        },
+        "obstacles_3cm": {
+          "v18_falls": 168,
+          "v19_falls": 100,
+          "v18_ci95": [
+            0.782859297881253,
+            0.884325879983852
+          ],
+          "v19_ci95": [
+            0.4313608590726783,
+            0.5686391409273217
+          ],
+          "v18_displacement": 6.542510421233261,
+          "v19_displacement": 9.945509280805855,
+          "v19_below_v18": true,
+          "v19_above_v18": false
+        },
+        "obstacles_10cm": {
+          "v18_falls": 200,
+          "v19_falls": 200,
+          "v18_ci95": [
+            0.9811546733310369,
+            0.9999999999999999
+          ],
+          "v19_ci95": [
+            0.9811546733310369,
+            0.9999999999999999
+          ],
+          "v18_displacement": 1.5541209457048,
+          "v19_displacement": 1.501238146706949,
+          "v19_below_v18": false,
+          "v19_above_v18": false
+        },
+        "push_180": {
+          "v18_falls": 14,
+          "v19_falls": 40,
+          "v18_ci95": [
+            0.04215217166140097,
+            0.11405480927390715
+          ],
+          "v19_ci95": [
+            0.15045200891679145,
+            0.2608551870845863
+          ],
+          "v18_displacement": 13.885992779451913,
+          "v19_displacement": 14.855518753348528,
+          "v19_below_v18": false,
+          "v19_above_v18": true
+        },
+        "push_strong": {
+          "v18_falls": 81,
+          "v19_falls": 116,
+          "v18_ci95": [
+            0.3393777123306897,
+            0.47420289973641316
+          ],
+          "v19_ci95": [
+            0.5107207388477095,
+            0.6462640088852563
+          ],
+          "v18_displacement": 10.955115879803321,
+          "v19_displacement": 10.761284238795815,
+          "v19_below_v18": false,
+          "v19_above_v18": true
+        },
+        "push_timing": {
+          "v18_falls": 26,
+          "v19_falls": 56,
+          "v18_ci95": [
+            0.09028202253521181,
+            0.18366351919982074
+          ],
+          "v19_ci95": [
+            0.2223688973234035,
+            0.3459230464109402
+          ],
+          "v18_displacement": 13.575848040479134,
+          "v19_displacement": 14.112987468506672,
+          "v19_below_v18": false,
+          "v19_above_v18": true
+        }
+      },
+      "forced_lift": {
+        "v18_falls": 26,
+        "v19_falls": 73,
+        "v18_ci95": [
+          0.09028202253521181,
+          0.18366351919982074
+        ],
+        "v19_ci95": [
+          0.3014052641760262,
+          0.43368297402459366
+        ],
+        "v19_above_v18": true
+      },
+      "reverse": {
+        "v18_falls": 10,
+        "v19_falls": 6,
+        "v19_below_v18": false,
+        "v19_above_v18": false
+      },
+      "primary_win": true,
+      "flat_ok": true,
+      "course_win": true
+    },
+    "23": {
+      "box": {
+        "v18": {
+          "episodes": 200,
+          "successes": 147,
+          "success_ci95": [
+            0.669824237532593,
+            0.7913184589329944
+          ],
+          "crossed": 167,
+          "approached": 199,
+          "episode_falls": 56,
+          "outcomes": {
+            "post_cross_fall_within_60": 20,
+            "pre_cross_fall_with_entry_contact": 23,
+            "pre_cross_fall_with_other_contact": 9,
+            "pre_cross_fall_without_loaded_contact": 1,
+            "success": 147
+          },
+          "first_contact": {
+            "foot_top": 178,
+            "none": 1,
+            "other": 2,
+            "toe_entry": 19
+          },
+          "flat_arm_successes": 196
+        },
+        "v19": {
+          "episodes": 200,
+          "successes": 155,
+          "success_ci95": [
+            0.7122587671141068,
+            0.8273763032179636
+          ],
+          "crossed": 162,
+          "approached": 200,
+          "episode_falls": 48,
+          "outcomes": {
+            "post_cross_fall_within_60": 7,
+            "pre_cross_fall_with_entry_contact": 31,
+            "pre_cross_fall_with_other_contact": 7,
+            "success": 155
+          },
+          "first_contact": {
+            "foot_top": 166,
+            "other": 1,
+            "toe_entry": 33
+          },
+          "flat_arm_successes": 198
+        }
+      },
+      "transfer": {
+        "flat": {
+          "v18_falls": 2,
+          "v19_falls": 3,
+          "v18_ci95": [
+            0.00274665810884896,
+            0.035721762026734716
+          ],
+          "v19_ci95": [
+            0.005114237753504752,
+            0.043165729115389295
+          ],
+          "v18_displacement": 13.836645374128212,
+          "v19_displacement": 15.233443716817694,
+          "v19_below_v18": false,
+          "v19_above_v18": false
+        },
+        "uneven": {
+          "v18_falls": 1,
+          "v19_falls": 5,
+          "v18_ci95": [
+            0.0008831687058453754,
+            0.02777370469642793
+          ],
+          "v19_ci95": [
+            0.010724719583860124,
+            0.05717834075165468
+          ],
+          "v18_displacement": 12.825259290140307,
+          "v19_displacement": 14.359722390451646,
+          "v19_below_v18": false,
+          "v19_above_v18": false
+        },
+        "obstacles_2cm": {
+          "v18_falls": 83,
+          "v19_falls": 64,
+          "v18_ci95": [
+            0.34894285399844827,
+            0.4842608515352753
+          ],
+          "v19_ci95": [
+            0.2592653327095053,
+            0.38751898489132125
+          ],
+          "v18_displacement": 10.070386060649268,
+          "v19_displacement": 11.263170767262581,
+          "v19_below_v18": false,
+          "v19_above_v18": false
+        },
+        "obstacles_3cm": {
+          "v18_falls": 197,
+          "v19_falls": 185,
+          "v18_ci95": [
+            0.9568342708846106,
+            0.9948857622464952
+          ],
+          "v19_ci95": [
+            0.8799563893397121,
+            0.9540250829916695
+          ],
+          "v18_displacement": 3.958245168479548,
+          "v19_displacement": 5.0643588959986445,
+          "v19_below_v18": true,
+          "v19_above_v18": false
+        },
+        "obstacles_10cm": {
+          "v18_falls": 200,
+          "v19_falls": 200,
+          "v18_ci95": [
+            0.9811546733310369,
+            0.9999999999999999
+          ],
+          "v19_ci95": [
+            0.9811546733310369,
+            0.9999999999999999
+          ],
+          "v18_displacement": 1.620557262151257,
+          "v19_displacement": 1.6049538565494685,
+          "v19_below_v18": false,
+          "v19_above_v18": false
+        },
+        "push_180": {
+          "v18_falls": 12,
+          "v19_falls": 25,
+          "v18_ci95": [
+            0.034652194106514544,
+            0.10193169336217284
+          ],
+          "v19_ci95": [
+            0.0861197445025044,
+            0.1780142504992178
+          ],
+          "v18_displacement": 13.436752253542052,
+          "v19_displacement": 14.39342103525089,
+          "v19_below_v18": false,
+          "v19_above_v18": false
+        },
+        "push_strong": {
+          "v18_falls": 66,
+          "v19_falls": 91,
+          "v18_ci95": [
+            0.2685742582542171,
+            0.3978331528132303
+          ],
+          "v19_ci95": [
+            0.3874821925827814,
+            0.5242138868174252
+          ],
+          "v18_displacement": 11.33883433057398,
+          "v19_displacement": 11.89748016404516,
+          "v19_below_v18": false,
+          "v19_above_v18": false
+        },
+        "push_timing": {
+          "v18_falls": 14,
+          "v19_falls": 38,
+          "v18_ci95": [
+            0.04215217166140097,
+            0.11405480927390715
+          ],
+          "v19_ci95": [
+            0.1416717149442203,
+            0.25001238759053673
+          ],
+          "v18_displacement": 13.435429933052374,
+          "v19_displacement": 13.864625604378649,
+          "v19_below_v18": false,
+          "v19_above_v18": true
+        }
+      },
+      "forced_lift": {
+        "v18_falls": 8,
+        "v19_falls": 17,
+        "v18_ci95": [
+          0.020405631961019504,
+          0.0769320685744264
+        ],
+        "v19_ci95": [
+          0.05374574998400461,
+          0.13189587115123463
+        ],
+        "v19_above_v18": false
+      },
+      "reverse": {
+        "v18_falls": 29,
+        "v19_falls": 14,
+        "v19_below_v18": false,
+        "v19_above_v18": false
+      },
+      "primary_win": false,
+      "flat_ok": true,
+      "course_win": true
+    },
+    "24": {
+      "box": {
+        "v18": {
+          "episodes": 200,
+          "successes": 51,
+          "success_ci95": [
+            0.19960495132458247,
+            0.31962925874320935
+          ],
+          "crossed": 64,
+          "approached": 197,
+          "episode_falls": 151,
+          "outcomes": {
+            "post_cross_fall_within_60": 13,
+            "pre_cross_fall_with_entry_contact": 116,
+            "pre_cross_fall_with_other_contact": 17,
+            "pre_cross_fall_without_loaded_contact": 3,
+            "success": 51
+          },
+          "first_contact": {
+            "foot_top": 98,
+            "none": 3,
+            "toe_entry": 99
+          },
+          "flat_arm_successes": 197
+        },
+        "v19": {
+          "episodes": 200,
+          "successes": 117,
+          "success_ci95": [
+            0.5157391484647246,
+            0.6510571460015516
+          ],
+          "crossed": 134,
+          "approached": 199,
+          "episode_falls": 84,
+          "outcomes": {
+            "post_cross_fall_within_60": 17,
+            "pre_cross_fall_with_entry_contact": 52,
+            "pre_cross_fall_with_other_contact": 13,
+            "pre_cross_fall_without_loaded_contact": 1,
+            "success": 117
+          },
+          "first_contact": {
+            "foot_top": 140,
+            "none": 1,
+            "toe_entry": 59
+          },
+          "flat_arm_successes": 199
+        }
+      },
+      "transfer": {
+        "flat": {
+          "v18_falls": 4,
+          "v19_falls": 3,
+          "v18_ci95": [
+            0.007804426362159347,
+            0.05028708724004507
+          ],
+          "v19_ci95": [
+            0.005114237753504752,
+            0.043165729115389295
+          ],
+          "v18_displacement": 14.214354818299393,
+          "v19_displacement": 16.42993036965646,
+          "v19_below_v18": false,
+          "v19_above_v18": false
+        },
+        "uneven": {
+          "v18_falls": 46,
+          "v19_falls": 13,
+          "v18_ci95": [
+            0.1770934322171564,
+            0.2930830441840836
+          ],
+          "v19_ci95": [
+            0.0383763544916145,
+            0.10801907971038324
+          ],
+          "v18_displacement": 12.835455584994696,
+          "v19_displacement": 15.229018991121338,
+          "v19_below_v18": true,
+          "v19_above_v18": false
+        },
+        "obstacles_2cm": {
+          "v18_falls": 182,
+          "v19_falls": 115,
+          "v18_ci95": [
+            0.8622342807918277,
+            0.9423125513396227
+          ],
+          "v19_ci95": [
+            0.505709325931126,
+            0.6414638750685293
+          ],
+          "v18_displacement": 4.748581568748673,
+          "v19_displacement": 9.336466234586418,
+          "v19_below_v18": true,
+          "v19_above_v18": false
+        },
+        "obstacles_3cm": {
+          "v18_falls": 200,
+          "v19_falls": 194,
+          "v18_ci95": [
+            0.9811546733310369,
+            0.9999999999999999
+          ],
+          "v19_ci95": [
+            0.9361057071903662,
+            0.9861796857408085
+          ],
+          "v18_displacement": 2.0094238531484137,
+          "v19_displacement": 3.688591744312434,
+          "v19_below_v18": false,
+          "v19_above_v18": false
+        },
+        "obstacles_10cm": {
+          "v18_falls": 200,
+          "v19_falls": 200,
+          "v18_ci95": [
+            0.9811546733310369,
+            0.9999999999999999
+          ],
+          "v19_ci95": [
+            0.9811546733310369,
+            0.9999999999999999
+          ],
+          "v18_displacement": 1.59369615846879,
+          "v19_displacement": 1.5828819550187065,
+          "v19_below_v18": false,
+          "v19_above_v18": false
+        },
+        "push_180": {
+          "v18_falls": 9,
+          "v19_falls": 11,
+          "v18_ci95": [
+            0.02385254288504434,
+            0.08329670438371192
+          ],
+          "v19_ci95": [
+            0.03098534156570805,
+            0.09578699916966894
+          ],
+          "v18_displacement": 14.088703967094276,
+          "v19_displacement": 15.89116695764954,
+          "v19_below_v18": false,
+          "v19_above_v18": false
+        },
+        "push_strong": {
+          "v18_falls": 45,
+          "v19_falls": 48,
+          "v18_ci95": [
+            0.17262369678203637,
+            0.2877412328858932
+          ],
+          "v19_ci95": [
+            0.1860661595414933,
+            0.30373341032636736
+          ],
+          "v18_displacement": 12.607573349590936,
+          "v19_displacement": 14.263722947648178,
+          "v19_below_v18": false,
+          "v19_above_v18": false
+        },
+        "push_timing": {
+          "v18_falls": 16,
+          "v19_falls": 19,
+          "v18_ci95": [
+            0.049840585704871626,
+            0.12598948869705723
+          ],
+          "v19_ci95": [
+            0.061663102507449205,
+            0.14360161209441075
+          ],
+          "v18_displacement": 13.750901681763317,
+          "v19_displacement": 15.521877689776804,
+          "v19_below_v18": false,
+          "v19_above_v18": false
+        }
+      },
+      "forced_lift": {
+        "v18_falls": 8,
+        "v19_falls": 12,
+        "v18_ci95": [
+          0.020405631961019504,
+          0.0769320685744264
+        ],
+        "v19_ci95": [
+          0.034652194106514544,
+          0.10193169336217284
+        ],
+        "v19_above_v18": false
+      },
+      "reverse": {
+        "v18_falls": 74,
+        "v19_falls": 23,
+        "v19_below_v18": true,
+        "v19_above_v18": false
+      },
+      "primary_win": true,
+      "flat_ok": true,
+      "course_win": false
+    },
+    "25": {
+      "box": {
+        "v18": {
+          "episodes": 200,
+          "successes": 93,
+          "success_ci95": [
+            0.3971856410502652,
+            0.5341335318165621
+          ],
+          "crossed": 133,
+          "approached": 200,
+          "episode_falls": 112,
+          "outcomes": {
+            "post_cross_fall_within_60": 40,
+            "pre_cross_fall_with_entry_contact": 49,
+            "pre_cross_fall_with_other_contact": 18,
+            "success": 93
+          },
+          "first_contact": {
+            "foot_top": 161,
+            "toe_entry": 39
+          },
+          "flat_arm_successes": 199
+        },
+        "v19": {
+          "episodes": 200,
+          "successes": 112,
+          "success_ci95": [
+            0.49071675280149213,
+            0.6270218079982324
+          ],
+          "crossed": 136,
+          "approached": 198,
+          "episode_falls": 95,
+          "outcomes": {
+            "post_cross_fall_within_60": 24,
+            "pre_cross_fall_with_entry_contact": 44,
+            "pre_cross_fall_with_other_contact": 18,
+            "pre_cross_fall_without_loaded_contact": 2,
+            "success": 112
+          },
+          "first_contact": {
+            "foot_top": 161,
+            "none": 2,
+            "toe_entry": 37
+          },
+          "flat_arm_successes": 198
+        }
+      },
+      "transfer": {
+        "flat": {
+          "v18_falls": 1,
+          "v19_falls": 7,
+          "v18_ci95": [
+            0.0008831687058453754,
+            0.02777370469642793
+          ],
+          "v19_ci95": [
+            0.01705554191525804,
+            0.07047061188687749
+          ],
+          "v18_displacement": 13.645569907635402,
+          "v19_displacement": 16.825707261794513,
+          "v19_below_v18": false,
+          "v19_above_v18": false
+        },
+        "uneven": {
+          "v18_falls": 6,
+          "v19_falls": 19,
+          "v18_ci95": [
+            0.013820314259191425,
+            0.06389429280963374
+          ],
+          "v19_ci95": [
+            0.061663102507449205,
+            0.14360161209441075
+          ],
+          "v18_displacement": 12.891887435420243,
+          "v19_displacement": 15.619516761895202,
+          "v19_below_v18": false,
+          "v19_above_v18": false
+        },
+        "obstacles_2cm": {
+          "v18_falls": 187,
+          "v19_falls": 169,
+          "v18_ci95": [
+            0.8919809202896167,
+            0.9616236455083855
+          ],
+          "v19_ci95": [
+            0.7883930935816389,
+            0.8886036310167765
+          ],
+          "v18_displacement": 5.059536523828686,
+          "v19_displacement": 6.407373752369665,
+          "v19_below_v18": true,
+          "v19_above_v18": false
+        },
+        "obstacles_3cm": {
+          "v18_falls": 200,
+          "v19_falls": 200,
+          "v18_ci95": [
+            0.9811546733310369,
+            0.9999999999999999
+          ],
+          "v19_ci95": [
+            0.9811546733310369,
+            0.9999999999999999
+          ],
+          "v18_displacement": 2.357541899447996,
+          "v19_displacement": 2.8905218441885565,
+          "v19_below_v18": false,
+          "v19_above_v18": false
+        },
+        "obstacles_10cm": {
+          "v18_falls": 200,
+          "v19_falls": 200,
+          "v18_ci95": [
+            0.9811546733310369,
+            0.9999999999999999
+          ],
+          "v19_ci95": [
+            0.9811546733310369,
+            0.9999999999999999
+          ],
+          "v18_displacement": 1.5946597925633177,
+          "v19_displacement": 1.5962950302245957,
+          "v19_below_v18": false,
+          "v19_above_v18": false
+        },
+        "push_180": {
+          "v18_falls": 7,
+          "v19_falls": 34,
+          "v18_ci95": [
+            0.01705554191525804,
+            0.07047061188687749
+          ],
+          "v19_ci95": [
+            0.12427907881439243,
+            0.22815883678712312
+          ],
+          "v18_displacement": 13.330063057408024,
+          "v19_displacement": 15.227351439858126,
+          "v19_below_v18": false,
+          "v19_above_v18": true
+        },
+        "push_strong": {
+          "v18_falls": 24,
+          "v19_falls": 86,
+          "v18_ci95": [
+            0.0819799268161472,
+            0.17234252145226464
+          ],
+          "v19_ci95": [
+            0.36334322282848375,
+            0.499295122905171
+          ],
+          "v18_displacement": 12.758717021799363,
+          "v19_displacement": 13.014589922382577,
+          "v19_below_v18": false,
+          "v19_above_v18": true
+        },
+        "push_timing": {
+          "v18_falls": 6,
+          "v19_falls": 36,
+          "v18_ci95": [
+            0.013820314259191425,
+            0.06389429280963374
+          ],
+          "v19_ci95": [
+            0.13294625827141177,
+            0.2391147507967245
+          ],
+          "v18_displacement": 13.3782168582155,
+          "v19_displacement": 15.319449819534897,
+          "v19_below_v18": false,
+          "v19_above_v18": true
+        }
+      },
+      "forced_lift": {
+        "v18_falls": 24,
+        "v19_falls": 39,
+        "v18_ci95": [
+          0.0819799268161472,
+          0.17234252145226464
+        ],
+        "v19_ci95": [
+          0.1460552050050192,
+          0.2554404442630482
+        ],
+        "v19_above_v18": false
+      },
+      "reverse": {
+        "v18_falls": 40,
+        "v19_falls": 161,
+        "v19_below_v18": false,
+        "v19_above_v18": true
+      },
+      "primary_win": false,
+      "flat_ok": true,
+      "course_win": false
+    }
+  },
+  "deviation": {
+    "registered_unmatched": [
+      [
+        21,
+        "v18",
+        6021195
+      ],
+      [
+        22,
+        "v19",
+        6022004
+      ]
+    ],
+    "scored_treatment": "observed",
+    "verdicts": {
+      "observed": {
+        "primary": "inconclusive",
+        "adopt_v19": false
+      },
+      "fail": {
+        "primary": "inconclusive",
+        "adopt_v19": false
+      },
+      "succeed": {
+        "primary": "inconclusive",
+        "adopt_v19": false
+      }
+    },
+    "primary_wins": {
+      "observed": 3,
+      "fail": 3,
+      "succeed": 3
+    },
+    "verdict_stable": true,
+    "result": {
+      "primary": "inconclusive",
+      "adopt_v19": false
+    }
+  }
+}
