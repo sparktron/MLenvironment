@@ -5636,3 +5636,48 @@ checkpoint existed and before any v19 checkpoint was loaded, evaluated or
 inspected**. Only file listings and training-log lines (step counts and
 in-training returns) had been seen. The earlier entry is left as written; this
 entry supersedes that one sentence.
+
+## 2026-12-06 — v19 scoring: pairing deviation registered before scoring
+
+**What happened.** The registered evaluation finished for all five seeds
+(records in `docs/experiments/v19_obstacle_continuation_2026-12-05/`). The
+frozen scorer (2b88597) refused to score under reading 4 of the freeze
+addendum: 2 of the 2,000 single-box replays fail the flat-arm pairing check.
+
+- Seed 21, v18, episode 6021195.
+- Seed 22, v19, episode 6022004.
+
+**Cause.** Both reproduce bit for bit on re-run, so this is not
+nondeterminism. The 3 cm arm splits from the flat arm 1 step (seed 21) and 5
+steps (seed 22) before the first contact manifold that `getContactPoints`
+reports. At those steps the nearest robot-box distance is 1.3 mm and 3.1 mm,
+inside Bullet's collision margin. The solver acts on the foot before any
+contact point is reported. In seed 22 the gap jumps from 3.1 mm back to
+6.8 mm with no contact listed, and in both cases the reported manifold lags
+one tick behind penetration. The box acted on the robot in both episodes, so
+the box outcome is valid. Only the "approach unaffected by the box" marker
+fires late.
+
+**Disclosure.** Diagnosing this exposed the outcomes of these two replays and
+no others: the seed 21 v18 replay fell before crossing, and the seed 22 v19
+replay succeeded. No score, rate or other record was computed or read.
+
+**Deviation, fixed before scoring.** `scripts/walker_v19_score_deviation.py`
+wraps the frozen scorer without changing it. It applies three treatments to
+exactly these two replays and refuses any other unmatched replay:
+
+| Treatment | Rule | Role |
+|---|---|---|
+| `observed` | Each replay counts by its observed 3 cm outcome, as if matched. | **Scored treatment** |
+| `fail` | Both replays count as non-successes. | Bound |
+| `succeed` | Both replays count as successes. | Bound |
+
+The verdict is the primary verdict together with the adoption decision. If it
+is the same under all three treatments, it is reported as the result.
+Otherwise the result is **unresolved**, and v19 is not adopted. Every other
+rule, reading and prior stands as registered.
+
+**Lesson.** The pairing check should test proximity, not reported manifolds:
+for example, "no robot-box closest distance under the collision margin before
+divergence". A future obstacle evaluator should use that check, or should
+register a tolerance for margin contacts.
