@@ -5611,3 +5611,28 @@ both policies. No policy has been evaluated on the registered block.
 | v19 adopted | ~25% |
 | Reverse v19 − v18 interval includes 0 | ~65% |
 | v18's single-box success is below v14's registered 39% (194/500) | ~55%, because v18's shorter step may catch the front face more often |
+
+## 2026-12-05 — v19 training complete; correction to the freeze addendum
+
+**Training finished.** All five seeds resumed from the v18 final checkpoints
+and reached 35,007,216 steps, one seed at a time. Final checkpoints were
+written at 17:26Z (seed 21), 17:43Z, 18:01Z, 18:18Z and 18:36Z (seed 25).
+The final checkpoint and normalizer SHA-256s, and the per-seed config hashes,
+are in `docs/experiments/v19_obstacle_continuation_2026-12-05/training_complete.txt`.
+The evaluator records the hashes it loads, and the scorer checks them against
+`outputs/` when present.
+
+In-training evaluation (training-mix terrain, not the registered test; mean
+return, fall rate): seed 21 1255, 20%; 22 1285, 20%; 23 1212, 20%; 24 1128,
+25%; 25 1026, 40%. The aggregate mean is 1181 (95% CI 1092–1259). These numbers
+are not scored and do not bear on any registered rule.
+
+**Correction.** The addendum above says its priors were "stated before any v19
+checkpoint exists". That is wrong. The freeze commits (2b88597 and 4a267c9,
+both 17:17Z) came after seed 21 had already written its 31M, 32M and 33M
+intermediate checkpoints (17:00Z, 17:08Z and 17:16Z). The accurate statement:
+the evaluator, scorer, readings and priors were fixed **before any v19 final
+checkpoint existed and before any v19 checkpoint was loaded, evaluated or
+inspected**. Only file listings and training-log lines (step counts and
+in-training returns) had been seen. The earlier entry is left as written; this
+entry supersedes that one sentence.
