@@ -156,7 +156,7 @@ ledger: seed 21's intermediate checkpoints already existed). The registered
 evaluation finished for seeds 21–25 and was scored under a pairing deviation registered before scoring. **Result: primary inconclusive (3/5 seed wins); v19 is not adopted.** Single 3 cm box success rose from 53.8% to 72.3% and the 2/3 cm courses improved, but push_180, push_strong, push_timing and forced-lift retention failed (+5.9 to +13.6 points). v18 remains the adopted walker.
 The launch record is in `docs/experiments/v19_obstacle_continuation_2026-12-05/`.
 
-**Next walker experiment:** v20 (ledger, 2026-12-06, pre-registered, not yet trained). `walker_reward_v20_obstacle_push_protected` is v19's mix with push restored to half of episodes (push 2 : uneven 1 : obstacles 1), continued from v18 for 5M steps on seeds 21–25. It is scored against v18 with v19's rules, and the box pairing check now uses proximity instead of the first contact manifold.
+**v20 training launched on 2026-12-10.** `walker_reward_v20_obstacle_push_protected` continues v18 for 5M steps on each of seeds 21–25, with push restored to half of episode starts and uneven terrain and obstacles each at one quarter. The frozen evaluator compares v20 with v18 and reports v19 on the same fresh episodes. Evaluation is pending. Launch provenance is in `docs/experiments/v20_obstacle_push_protected_2026-12-06/training_launch.txt`.
 
 Research decisions the 2026-11-14 review raised and left to the owner: whether
 lateral push recovery is in scope (the robot has no hip roll; v14 assumes yes
