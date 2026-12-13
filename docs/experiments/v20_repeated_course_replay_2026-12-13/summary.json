@@ -1,0 +1,1527 @@
+{
+  "pooled": {
+    "v18": {
+      "episodes": 1000,
+      "falls": 974,
+      "fall_location_counts": {
+        "before_clearing_reached_box": 823,
+        "after_clear_before_next_reach": 144,
+        "after_clear_within_60": 134,
+        "before_first_reach": 7,
+        "time_limit": 26
+      },
+      "boxes_cleared_histogram": {
+        "0": 363,
+        "1": 288,
+        "2": 154,
+        "3": 67,
+        "4": 42,
+        "5": 23,
+        "6": 14,
+        "7": 14,
+        "8": 7,
+        "9": 21,
+        "10": 7
+      },
+      "mean_boxes_cleared": 1.577,
+      "median_after_clear_fall_lag_steps": 12.0,
+      "median_front_contact_to_preclear_fall_steps": 32.0,
+      "boxes": [
+        {
+          "reached": 993,
+          "cleared": 637,
+          "falls_after_clear_before_next_reach": 69,
+          "falls_after_clear_within_60": 66,
+          "front_contact_before_clear": 303,
+          "falls_before_clear": 356,
+          "falls_before_clear_with_front_contact": 247,
+          "falls_before_clear_with_other_contact": 109
+        },
+        {
+          "reached": 568,
+          "cleared": 349,
+          "falls_before_clear": 219,
+          "falls_before_clear_with_other_contact": 70,
+          "front_contact_before_clear": 194,
+          "falls_before_clear_with_front_contact": 149,
+          "falls_after_clear_before_next_reach": 27,
+          "falls_after_clear_within_60": 24
+        },
+        {
+          "reached": 322,
+          "front_contact_before_clear": 107,
+          "falls_before_clear": 127,
+          "falls_before_clear_with_front_contact": 80,
+          "cleared": 195,
+          "falls_after_clear_before_next_reach": 15,
+          "falls_after_clear_within_60": 14,
+          "falls_before_clear_with_other_contact": 45,
+          "falls_before_clear_without_contact": 2
+        },
+        {
+          "reached": 180,
+          "falls_before_clear": 52,
+          "falls_before_clear_with_other_contact": 28,
+          "front_contact_before_clear": 43,
+          "falls_before_clear_with_front_contact": 24,
+          "cleared": 128,
+          "falls_after_clear_before_next_reach": 16,
+          "falls_after_clear_within_60": 14
+        },
+        {
+          "reached": 112,
+          "cleared": 86,
+          "falls_before_clear": 26,
+          "falls_before_clear_with_other_contact": 11,
+          "falls_after_clear_before_next_reach": 4,
+          "falls_after_clear_within_60": 4,
+          "front_contact_before_clear": 30,
+          "falls_before_clear_with_front_contact": 15
+        },
+        {
+          "reached": 82,
+          "cleared": 63,
+          "front_contact_before_clear": 24,
+          "falls_before_clear": 19,
+          "falls_before_clear_with_front_contact": 13,
+          "falls_after_clear_before_next_reach": 3,
+          "falls_after_clear_within_60": 3,
+          "falls_before_clear_with_other_contact": 5,
+          "falls_before_clear_without_contact": 1
+        },
+        {
+          "reached": 60,
+          "cleared": 49,
+          "falls_before_clear": 11,
+          "falls_before_clear_with_other_contact": 6,
+          "front_contact_before_clear": 10,
+          "falls_before_clear_with_front_contact": 5,
+          "falls_after_clear_before_next_reach": 4,
+          "falls_after_clear_within_60": 4
+        },
+        {
+          "reached": 45,
+          "cleared": 35,
+          "front_contact_before_clear": 11,
+          "cleared_without_overlap": 2,
+          "falls_after_clear_before_next_reach": 3,
+          "falls_after_clear_within_60": 2,
+          "falls_before_clear": 10,
+          "falls_before_clear_with_other_contact": 5,
+          "falls_before_clear_with_front_contact": 5
+        },
+        {
+          "reached": 32,
+          "cleared": 28,
+          "cleared_without_overlap": 2,
+          "front_contact_before_clear": 4,
+          "falls_after_clear_before_next_reach": 2,
+          "falls_after_clear_within_60": 2,
+          "falls_before_clear": 3,
+          "falls_before_clear_with_other_contact": 3
+        },
+        {
+          "reached": 19,
+          "cleared": 7,
+          "cleared_without_overlap": 1,
+          "front_contact_before_clear": 4,
+          "falls_after_clear_before_next_reach": 1,
+          "falls_after_clear_within_60": 1
+        },
+        {
+          "reached": 2,
+          "front_contact_before_clear": 1
+        },
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {}
+      ]
+    },
+    "v20": {
+      "episodes": 1000,
+      "falls": 943,
+      "fall_location_counts": {
+        "before_clearing_reached_box": 778,
+        "after_clear_before_next_reach": 155,
+        "after_clear_within_60": 148,
+        "time_limit": 57,
+        "before_first_reach": 10
+      },
+      "boxes_cleared_histogram": {
+        "0": 206,
+        "1": 247,
+        "2": 162,
+        "3": 101,
+        "4": 77,
+        "5": 50,
+        "6": 41,
+        "7": 23,
+        "8": 23,
+        "9": 19,
+        "10": 36,
+        "11": 14,
+        "12": 1
+      },
+      "mean_boxes_cleared": 2.72,
+      "median_after_clear_fall_lag_steps": 19,
+      "median_front_contact_to_preclear_fall_steps": 31,
+      "boxes": [
+        {
+          "reached": 990,
+          "cleared": 794,
+          "front_contact_before_clear": 205,
+          "falls_before_clear": 194,
+          "falls_before_clear_with_front_contact": 158,
+          "falls_after_clear_before_next_reach": 49,
+          "falls_after_clear_within_60": 45,
+          "falls_before_clear_with_other_contact": 36
+        },
+        {
+          "reached": 747,
+          "cleared": 547,
+          "front_contact_before_clear": 211,
+          "falls_before_clear": 200,
+          "falls_before_clear_with_front_contact": 152,
+          "falls_before_clear_with_other_contact": 48,
+          "falls_after_clear_before_next_reach": 44,
+          "falls_after_clear_within_60": 42
+        },
+        {
+          "reached": 503,
+          "front_contact_before_clear": 140,
+          "falls_before_clear": 117,
+          "falls_before_clear_with_front_contact": 93,
+          "cleared": 385,
+          "falls_before_clear_with_other_contact": 22,
+          "falls_after_clear_before_next_reach": 15,
+          "falls_after_clear_within_60": 15,
+          "falls_before_clear_without_contact": 2
+        },
+        {
+          "reached": 371,
+          "cleared": 284,
+          "front_contact_before_clear": 100,
+          "falls_before_clear": 86,
+          "falls_before_clear_with_front_contact": 63,
+          "falls_after_clear_before_next_reach": 13,
+          "falls_after_clear_within_60": 13,
+          "falls_before_clear_with_other_contact": 22,
+          "falls_before_clear_without_contact": 1
+        },
+        {
+          "reached": 272,
+          "falls_before_clear": 65,
+          "falls_before_clear_with_other_contact": 18,
+          "cleared": 207,
+          "front_contact_before_clear": 70,
+          "falls_before_clear_with_front_contact": 47,
+          "falls_after_clear_before_next_reach": 6,
+          "falls_after_clear_within_60": 6
+        },
+        {
+          "reached": 201,
+          "cleared": 157,
+          "falls_after_clear_before_next_reach": 11,
+          "falls_after_clear_within_60": 10,
+          "front_contact_before_clear": 66,
+          "falls_before_clear": 44,
+          "falls_before_clear_with_front_contact": 35,
+          "falls_before_clear_with_other_contact": 9,
+          "cleared_without_overlap": 1
+        },
+        {
+          "reached": 146,
+          "falls_before_clear": 30,
+          "falls_before_clear_with_other_contact": 6,
+          "cleared": 116,
+          "front_contact_before_clear": 40,
+          "falls_before_clear_with_front_contact": 24,
+          "falls_after_clear_before_next_reach": 3,
+          "falls_after_clear_within_60": 3,
+          "cleared_without_overlap": 1
+        },
+        {
+          "reached": 113,
+          "front_contact_before_clear": 22,
+          "falls_before_clear": 20,
+          "falls_before_clear_with_front_contact": 13,
+          "cleared": 93,
+          "falls_before_clear_with_other_contact": 7,
+          "falls_after_clear_before_next_reach": 8,
+          "falls_after_clear_within_60": 8,
+          "cleared_without_overlap": 4
+        },
+        {
+          "reached": 85,
+          "front_contact_before_clear": 19,
+          "falls_before_clear": 15,
+          "falls_before_clear_with_front_contact": 11,
+          "cleared": 70,
+          "falls_after_clear_before_next_reach": 3,
+          "falls_after_clear_within_60": 3,
+          "falls_before_clear_without_contact": 1,
+          "cleared_without_overlap": 8,
+          "falls_before_clear_with_other_contact": 3
+        },
+        {
+          "reached": 65,
+          "cleared": 51,
+          "front_contact_before_clear": 14,
+          "falls_before_clear": 6,
+          "falls_before_clear_with_front_contact": 5,
+          "cleared_without_overlap": 7,
+          "falls_after_clear_before_next_reach": 2,
+          "falls_after_clear_within_60": 2,
+          "falls_before_clear_with_other_contact": 1
+        },
+        {
+          "reached": 35,
+          "front_contact_before_clear": 4,
+          "cleared": 15,
+          "cleared_without_overlap": 2,
+          "falls_after_clear_before_next_reach": 1,
+          "falls_after_clear_within_60": 1,
+          "falls_before_clear": 1,
+          "falls_before_clear_with_other_contact": 1
+        },
+        {
+          "reached": 3,
+          "cleared": 1,
+          "cleared_without_overlap": 1
+        },
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {},
+        {}
+      ]
+    }
+  },
+  "per_seed": {
+    "21": {
+      "v18": {
+        "episodes": 200,
+        "falls": 200,
+        "fall_location_counts": {
+          "before_clearing_reached_box": 179,
+          "after_clear_before_next_reach": 18,
+          "after_clear_within_60": 18,
+          "before_first_reach": 3
+        },
+        "boxes_cleared_histogram": {
+          "0": 104,
+          "1": 65,
+          "2": 22,
+          "3": 9
+        },
+        "mean_boxes_cleared": 0.68,
+        "median_after_clear_fall_lag_steps": 8.0,
+        "median_front_contact_to_preclear_fall_steps": 28.0,
+        "boxes": [
+          {
+            "reached": 197,
+            "cleared": 96,
+            "falls_after_clear_before_next_reach": 11,
+            "falls_after_clear_within_60": 11,
+            "front_contact_before_clear": 67,
+            "falls_before_clear": 101,
+            "falls_before_clear_with_front_contact": 60,
+            "falls_before_clear_with_other_contact": 41
+          },
+          {
+            "reached": 85,
+            "cleared": 31,
+            "falls_before_clear": 54,
+            "falls_before_clear_with_other_contact": 17,
+            "front_contact_before_clear": 40,
+            "falls_before_clear_with_front_contact": 37,
+            "falls_after_clear_before_next_reach": 5,
+            "falls_after_clear_within_60": 5
+          },
+          {
+            "reached": 26,
+            "front_contact_before_clear": 14,
+            "falls_before_clear": 17,
+            "falls_before_clear_with_front_contact": 12,
+            "cleared": 9,
+            "falls_after_clear_before_next_reach": 2,
+            "falls_after_clear_within_60": 2,
+            "falls_before_clear_with_other_contact": 5
+          },
+          {
+            "reached": 7,
+            "falls_before_clear": 7,
+            "falls_before_clear_with_other_contact": 4,
+            "front_contact_before_clear": 3,
+            "falls_before_clear_with_front_contact": 3
+          },
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {}
+        ]
+      },
+      "v20": {
+        "episodes": 200,
+        "falls": 190,
+        "fall_location_counts": {
+          "before_clearing_reached_box": 168,
+          "after_clear_before_next_reach": 20,
+          "after_clear_within_60": 19,
+          "time_limit": 10,
+          "before_first_reach": 2
+        },
+        "boxes_cleared_histogram": {
+          "0": 36,
+          "1": 45,
+          "2": 29,
+          "3": 20,
+          "4": 24,
+          "5": 11,
+          "6": 12,
+          "7": 6,
+          "8": 5,
+          "9": 3,
+          "10": 6,
+          "11": 3
+        },
+        "mean_boxes_cleared": 2.94,
+        "median_after_clear_fall_lag_steps": 32.0,
+        "median_front_contact_to_preclear_fall_steps": 30,
+        "boxes": [
+          {
+            "reached": 198,
+            "cleared": 164,
+            "front_contact_before_clear": 41,
+            "falls_before_clear": 34,
+            "falls_before_clear_with_front_contact": 33,
+            "falls_after_clear_before_next_reach": 8,
+            "falls_after_clear_within_60": 7,
+            "falls_before_clear_with_other_contact": 1
+          },
+          {
+            "reached": 156,
+            "cleared": 119,
+            "front_contact_before_clear": 46,
+            "falls_before_clear": 37,
+            "falls_before_clear_with_front_contact": 32,
+            "falls_before_clear_with_other_contact": 5,
+            "falls_after_clear_before_next_reach": 3,
+            "falls_after_clear_within_60": 3
+          },
+          {
+            "reached": 116,
+            "front_contact_before_clear": 34,
+            "falls_before_clear": 26,
+            "falls_before_clear_with_front_contact": 24,
+            "cleared": 90,
+            "falls_before_clear_with_other_contact": 2,
+            "falls_after_clear_before_next_reach": 2,
+            "falls_after_clear_within_60": 2
+          },
+          {
+            "reached": 88,
+            "cleared": 70,
+            "front_contact_before_clear": 21,
+            "falls_before_clear": 18,
+            "falls_before_clear_with_front_contact": 14,
+            "falls_after_clear_before_next_reach": 2,
+            "falls_after_clear_within_60": 2,
+            "falls_before_clear_with_other_contact": 4
+          },
+          {
+            "reached": 68,
+            "falls_before_clear": 22,
+            "falls_before_clear_with_other_contact": 4,
+            "cleared": 46,
+            "front_contact_before_clear": 21,
+            "falls_before_clear_with_front_contact": 18
+          },
+          {
+            "reached": 46,
+            "cleared": 35,
+            "falls_after_clear_before_next_reach": 4,
+            "falls_after_clear_within_60": 4,
+            "front_contact_before_clear": 16,
+            "falls_before_clear": 11,
+            "falls_before_clear_with_front_contact": 10,
+            "falls_before_clear_with_other_contact": 1
+          },
+          {
+            "reached": 31,
+            "falls_before_clear": 8,
+            "falls_before_clear_with_other_contact": 1,
+            "cleared": 23,
+            "front_contact_before_clear": 10,
+            "falls_before_clear_with_front_contact": 7
+          },
+          {
+            "reached": 23,
+            "front_contact_before_clear": 8,
+            "falls_before_clear": 6,
+            "falls_before_clear_with_front_contact": 6,
+            "cleared": 17
+          },
+          {
+            "reached": 17,
+            "front_contact_before_clear": 6,
+            "falls_before_clear": 5,
+            "falls_before_clear_with_front_contact": 4,
+            "cleared": 12,
+            "falls_after_clear_before_next_reach": 1,
+            "falls_after_clear_within_60": 1,
+            "falls_before_clear_without_contact": 1
+          },
+          {
+            "reached": 11,
+            "cleared": 9,
+            "front_contact_before_clear": 3,
+            "falls_before_clear": 1,
+            "falls_before_clear_with_front_contact": 1
+          },
+          {
+            "reached": 7,
+            "front_contact_before_clear": 2,
+            "cleared": 3
+          },
+          {
+            "reached": 2
+          },
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {}
+        ]
+      }
+    },
+    "22": {
+      "v18": {
+        "episodes": 200,
+        "falls": 178,
+        "fall_location_counts": {
+          "before_clearing_reached_box": 128,
+          "time_limit": 22,
+          "after_clear_before_next_reach": 50,
+          "after_clear_within_60": 47
+        },
+        "boxes_cleared_histogram": {
+          "0": 19,
+          "1": 39,
+          "2": 40,
+          "3": 25,
+          "4": 18,
+          "5": 8,
+          "6": 11,
+          "7": 10,
+          "8": 6,
+          "9": 19,
+          "10": 5
+        },
+        "mean_boxes_cleared": 3.555,
+        "median_after_clear_fall_lag_steps": 8.0,
+        "median_front_contact_to_preclear_fall_steps": 30,
+        "boxes": [
+          {
+            "reached": 200,
+            "falls_before_clear": 19,
+            "falls_before_clear_with_other_contact": 7,
+            "cleared": 181,
+            "front_contact_before_clear": 35,
+            "falls_before_clear_with_front_contact": 12,
+            "falls_after_clear_before_next_reach": 14,
+            "falls_after_clear_within_60": 14
+          },
+          {
+            "reached": 167,
+            "cleared": 142,
+            "front_contact_before_clear": 42,
+            "falls_before_clear": 25,
+            "falls_before_clear_with_other_contact": 9,
+            "falls_after_clear_before_next_reach": 8,
+            "falls_after_clear_within_60": 7,
+            "falls_before_clear_with_front_contact": 16
+          },
+          {
+            "reached": 134,
+            "cleared": 102,
+            "front_contact_before_clear": 32,
+            "falls_before_clear": 32,
+            "falls_before_clear_with_front_contact": 14,
+            "falls_before_clear_with_other_contact": 17,
+            "falls_after_clear_before_next_reach": 7,
+            "falls_after_clear_within_60": 7,
+            "falls_before_clear_without_contact": 1
+          },
+          {
+            "reached": 95,
+            "cleared": 77,
+            "falls_before_clear": 18,
+            "falls_before_clear_with_other_contact": 13,
+            "falls_after_clear_before_next_reach": 8,
+            "falls_after_clear_within_60": 7,
+            "front_contact_before_clear": 20,
+            "falls_before_clear_with_front_contact": 5
+          },
+          {
+            "reached": 69,
+            "cleared": 59,
+            "falls_before_clear": 10,
+            "falls_before_clear_with_other_contact": 5,
+            "falls_after_clear_before_next_reach": 3,
+            "falls_after_clear_within_60": 3,
+            "front_contact_before_clear": 14,
+            "falls_before_clear_with_front_contact": 5
+          },
+          {
+            "reached": 56,
+            "cleared": 51,
+            "front_contact_before_clear": 13,
+            "falls_before_clear": 5,
+            "falls_before_clear_with_front_contact": 4,
+            "falls_after_clear_before_next_reach": 1,
+            "falls_after_clear_within_60": 1,
+            "falls_before_clear_with_other_contact": 1
+          },
+          {
+            "reached": 50,
+            "cleared": 40,
+            "falls_before_clear": 10,
+            "falls_before_clear_with_other_contact": 6,
+            "front_contact_before_clear": 9,
+            "falls_before_clear_with_front_contact": 4,
+            "falls_after_clear_before_next_reach": 4,
+            "falls_after_clear_within_60": 4
+          },
+          {
+            "reached": 36,
+            "cleared": 30,
+            "front_contact_before_clear": 9,
+            "cleared_without_overlap": 2,
+            "falls_after_clear_before_next_reach": 3,
+            "falls_after_clear_within_60": 2,
+            "falls_before_clear": 6,
+            "falls_before_clear_with_other_contact": 3,
+            "falls_before_clear_with_front_contact": 3
+          },
+          {
+            "reached": 27,
+            "cleared": 24,
+            "cleared_without_overlap": 2,
+            "front_contact_before_clear": 3,
+            "falls_after_clear_before_next_reach": 2,
+            "falls_after_clear_within_60": 2,
+            "falls_before_clear": 3,
+            "falls_before_clear_with_other_contact": 3
+          },
+          {
+            "reached": 17,
+            "cleared": 5,
+            "cleared_without_overlap": 1,
+            "front_contact_before_clear": 4
+          },
+          {
+            "reached": 2,
+            "front_contact_before_clear": 1
+          },
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {}
+        ]
+      },
+      "v20": {
+        "episodes": 200,
+        "falls": 158,
+        "fall_location_counts": {
+          "before_clearing_reached_box": 111,
+          "after_clear_before_next_reach": 45,
+          "after_clear_within_60": 44,
+          "time_limit": 42,
+          "before_first_reach": 2
+        },
+        "boxes_cleared_histogram": {
+          "0": 13,
+          "1": 16,
+          "2": 27,
+          "3": 16,
+          "4": 21,
+          "5": 15,
+          "6": 21,
+          "7": 8,
+          "8": 11,
+          "9": 11,
+          "10": 29,
+          "11": 11,
+          "12": 1
+        },
+        "mean_boxes_cleared": 5.345,
+        "median_after_clear_fall_lag_steps": 18,
+        "median_front_contact_to_preclear_fall_steps": 30.5,
+        "boxes": [
+          {
+            "reached": 198,
+            "cleared": 187,
+            "falls_after_clear_before_next_reach": 6,
+            "falls_after_clear_within_60": 6,
+            "front_contact_before_clear": 32,
+            "falls_before_clear": 11,
+            "falls_before_clear_with_front_contact": 9,
+            "falls_before_clear_with_other_contact": 2
+          },
+          {
+            "reached": 181,
+            "cleared": 171,
+            "falls_after_clear_before_next_reach": 9,
+            "falls_after_clear_within_60": 9,
+            "front_contact_before_clear": 31,
+            "falls_before_clear": 10,
+            "falls_before_clear_with_other_contact": 4,
+            "falls_before_clear_with_front_contact": 6
+          },
+          {
+            "reached": 162,
+            "cleared": 144,
+            "front_contact_before_clear": 38,
+            "falls_before_clear": 17,
+            "falls_before_clear_with_front_contact": 12,
+            "falls_before_clear_with_other_contact": 5,
+            "falls_after_clear_before_next_reach": 4,
+            "falls_after_clear_within_60": 4
+          },
+          {
+            "reached": 141,
+            "cleared": 128,
+            "falls_before_clear": 13,
+            "falls_before_clear_with_other_contact": 6,
+            "front_contact_before_clear": 27,
+            "falls_after_clear_before_next_reach": 6,
+            "falls_after_clear_within_60": 6,
+            "falls_before_clear_without_contact": 1,
+            "falls_before_clear_with_front_contact": 6
+          },
+          {
+            "reached": 122,
+            "cleared": 107,
+            "front_contact_before_clear": 23,
+            "falls_before_clear": 15,
+            "falls_before_clear_with_front_contact": 8,
+            "falls_before_clear_with_other_contact": 7,
+            "falls_after_clear_before_next_reach": 2,
+            "falls_after_clear_within_60": 2
+          },
+          {
+            "reached": 105,
+            "cleared": 92,
+            "front_contact_before_clear": 29,
+            "falls_before_clear": 13,
+            "falls_before_clear_with_other_contact": 6,
+            "falls_before_clear_with_front_contact": 7,
+            "falls_after_clear_before_next_reach": 7,
+            "falls_after_clear_within_60": 6,
+            "cleared_without_overlap": 1
+          },
+          {
+            "reached": 85,
+            "cleared": 71,
+            "front_contact_before_clear": 21,
+            "falls_before_clear": 14,
+            "falls_before_clear_with_other_contact": 4,
+            "falls_before_clear_with_front_contact": 10,
+            "falls_after_clear_before_next_reach": 1,
+            "falls_after_clear_within_60": 1,
+            "cleared_without_overlap": 1
+          },
+          {
+            "reached": 70,
+            "cleared": 63,
+            "falls_before_clear": 7,
+            "falls_before_clear_with_other_contact": 3,
+            "front_contact_before_clear": 11,
+            "falls_after_clear_before_next_reach": 5,
+            "falls_after_clear_within_60": 5,
+            "falls_before_clear_with_front_contact": 4,
+            "cleared_without_overlap": 3
+          },
+          {
+            "reached": 58,
+            "cleared": 52,
+            "falls_after_clear_before_next_reach": 2,
+            "falls_after_clear_within_60": 2,
+            "front_contact_before_clear": 9,
+            "cleared_without_overlap": 7,
+            "falls_before_clear": 6,
+            "falls_before_clear_with_front_contact": 4,
+            "falls_before_clear_with_other_contact": 2
+          },
+          {
+            "reached": 48,
+            "front_contact_before_clear": 9,
+            "falls_before_clear": 4,
+            "falls_before_clear_with_front_contact": 4,
+            "cleared": 41,
+            "cleared_without_overlap": 6,
+            "falls_after_clear_before_next_reach": 2,
+            "falls_after_clear_within_60": 2
+          },
+          {
+            "reached": 27,
+            "cleared": 12,
+            "cleared_without_overlap": 2,
+            "falls_after_clear_before_next_reach": 1,
+            "falls_after_clear_within_60": 1,
+            "falls_before_clear": 1,
+            "falls_before_clear_with_other_contact": 1,
+            "front_contact_before_clear": 2
+          },
+          {
+            "reached": 1,
+            "cleared": 1,
+            "cleared_without_overlap": 1
+          },
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {}
+        ]
+      }
+    },
+    "23": {
+      "v18": {
+        "episodes": 200,
+        "falls": 196,
+        "fall_location_counts": {
+          "before_clearing_reached_box": 166,
+          "time_limit": 4,
+          "after_clear_before_next_reach": 30,
+          "after_clear_within_60": 29
+        },
+        "boxes_cleared_histogram": {
+          "0": 29,
+          "1": 59,
+          "2": 48,
+          "3": 18,
+          "4": 21,
+          "5": 13,
+          "6": 3,
+          "7": 4,
+          "8": 1,
+          "9": 2,
+          "10": 2
+        },
+        "mean_boxes_cleared": 2.25,
+        "median_after_clear_fall_lag_steps": 15.5,
+        "median_front_contact_to_preclear_fall_steps": 31.0,
+        "boxes": [
+          {
+            "reached": 200,
+            "cleared": 171,
+            "front_contact_before_clear": 33,
+            "falls_before_clear": 29,
+            "falls_before_clear_with_front_contact": 20,
+            "falls_after_clear_before_next_reach": 14,
+            "falls_after_clear_within_60": 13,
+            "falls_before_clear_with_other_contact": 9
+          },
+          {
+            "reached": 157,
+            "cleared": 112,
+            "falls_after_clear_before_next_reach": 6,
+            "falls_after_clear_within_60": 6,
+            "front_contact_before_clear": 41,
+            "falls_before_clear": 45,
+            "falls_before_clear_with_front_contact": 30,
+            "falls_before_clear_with_other_contact": 15
+          },
+          {
+            "reached": 106,
+            "cleared": 64,
+            "front_contact_before_clear": 34,
+            "falls_before_clear": 42,
+            "falls_before_clear_with_front_contact": 29,
+            "falls_before_clear_with_other_contact": 12,
+            "falls_after_clear_before_next_reach": 1,
+            "falls_after_clear_within_60": 1,
+            "falls_before_clear_without_contact": 1
+          },
+          {
+            "reached": 63,
+            "front_contact_before_clear": 15,
+            "falls_before_clear": 17,
+            "falls_before_clear_with_front_contact": 11,
+            "cleared": 46,
+            "falls_after_clear_before_next_reach": 5,
+            "falls_after_clear_within_60": 5,
+            "falls_before_clear_with_other_contact": 6
+          },
+          {
+            "reached": 41,
+            "cleared": 25,
+            "front_contact_before_clear": 16,
+            "falls_before_clear": 16,
+            "falls_before_clear_with_front_contact": 10,
+            "falls_before_clear_with_other_contact": 6,
+            "falls_after_clear_before_next_reach": 1,
+            "falls_after_clear_within_60": 1
+          },
+          {
+            "reached": 24,
+            "front_contact_before_clear": 9,
+            "falls_before_clear": 12,
+            "falls_before_clear_with_front_contact": 7,
+            "cleared": 12,
+            "falls_before_clear_with_other_contact": 4,
+            "falls_after_clear_before_next_reach": 2,
+            "falls_after_clear_within_60": 2,
+            "falls_before_clear_without_contact": 1
+          },
+          {
+            "reached": 10,
+            "cleared": 9,
+            "front_contact_before_clear": 1,
+            "falls_before_clear": 1,
+            "falls_before_clear_with_front_contact": 1
+          },
+          {
+            "reached": 9,
+            "cleared": 5,
+            "falls_before_clear": 4,
+            "falls_before_clear_with_other_contact": 2,
+            "front_contact_before_clear": 2,
+            "falls_before_clear_with_front_contact": 2
+          },
+          {
+            "reached": 5,
+            "front_contact_before_clear": 1,
+            "cleared": 4
+          },
+          {
+            "reached": 2,
+            "cleared": 2,
+            "falls_after_clear_before_next_reach": 1,
+            "falls_after_clear_within_60": 1
+          },
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {}
+        ]
+      },
+      "v20": {
+        "episodes": 200,
+        "falls": 197,
+        "fall_location_counts": {
+          "after_clear_before_next_reach": 29,
+          "after_clear_within_60": 27,
+          "before_clearing_reached_box": 166,
+          "before_first_reach": 2,
+          "time_limit": 3
+        },
+        "boxes_cleared_histogram": {
+          "0": 45,
+          "1": 57,
+          "2": 32,
+          "3": 28,
+          "4": 12,
+          "5": 8,
+          "6": 4,
+          "7": 5,
+          "8": 6,
+          "9": 3
+        },
+        "mean_boxes_cleared": 2.135,
+        "median_after_clear_fall_lag_steps": 24,
+        "median_front_contact_to_preclear_fall_steps": 31.0,
+        "boxes": [
+          {
+            "reached": 198,
+            "cleared": 155,
+            "falls_after_clear_before_next_reach": 10,
+            "falls_after_clear_within_60": 9,
+            "front_contact_before_clear": 37,
+            "falls_before_clear": 42,
+            "falls_before_clear_with_front_contact": 33,
+            "falls_before_clear_with_other_contact": 9
+          },
+          {
+            "reached": 146,
+            "cleared": 98,
+            "front_contact_before_clear": 43,
+            "falls_before_clear": 48,
+            "falls_before_clear_with_front_contact": 35,
+            "falls_before_clear_with_other_contact": 13,
+            "falls_after_clear_before_next_reach": 10,
+            "falls_after_clear_within_60": 9
+          },
+          {
+            "reached": 88,
+            "cleared": 66,
+            "front_contact_before_clear": 23,
+            "falls_before_clear": 22,
+            "falls_before_clear_with_front_contact": 17,
+            "falls_after_clear_before_next_reach": 2,
+            "falls_after_clear_within_60": 2,
+            "falls_before_clear_with_other_contact": 4,
+            "falls_before_clear_without_contact": 1
+          },
+          {
+            "reached": 64,
+            "cleared": 38,
+            "falls_after_clear_before_next_reach": 3,
+            "falls_after_clear_within_60": 3,
+            "falls_before_clear": 26,
+            "falls_before_clear_with_other_contact": 5,
+            "front_contact_before_clear": 26,
+            "falls_before_clear_with_front_contact": 21
+          },
+          {
+            "reached": 35,
+            "cleared": 26,
+            "falls_after_clear_before_next_reach": 1,
+            "falls_after_clear_within_60": 1,
+            "front_contact_before_clear": 13,
+            "falls_before_clear": 9,
+            "falls_before_clear_with_front_contact": 8,
+            "falls_before_clear_with_other_contact": 1
+          },
+          {
+            "reached": 25,
+            "cleared": 18,
+            "front_contact_before_clear": 8,
+            "falls_before_clear": 7,
+            "falls_before_clear_with_front_contact": 6,
+            "falls_before_clear_with_other_contact": 1
+          },
+          {
+            "reached": 18,
+            "cleared": 14,
+            "front_contact_before_clear": 5,
+            "falls_before_clear": 4,
+            "falls_before_clear_with_front_contact": 4,
+            "falls_after_clear_before_next_reach": 1,
+            "falls_after_clear_within_60": 1
+          },
+          {
+            "reached": 13,
+            "cleared": 9,
+            "falls_after_clear_before_next_reach": 2,
+            "falls_after_clear_within_60": 2,
+            "falls_before_clear": 4,
+            "falls_before_clear_with_other_contact": 3,
+            "front_contact_before_clear": 1,
+            "falls_before_clear_with_front_contact": 1
+          },
+          {
+            "reached": 7,
+            "front_contact_before_clear": 3,
+            "falls_before_clear": 4,
+            "falls_before_clear_with_front_contact": 3,
+            "falls_before_clear_with_other_contact": 1,
+            "cleared": 3
+          },
+          {
+            "reached": 3,
+            "front_contact_before_clear": 2
+          },
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {}
+        ]
+      }
+    },
+    "24": {
+      "v18": {
+        "episodes": 200,
+        "falls": 200,
+        "fall_location_counts": {
+          "after_clear_before_next_reach": 12,
+          "after_clear_within_60": 10,
+          "before_clearing_reached_box": 184,
+          "before_first_reach": 4
+        },
+        "boxes_cleared_histogram": {
+          "0": 137,
+          "1": 45,
+          "2": 13,
+          "3": 4,
+          "5": 1
+        },
+        "mean_boxes_cleared": 0.44,
+        "median_after_clear_fall_lag_steps": 18.0,
+        "median_front_contact_to_preclear_fall_steps": 36.5,
+        "boxes": [
+          {
+            "reached": 196,
+            "cleared": 63,
+            "falls_after_clear_before_next_reach": 9,
+            "falls_after_clear_within_60": 8,
+            "front_contact_before_clear": 117,
+            "falls_before_clear": 133,
+            "falls_before_clear_with_front_contact": 113,
+            "falls_before_clear_with_other_contact": 20
+          },
+          {
+            "reached": 54,
+            "front_contact_before_clear": 28,
+            "falls_before_clear": 36,
+            "falls_before_clear_with_front_contact": 27,
+            "cleared": 18,
+            "falls_after_clear_before_next_reach": 1,
+            "falls_after_clear_within_60": 1,
+            "falls_before_clear_with_other_contact": 9
+          },
+          {
+            "reached": 17,
+            "falls_before_clear": 12,
+            "falls_before_clear_with_other_contact": 3,
+            "cleared": 5,
+            "falls_after_clear_before_next_reach": 2,
+            "front_contact_before_clear": 9,
+            "falls_before_clear_with_front_contact": 9,
+            "falls_after_clear_within_60": 1
+          },
+          {
+            "reached": 3,
+            "cleared": 1,
+            "front_contact_before_clear": 2,
+            "falls_before_clear": 2,
+            "falls_before_clear_with_front_contact": 2
+          },
+          {
+            "reached": 1,
+            "cleared": 1
+          },
+          {
+            "reached": 1,
+            "front_contact_before_clear": 1,
+            "falls_before_clear": 1,
+            "falls_before_clear_with_front_contact": 1
+          },
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {}
+        ]
+      },
+      "v20": {
+        "episodes": 200,
+        "falls": 198,
+        "fall_location_counts": {
+          "before_clearing_reached_box": 167,
+          "after_clear_before_next_reach": 30,
+          "after_clear_within_60": 27,
+          "time_limit": 2,
+          "before_first_reach": 1
+        },
+        "boxes_cleared_histogram": {
+          "0": 43,
+          "1": 62,
+          "2": 41,
+          "3": 21,
+          "4": 13,
+          "5": 10,
+          "6": 3,
+          "7": 3,
+          "8": 1,
+          "9": 2,
+          "10": 1
+        },
+        "mean_boxes_cleared": 1.92,
+        "median_after_clear_fall_lag_steps": 17.5,
+        "median_front_contact_to_preclear_fall_steps": 32.0,
+        "boxes": [
+          {
+            "reached": 199,
+            "cleared": 157,
+            "front_contact_before_clear": 42,
+            "falls_before_clear": 41,
+            "falls_before_clear_with_front_contact": 34,
+            "falls_after_clear_before_next_reach": 13,
+            "falls_after_clear_within_60": 11,
+            "falls_before_clear_with_other_contact": 7
+          },
+          {
+            "reached": 145,
+            "front_contact_before_clear": 45,
+            "falls_before_clear": 50,
+            "falls_before_clear_with_front_contact": 38,
+            "cleared": 95,
+            "falls_before_clear_with_other_contact": 12,
+            "falls_after_clear_before_next_reach": 11,
+            "falls_after_clear_within_60": 10
+          },
+          {
+            "reached": 84,
+            "cleared": 54,
+            "front_contact_before_clear": 30,
+            "falls_before_clear": 30,
+            "falls_before_clear_with_front_contact": 26,
+            "falls_before_clear_with_other_contact": 3,
+            "falls_before_clear_without_contact": 1,
+            "falls_after_clear_before_next_reach": 3,
+            "falls_after_clear_within_60": 3
+          },
+          {
+            "reached": 51,
+            "cleared": 33,
+            "front_contact_before_clear": 16,
+            "falls_before_clear": 17,
+            "falls_before_clear_with_other_contact": 4,
+            "falls_before_clear_with_front_contact": 13,
+            "falls_after_clear_before_next_reach": 2,
+            "falls_after_clear_within_60": 2
+          },
+          {
+            "reached": 32,
+            "falls_before_clear": 12,
+            "falls_before_clear_with_other_contact": 6,
+            "front_contact_before_clear": 6,
+            "falls_before_clear_with_front_contact": 6,
+            "cleared": 20
+          },
+          {
+            "reached": 20,
+            "front_contact_before_clear": 10,
+            "falls_before_clear": 10,
+            "falls_before_clear_with_front_contact": 9,
+            "cleared": 10,
+            "falls_before_clear_with_other_contact": 1
+          },
+          {
+            "reached": 10,
+            "falls_before_clear": 3,
+            "falls_before_clear_with_other_contact": 1,
+            "cleared": 7,
+            "front_contact_before_clear": 3,
+            "falls_before_clear_with_front_contact": 2
+          },
+          {
+            "reached": 7,
+            "falls_before_clear": 3,
+            "falls_before_clear_with_other_contact": 1,
+            "front_contact_before_clear": 2,
+            "falls_before_clear_with_front_contact": 2,
+            "cleared": 4,
+            "cleared_without_overlap": 1,
+            "falls_after_clear_before_next_reach": 1,
+            "falls_after_clear_within_60": 1
+          },
+          {
+            "reached": 3,
+            "cleared": 3,
+            "cleared_without_overlap": 1,
+            "front_contact_before_clear": 1
+          },
+          {
+            "reached": 3,
+            "cleared": 1,
+            "cleared_without_overlap": 1,
+            "falls_before_clear": 1,
+            "falls_before_clear_with_other_contact": 1
+          },
+          {
+            "reached": 1
+          },
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {}
+        ]
+      }
+    },
+    "25": {
+      "v18": {
+        "episodes": 200,
+        "falls": 200,
+        "fall_location_counts": {
+          "after_clear_before_next_reach": 34,
+          "after_clear_within_60": 30,
+          "before_clearing_reached_box": 166
+        },
+        "boxes_cleared_histogram": {
+          "0": 74,
+          "1": 80,
+          "2": 31,
+          "3": 11,
+          "4": 3,
+          "5": 1
+        },
+        "mean_boxes_cleared": 0.96,
+        "median_after_clear_fall_lag_steps": 23.0,
+        "median_front_contact_to_preclear_fall_steps": 32,
+        "boxes": [
+          {
+            "reached": 200,
+            "cleared": 126,
+            "falls_after_clear_before_next_reach": 21,
+            "falls_after_clear_within_60": 20,
+            "falls_before_clear": 74,
+            "falls_before_clear_with_other_contact": 32,
+            "front_contact_before_clear": 51,
+            "falls_before_clear_with_front_contact": 42
+          },
+          {
+            "reached": 105,
+            "falls_before_clear": 59,
+            "falls_before_clear_with_other_contact": 20,
+            "front_contact_before_clear": 43,
+            "falls_before_clear_with_front_contact": 39,
+            "cleared": 46,
+            "falls_after_clear_before_next_reach": 7,
+            "falls_after_clear_within_60": 5
+          },
+          {
+            "reached": 39,
+            "cleared": 15,
+            "falls_after_clear_before_next_reach": 3,
+            "falls_after_clear_within_60": 3,
+            "front_contact_before_clear": 18,
+            "falls_before_clear": 24,
+            "falls_before_clear_with_front_contact": 16,
+            "falls_before_clear_with_other_contact": 8
+          },
+          {
+            "reached": 12,
+            "front_contact_before_clear": 3,
+            "falls_before_clear": 8,
+            "falls_before_clear_with_front_contact": 3,
+            "cleared": 4,
+            "falls_after_clear_before_next_reach": 3,
+            "falls_after_clear_within_60": 2,
+            "falls_before_clear_with_other_contact": 5
+          },
+          {
+            "reached": 1,
+            "cleared": 1
+          },
+          {
+            "reached": 1,
+            "front_contact_before_clear": 1,
+            "falls_before_clear": 1,
+            "falls_before_clear_with_front_contact": 1
+          },
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {}
+        ]
+      },
+      "v20": {
+        "episodes": 200,
+        "falls": 200,
+        "fall_location_counts": {
+          "before_clearing_reached_box": 166,
+          "after_clear_before_next_reach": 31,
+          "after_clear_within_60": 31,
+          "before_first_reach": 3
+        },
+        "boxes_cleared_histogram": {
+          "0": 69,
+          "1": 67,
+          "2": 33,
+          "3": 16,
+          "4": 7,
+          "5": 6,
+          "6": 1,
+          "7": 1
+        },
+        "mean_boxes_cleared": 1.26,
+        "median_after_clear_fall_lag_steps": 10,
+        "median_front_contact_to_preclear_fall_steps": 32.0,
+        "boxes": [
+          {
+            "reached": 197,
+            "cleared": 131,
+            "falls_before_clear": 66,
+            "falls_before_clear_with_other_contact": 17,
+            "falls_after_clear_before_next_reach": 12,
+            "falls_after_clear_within_60": 12,
+            "front_contact_before_clear": 53,
+            "falls_before_clear_with_front_contact": 49
+          },
+          {
+            "reached": 119,
+            "front_contact_before_clear": 46,
+            "falls_before_clear": 55,
+            "falls_before_clear_with_front_contact": 41,
+            "cleared": 64,
+            "falls_before_clear_with_other_contact": 14,
+            "falls_after_clear_before_next_reach": 11,
+            "falls_after_clear_within_60": 11
+          },
+          {
+            "reached": 53,
+            "cleared": 31,
+            "falls_before_clear": 22,
+            "falls_before_clear_with_other_contact": 8,
+            "front_contact_before_clear": 15,
+            "falls_before_clear_with_front_contact": 14,
+            "falls_after_clear_before_next_reach": 4,
+            "falls_after_clear_within_60": 4
+          },
+          {
+            "reached": 27,
+            "cleared": 15,
+            "front_contact_before_clear": 10,
+            "falls_before_clear": 12,
+            "falls_before_clear_with_front_contact": 9,
+            "falls_before_clear_with_other_contact": 3
+          },
+          {
+            "reached": 15,
+            "cleared": 8,
+            "front_contact_before_clear": 7,
+            "falls_before_clear": 7,
+            "falls_before_clear_with_front_contact": 7,
+            "falls_after_clear_before_next_reach": 3,
+            "falls_after_clear_within_60": 3
+          },
+          {
+            "reached": 5,
+            "cleared": 2,
+            "front_contact_before_clear": 3,
+            "falls_before_clear": 3,
+            "falls_before_clear_with_front_contact": 3
+          },
+          {
+            "reached": 2,
+            "cleared": 1,
+            "falls_after_clear_before_next_reach": 1,
+            "falls_after_clear_within_60": 1,
+            "front_contact_before_clear": 1,
+            "falls_before_clear": 1,
+            "falls_before_clear_with_front_contact": 1
+          },
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {}
+        ]
+      }
+    }
+  },
+  "conditional_clearance": {
+    "first": {
+      "v18": 0.6414904330312186,
+      "v20": 0.802020202020202,
+      "delta_points": 16.05297689889834
+    },
+    "boxes_2_to_4": {
+      "v18": 0.6280373831775701,
+      "v20": 0.7501542257865516,
+      "delta_points": 12.211684260898148
+    }
+  }
+}

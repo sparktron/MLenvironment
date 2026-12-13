@@ -5914,3 +5914,27 @@ seed for two policies. Three policies should take about 75–85 min per seed,
 with five seeds in parallel.
 
 The v20 priors stand as registered above.
+
+## 2026-12-13 — Matched v18 and v20 repeated 3 cm course replay
+
+**Observed.** Replayed 200 existing registered episodes per seed and
+policy, seeds 21–25. Every layout matched across policies and every
+episode reproduced its original steps, return, fall flag and displacement.
+v20 cleared a mean 2.72 boxes against v18's 1.58. At box 1, conditional
+clearance rose from 637/993 (64.1%) to 794/990 (80.2%). At boxes 2–4 it rose
+from 672/1,070 (62.8%) to 1,216/1,621 (75.0%). v18's largest pre-clearance
+fall count was box 1 (356). v20's was box 2 (200, compared with 194 at box
+1). Front-face foot contact preceded 601 of v20's 778 pre-clearance falls.
+Another 155 v20 episodes fell between boxes. Seed 23 cleared slightly fewer
+boxes on average with v20 (2.25 → 2.13).
+
+**Interpretation.** The conditional clearance gain was largest at box 1
+under the registered comparison, with gains continuing through boxes 2–4.
+v20 consequently reached more later obstacles. Falls before clearing the
+next box remain more common than falls in the gaps. The later risk sets
+differ by policy, and a contact before a fall does not identify its cause.
+Use per-box entry and clearance alongside whole-course survival when
+scoring the next arm. v18 remains the adopted walker.
+
+The [experiment record](experiments/v20_repeated_course_replay_2026-12-13/README.md)
+contains all five seed reports, the per-box summary, and launch provenance.
