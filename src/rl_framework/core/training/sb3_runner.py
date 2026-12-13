@@ -278,10 +278,29 @@ def build_train_vec_env(cfg, paths, render_env_index, spec):
     env_cfg = cfg["environment"]
     train_cfg = cfg["training"]
     num_envs = int(train_cfg.get("num_envs", 1))
+    worker_configs = [env_cfg] * max(num_envs, 1)
+    counts = train_cfg.get("terrain_worker_counts")
+    if counts is not None:
+        terrains = env_cfg.get("terrain", {}).get("mix", [])
+        if (
+            not isinstance(counts, list)
+            or len(counts) != len(terrains)
+            or any(type(count) is not int or count < 1 for count in counts)
+            or sum(counts) != num_envs
+        ):
+            raise ValueError(
+                "training.terrain_worker_counts requires one positive integer "
+                "per terrain mix entry, summing to training.num_envs"
+            )
+        worker_configs = [
+            {**env_cfg, "terrain": {k: v for k, v in terrain.items() if k != "weight"}}
+            for terrain, count in zip(terrains, counts, strict=True)
+            for _ in range(count)
+        ]
     env_fns = [
-        _build_single_env(env_cfg, monitor_dir=paths.logs_dir, rank=i,
+        _build_single_env(worker_cfg, monitor_dir=paths.logs_dir, rank=i,
                           render_env_index=render_env_index)
-        for i in range(max(num_envs, 1))
+        for i, worker_cfg in enumerate(worker_configs)
     ]
     return _make_subproc_vec_env(env_fns, train_cfg) if num_envs > 1 else DummyVecEnv(env_fns)
 

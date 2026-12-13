@@ -5938,3 +5938,68 @@ scoring the next arm. v18 remains the adopted walker.
 
 The [experiment record](experiments/v20_repeated_course_replay_2026-12-13/README.md)
 contains all five seed reports, the per-box summary, and launch provenance.
+
+## 2026-12-13 — v21 matched 3 cm continuation with a frozen v18 teacher (pre-registration)
+
+**Hypothesis.** Matching frozen v18's actions on push rollouts reduces
+180 N push falls compared with an otherwise identical obstacle
+continuation and preserves v18's push recovery. The repeated 3 cm course
+is the obstacle objective. The prior replay found v20's largest
+pre-clearance fall count at box 2 and gains continuing through boxes 2–4.
+
+**Matched arms.** Both start from the same seed-matched v18 final model
+and normalizer, seeds 21–25. Each adds 5M requested steps on CPU with 24
+fixed workers: ranks 0–11 on the v18 180 N push schedule, 12–17 on v18
+uneven terrain, and 18–23 on randomized-spacing repeated 3 cm boxes.
+The budget rounds to a whole PPO rollout, so the design expects
+2,500,608 push transitions per arm per seed. Both arms use v18's gait,
+swing perturbation, reward, and PPO settings. Falls can change the
+number of scheduled pulses actually encountered. Log pulse counts as
+well as the exact transition counts.
+
+The control uses ordinary PPO. The teacher arm takes four auxiliary Adam
+steps (learning rate 0.0003, gradient norm cap 0.5) on each completed
+rollout after PPO. The objective is mean `KL(v18 || candidate)` over
+the Gaussian action distributions on push-worker observations, summed
+across action dimensions. The teacher has frozen weights and its own
+source normalizer. The candidate uses its current normalization.
+Teacher updates apply neither to obstacle nor to uneven observations.
+
+```bash
+source .venv/bin/activate
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python scripts/walker_train_obstacle_teacher.py --seed 21 --arm control
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python scripts/walker_train_obstacle_teacher.py --seed 21 --arm teacher
+```
+
+Repeat sequentially for seeds 22–25. The config is
+`walker_reward_v21_obstacle_matched`. The runner appends the arm name to
+each output directory.
+
+**Evaluation and decisions.** Freeze the evaluator and scorer before
+running any policy on the fresh block `9_000_000 + 1000 * seed + index`.
+Use 200 stochastic episodes per policy, seed, and condition, paired
+against both the control arm and frozen v18. Use the randomized-spacing
+repeated 3 cm course as the primary obstacle condition. The 3 cm height
+is in training, so the test holds out course layouts. Report the number
+of boxes cleared, clearance conditional on reaching each box, and falls
+before crossing and between boxes.
+
+- **Teacher effect.** Compare teacher minus control on 180 N falls.
+  The hypothesis holds if the 95% paired interval is entirely below zero
+  and v20-style push retention passes against v18 for all three push
+  conditions. It is refuted if the interval is entirely at or above zero
+  or any push-retention check fails. Otherwise it is inconclusive.
+- **Obstacle gain.** A candidate passes if its repeated 3 cm fall
+  interval lies entirely below v18's in at least 3/5 seeds.
+- **Retention and adoption.** For each push condition, uneven, and
+  forced lift (0.4), retain v20's +5 point upper bound and its rule
+  against clear per-seed regression versus v18. Keep v20's flat rule
+  for falls and displacement. Require obstacle gain and all retention
+  checks for adoption. A teacher effect alone does not qualify.
+- **Intervals.** Use 2,000 paired bootstrap draws within training seed
+  with RNG seed 0 and the registered 95% Wilson seed comparisons.
+
+**Smoke test.** Each seed-21 arm completed two 24-worker rollouts from
+v18 in a scratch directory. Both supplied 6,144 push transitions.
+The control encountered 46 scheduled pulses and the teacher arm 45.
+The teacher update logged finite KL. No checkpoint was evaluated.
