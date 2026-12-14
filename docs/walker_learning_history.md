@@ -6003,3 +6003,34 @@ before crossing and between boxes.
 v18 in a scratch directory. Both supplied 6,144 push transitions.
 The control encountered 46 scheduled pulses and the teacher arm 45.
 The teacher update logged finite KL. No checkpoint was evaluated.
+
+## 2026-12-14 — v21 matched obstacle continuation result
+
+**Observed.** All ten training runs finished and supplied exactly
+2,500,608 push transitions per seed and arm. The control encountered
+93,297 push pulses and the teacher 93,433. The evaluator and scorer were
+frozen at `ccba9d0`. Scoring verified the 15 checkpoint and normalizer
+hash pairs, 200 fresh matched episodes per condition and seed, and equal
+repeated-course layouts across the three policies.
+
+**Teacher effect holds.** On 180 N pushes, the teacher had 50 falls and the
+matched control 220 out of 1,000. Their paired difference was −17.0
+percentage points (95% CI −20.0 to −14.1). The teacher passed all three
+push retention checks against v18, as well as flat, uneven and forced
+lift. The control failed the three push checks, uneven and forced lift.
+
+**Obstacle gate fails for both arms.** Repeated 3 cm falls for
+v18/control/teacher were 970/936/954 out of 1,000. Against v18, the
+teacher's pooled change was −1.6 points (95% CI −3.2 to −0.1). The
+teacher won 0/5 seeds and the control 1/5 against the 3/5 requirement.
+Mean boxes cleared were 1.58/2.66/1.89. Neither arm is adopted. v18
+remains the walker baseline.
+
+**Interpretation.** The matched comparison supports using the auxiliary
+teacher update to preserve push recovery. The control made more progress
+on the obstacle course, and the teacher's gains were too small to pass
+the course gate. The result motivates testing the balance between these
+objectives in a separately registered arm.
+
+The [experiment record](experiments/v21_obstacle_matched_2026-12-13/README.md)
+includes the full summary, raw data and scorer output.
