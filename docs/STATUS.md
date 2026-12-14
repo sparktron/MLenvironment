@@ -163,12 +163,11 @@ v18 remains adopted. The matched course replay found gains at box 1
 Box 2 accounted for v20's largest number of falls before clearing a box.
 Evidence is in `docs/experiments/v20_repeated_course_replay_2026-12-13/`.
 
-**v21 matched obstacle training launched.** Both arms resume v18 on five
-seeds, with 12 push, six uneven, and six repeated 3 cm workers each. The
-teacher arm additionally matches frozen v18's action distributions on
-push rollouts. The registered comparison tests push retention and repeated
-course traversal on fresh layouts. Launch provenance is in
-`docs/experiments/v21_obstacle_matched_2026-12-13/training_launch.txt`.
+**v21 evaluated.** Action matching preserved v18's push recovery and cut
+180 N push falls by 17.0 points versus the matched control. The teacher
+passed all retention checks. It won 0/5 seeds on repeated 3 cm course
+falls and the control won 1/5, below the 3/5 requirement. v18 remains
+adopted. Evidence is in `docs/experiments/v21_obstacle_matched_2026-12-13/`.
 
 Research decisions the 2026-11-14 review raised and left to the owner: whether
 lateral push recovery is in scope (the robot has no hip roll; v14 assumes yes

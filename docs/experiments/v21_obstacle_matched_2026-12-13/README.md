@@ -42,3 +42,41 @@ python scripts/walker_v21_evaluation.py --seed 21 --policy v18 --out "$out/seed_
 # Repeat for policies control and teacher and seeds 21–25.
 python scripts/walker_v21_score.py --dir "$out"
 ```
+
+## Results
+
+All 15 evaluation files completed on the frozen evaluator (`ccba9d0`).
+The scorer reproduced `scores.json` from the raw files, verifying the
+checkpoint hashes, paired episode seeds and matching course layouts.
+Each column below has 1,000 episodes per condition.
+
+| Condition | v18 falls | Control falls | Teacher falls | Teacher minus v18, percentage points (95% CI) |
+|---|---:|---:|---:|---:|
+| 180 N push | 62 | 220 | 50 | −1.2 [−3.3, +0.9] |
+| Strong push | 322 | 490 | 300 | −2.2 [−6.0, +1.4] |
+| Faster push schedule | 106 | 258 | 91 | −1.5 [−4.0, +0.9] |
+| Flat | 16 | 67 | 15 | −0.1 [−1.1, +0.9] |
+| Uneven | 61 | 182 | 53 | −0.8 [−2.8, +1.2] |
+| Forced lift | 102 | 210 | 84 | −1.8 [−4.0, +0.4] |
+| Repeated 3 cm course | 970 | 936 | 954 | −1.6 [−3.2, −0.1] |
+
+**Teacher effect holds.** The teacher reduced 180 N falls by 17.0
+percentage points versus the control (95% CI −20.0 to −14.1). It passed
+all push retention checks against v18, with no seed clearly regressing.
+It also passed flat, uneven and forced-lift retention.
+
+**Neither arm meets the obstacle adoption gate.** The teacher met the
+per-seed course criterion in 0/5 seeds and the control in 1/5. Each needed
+3/5. Mean boxes cleared were 1.58 for v18, 2.66 for control and 1.89
+for teacher. Mean course displacement was 3.35 m, 4.60 m and 3.70 m,
+respectively. v18 remains the adopted walker.
+
+### Interpretation
+
+Action matching preserved push recovery at this training budget. The
+teacher learned some course progress while retaining v18's other skills.
+It cleared fewer boxes than the matched control, which is consistent with
+a trade-off between retention and obstacle learning at the tested matching
+strength. This test estimates the effect of the auxiliary update regimen
+as a package. It does not isolate matching strength or establish how a
+different schedule would perform.
