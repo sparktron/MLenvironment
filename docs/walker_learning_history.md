@@ -6087,3 +6087,112 @@ boundary: it equalled v19's.
 **Decision.** v18 stays adopted. The follow-ups already on record are the
 2026-12-13 repeated-course replay, which located v20's failures, and v21, a
 push teacher with a matched control.
+
+## 2026-12-14 — v22 push teacher with obstacles at a third of workers (pre-registration)
+
+**Disclosure.** The requested arm was "v21's push teacher with v20's
+push-protected mix". v21's teacher arm already trained on that mix: push,
+uneven and obstacles at 2 : 1 : 1 with the same 180 N schedule. It differed
+from v20 only in box height (3 cm against 2.5 cm) and fixed worker
+assignment. It failed the repeated 3 cm course gate in 0/5 seeds. No arm
+with obstacles at a quarter of training passed that gate (v20 1/5, v21
+control 1/5, v21 teacher 0/5). v19, with obstacles at a third, passed 3/5 but
+failed push and forced-lift retention. The owner therefore chose this
+design, which raises obstacle exposure to a third and relies on the teacher
+rather than exposure share to protect push recovery. All v18, v19, v20 and
+v21 results above are known. This design is chosen after seeing them.
+
+**Hypothesis.** With v21's frozen v18 push teacher protecting push
+recovery, obstacle exposure can return to v19's third of training. The
+teacher arm then passes the repeated 3 cm course gate against v18 while
+keeping every retention check v21's teacher passed.
+
+**Matched arms.** Config `walker_reward_v22_teacher_obstacle_third`, a copy
+of `walker_reward_v21_obstacle_matched` except the name and
+`terrain_worker_counts: [8, 8, 8]`. Ranks 0–7 run v18's 180 N push schedule,
+ranks 8–15 run 2.5 cm uneven terrain, and ranks 16–23 run randomized-spacing
+repeated 3 cm boxes. Each arm starts from the seed-matched v18 final model
+and normalizer for seeds 21–25 and adds 5M requested steps (5,001,216
+actual). Each arm and seed is expected to supply 1,667,072 push transitions.
+The control uses ordinary PPO. The teacher arm uses v21's `PushTeacher`
+callback unchanged: four Adam steps per completed rollout, learning rate
+0.0003, gradient norm cap 0.5, mean summed `KL(v18 || candidate)` on
+push-worker observations only. Gait, swing perturbation, reward, physics,
+observation and PPO settings are v21's.
+
+```bash
+source .venv/bin/activate
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONUNBUFFERED=1 python scripts/walker_train_v22.py --seed 21 --arm control
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONUNBUFFERED=1 python scripts/walker_train_v22.py --seed 21 --arm teacher
+```
+
+Repeat sequentially for seeds 22–25. `scripts/walker_train_v22.py` differs
+from the v21 launcher only in its config. The v21 launcher is left unchanged
+because the frozen v21 evaluator imports its config constant.
+
+**Confounds, stated in advance.** The arm changes two things at once
+compared with v21's teacher. Obstacle exposure rises from 1/4 to 1/3, and
+push exposure falls from 1/2 to 1/3, so each teacher update sees two thirds
+as many push observations. Uneven exposure also rises from 1/4 to 1/3. The
+control-versus-teacher contrast isolates the teacher within v22. The
+v22-teacher-versus-v21-teacher contrast is reported only and measures the
+mix change as a package.
+
+**Evaluation.** Freeze the evaluator and scorer, and commit them, before
+the first v22 training run starts. Run v18, the v22 control, the v22
+teacher and the v21 teacher on the fresh block
+`10_000_000 + 1000 * seed + index`. Use 200 stochastic episodes per
+policy, seed and condition. Conditions and protocol are v21's: flat,
+uneven, push_180, push_strong, push_timing, the randomized-spacing repeated
+3 cm course with per-box trace, and forced lift at dose 0.4. Training
+perturbations are disabled. The scorer verifies checkpoint and normalizer
+hashes, episode seeds and counts, and identical course layouts across all
+four policies.
+
+**Decision rules.** These are v21's rules, with v22's teacher arm as the
+candidate:
+
+- **Primary: obstacle gate.** The teacher arm passes a seed when its 95%
+  Wilson interval for repeated 3 cm course falls lies entirely below v18's.
+  The hypothesis holds at 3–5 seeds, is refuted at 0–1 and is inconclusive
+  at 2.
+- **Retention against v18.** For push_180, push_strong, push_timing,
+  uneven and forced lift 0.4, the upper end of the 95% interval for the
+  pooled paired fall difference (teacher − v18) must be at most +5 points.
+  No seed's teacher fall interval may lie entirely above v18's. For flat,
+  at least 4/5 seeds must have falls within +10 points of v18 and
+  displacement at least 90% of v18's, both in the same seed. Use 2,000
+  paired bootstrap draws within training seed, RNG seed 0.
+- **Adoption.** Adopt the v22 teacher only if the obstacle gate and every
+  retention check pass. The control is a matched comparison and is not an
+  adoption candidate. If it would pass every gate, report that and register
+  a separate adoption decision.
+
+**Reported, not scored.**
+
+- Teacher − control on 180 N falls and on repeated 3 cm course falls. This
+  gives the teacher's push benefit and its obstacle cost at this mix.
+- v22 teacher − v21 teacher on course falls, mean boxes cleared and every
+  retention condition. This gives the mix change under the teacher.
+- Per-box reach and conditional clearance, falls before crossing and
+  between boxes, and course displacement for all four policies.
+- Push transitions, push pulses and final teacher KL for each run.
+
+**Smoke test.** Each seed-21 arm completed two 24-worker rollouts from v18
+in a scratch directory. Every worker kept its assigned terrain, as checked
+by the callback on each step. Both arms supplied 4,096 push transitions.
+The control encountered 30 scheduled pulses and the teacher 31. The
+teacher update logged a finite KL of 0.0148. No checkpoint was evaluated.
+
+**Priors, stated before any v22 checkpoint exists:**
+
+| Prediction | Prior |
+|---|---|
+| Obstacle gate holds (≥3/5 seeds) | ~25%. v19 passed at this exposure without a teacher, but v21's teacher cut mean boxes cleared from 2.66 to 1.89 |
+| Obstacle gate refuted (0–1/5) | ~50% |
+| All three push retention checks pass | ~60%. The teacher passed all three in v21 with 1.5× more push data |
+| Uneven, forced lift and flat retention all pass | ~65% |
+| v22 teacher adopted | ~12% |
+| Teacher − control 180 N falls interval entirely below 0 (reported) | ~85% |
+| Control passes the obstacle gate (reported) | ~40% |
+| v22 teacher clears more mean boxes than v21 teacher on the same episodes (reported) | ~65% |
