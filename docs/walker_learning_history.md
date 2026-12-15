@@ -6196,3 +6196,40 @@ teacher update logged a finite KL of 0.0148. No checkpoint was evaluated.
 | Teacher − control 180 N falls interval entirely below 0 (reported) | ~85% |
 | Control passes the obstacle gate (reported) | ~40% |
 | v22 teacher clears more mean boxes than v21 teacher on the same episodes (reported) | ~65% |
+
+### 2026-12-14 — v22: evaluator and scorer frozen (addendum)
+
+Frozen at 53d853d, before any v22 training run started.
+
+- `scripts/walker_v22_evaluation.py` is v21's evaluator with the policy set
+  and episode block changed. It evaluates v18, the v22 control, the v22
+  teacher and the v21 teacher on episodes `10_000_000 + 1000 * seed` onward,
+  200 per condition, under the same seven conditions. The v21 module is
+  unchanged.
+- `scripts/walker_v22_score.py` applies the registered rules. It
+  pins the v18 and v21-teacher hashes for every seed to v21's committed
+  `checkpoints.json`, whose own sha256 is fixed in the scorer. It rejects a
+  manifest where two policies share a checkpoint. It also rejects records
+  whose provenance, episode seeds or course box layouts disagree. The control
+  is judged under the same rules but is reported only
+  (`control_would_pass_all`).
+
+After training, from the repository root:
+
+```
+PYTHONPATH=scripts python scripts/walker_v22_evaluation.py \
+  --manifest docs/experiments/v22_teacher_obstacle_third/checkpoints.json
+PYTHONPATH=scripts python scripts/walker_v22_evaluation.py \
+  --seed <21-25> --policy <v18|control|teacher|v21_teacher> \
+  --out docs/experiments/v22_teacher_obstacle_third/seed_<seed>_<policy>.json.gz
+PYTHONPATH=scripts python scripts/walker_v22_score.py \
+  --dir docs/experiments/v22_teacher_obstacle_third
+```
+
+**Smoke test, off the registered block.** I ran seed 21 for 2 episodes at
+base + 500 on all four policies. Control and teacher used the scratch smoke
+checkpoints. All seven conditions completed. All four policies drew identical
+course layouts, and the v21-teacher checkpoint prefix c4fb709e matched the
+pin. The scorer accepted the records. Its 15 synthetic tests cover the
+verdict thresholds, adoption, blocking by a clearly regressed seed, the flat
+displacement rule, and rejection of a tampered manifest.
