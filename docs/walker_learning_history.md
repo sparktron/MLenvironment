@@ -6034,3 +6034,56 @@ objectives in a separately registered arm.
 
 The [experiment record](experiments/v21_obstacle_matched_2026-12-13/README.md)
 includes the full summary, raw data and scorer output.
+
+## 2026-12-14 — v20 obstacle continuation: registered result (recorded late)
+
+**Disclosure.** v20 was trained on 2026-12-10 (`921bc34`). It was evaluated
+and scored on 2026-12-13 with the evaluator and scorer frozen at `39f2a18`.
+The scoring output was not committed at the time, and the registered result
+was never entered here. The later entries (the v18/v20 repeated-course replay
+and v21) were registered and run after this scoring. They cite its outcome.
+This entry records the result as scored. The frozen scorer was re-run before
+committing. It passed every provenance check and reproduced `scores.json`
+byte for byte. Nothing was re-scored or re-analysed.
+
+**Primary holds (4/5 seed wins). v20 is not adopted.** The full tables are
+in `docs/experiments/v20_obstacle_push_protected_2026-12-06/README.md`.
+
+| Rule | Result |
+|---|---|
+| Primary (single 3 cm box, success = cross + 60 steps) | wins in seeds 21, 22, 24, 25 → **holds** |
+| Repeated 3 cm course | 1/5 (seed 21) → **fails** |
+| Flat retention | 5/5 → passes |
+| push_180 / push_strong / push_timing | +4.3 [+1.7, +6.8] / +3.6 [−0.4, +7.6] / +2.4 [−0.6, +5.3] points; seed 25 clearly worse in all three → **all fail** |
+| Uneven 2.5 cm | +1.4 [−0.9, +3.7]; seeds 22 and 25 clearly worse → **fails** |
+| Forced lift 0.4 | −1.1 [−3.7, +1.3] → passes |
+
+Pairing: two replays were unmatched under the proximity check (seed 21 v19,
+seed 25 v20). The verdict is identical under the observed, all-fail and
+all-succeed treatments.
+
+**What held.** Halving obstacle exposure relative to v19 did not cost box
+passage. Pooled single-box success was 729/1,000 for both v20 and v19,
+against 523/1,000 for v18. The v20 − v19 difference was 0.0 [−3.6, +3.6]
+points. Restoring push to half of episodes recovered part of v19's push
+regression: push_strong −5.0 [−9.2, −1.1] and push_timing −5.1 [−8.5, −2.0]
+points against v19. Unlike v19, v20 passed forced-lift retention. It also
+fell less than v18 on the reverse pulse (−9.3 points).
+
+**What was refuted.** The assumption that protecting push exposure would
+keep push and uneven retention within +5 points of v18. Pooled push
+intervals still crossed +5. Seed 25 regressed clearly in every push
+condition (for example, push_strong falls rose from 20 to 82) and on uneven
+terrain. Seed 22 also regressed on uneven. The repeated 3 cm course did not
+separate from v18 in 4 of 5 seeds. Pooled 3 cm course falls dropped by only
+3.1 points, and most episodes still fell.
+
+**Priors.** Of the nine stated priors, primary-holds (~35%), flat retention
+(~85%) and lift retention (~45%) came true. Primary refuted (~20%), repeated
+course (~45%), all push conditions (~50%), uneven (~70%) and adoption (~15%)
+did not. Pooled v20 success fell between v18's and v19's (~60%) only at the
+boundary: it equalled v19's.
+
+**Decision.** v18 stays adopted. The follow-ups already on record are the
+2026-12-13 repeated-course replay, which located v20's failures, and v21, a
+push teacher with a matched control.
