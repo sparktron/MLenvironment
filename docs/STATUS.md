@@ -174,7 +174,9 @@ adopted. Evidence is in `docs/experiments/v21_obstacle_matched_2026-12-13/`.
 **Next walker experiment: v22, pre-registered.** v21's push teacher with
 obstacle exposure raised to a third of workers (8/8/8), aimed at the repeated
 3 cm course gate that every quarter-exposure arm failed. The evaluator and
-scorer are frozen at 53d853d; training has not started (ledger, 2026-12-14).
+scorer are frozen at 53d853d. Training launched 2026-12-15 (both arms, seeds
+21–25, sequential); provenance in
+`docs/experiments/v22_teacher_obstacle_third/training_launch.txt`.
 
 Research decisions the 2026-11-14 review raised and left to the owner: whether
 lateral push recovery is in scope (the robot has no hip roll; v14 assumes yes
