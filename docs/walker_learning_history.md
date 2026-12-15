@@ -6233,3 +6233,64 @@ course layouts, and the v21-teacher checkpoint prefix c4fb709e matched the
 pin. The scorer accepted the records. Its 15 synthetic tests cover the
 verdict thresholds, adoption, blocking by a clearly regressed seed, the flat
 displacement rule, and rejection of a tampered manifest.
+
+## 2026-12-15 — v22 push teacher with obstacles at a third of workers: result
+
+**Verdict: refuted. The v22 teacher is not adopted and v18 remains adopted.**
+The registered primary gate needed repeated 3 cm course falls to be below
+v18's (Wilson CI entirely below) in at least 3/5 seeds. The teacher won 0/5.
+The scorer's `primary.verdict` is `refuted` and `adopt_v22_teacher` is
+`false`.
+
+**Provenance.** Training ran 2026-12-15 from 14:40:59 to 19:26:59 UTC, with
+both arms and seeds 21–25 run sequentially. Every run ended at 35,008,512
+total timesteps with exactly the registered 1,667,072 push transitions. Push
+pulses were 12,420–12,478 per run, so both arms got about the same exposure.
+The manifest is `docs/experiments/v22_teacher_obstacle_third/checkpoints.json`.
+Its v18 and v21-teacher entries match the pinned v21 manifest (sha256
+`9d62818…381a`), and no checkpoint is shared between policies. The 20 frozen
+evaluations (block `10_000_000 + 1000 * seed`, 200 episodes per condition)
+all exited 0. Scores are in `scores.json` in the same directory.
+
+**Teacher arm vs v18.** Pooled paired differences in fall-rate points
+(negative means fewer falls than v18; 95% CI):
+
+| Condition | Teacher − v18 | Control − v18 |
+|---|---|---|
+| flat | −0.6 [−1.6, +0.3] | +3.1 [+1.6, +4.6] |
+| uneven | −2.1 [−4.2, −0.1] | +1.4 [−1.0, +3.9] |
+| push_180 | +0.6 [−1.4, +2.7] | +11.3 [+8.6, +14.3] |
+| push_strong | −0.3 [−4.3, +3.4] | +16.8 [+12.7, +20.8] |
+| push_timing | −1.0 [−3.3, +1.4] | +12.2 [+9.3, +15.4] |
+| obstacles_3cm | −0.6 [−2.3, +1.2] | −8.9 [−10.9, −6.9] |
+| forced_lift | −2.5 [−4.9, −0.1] | +6.3 [+3.3, +9.2] |
+
+The teacher passed every retention check, including flat at 5/5 seeds, but
+its course fall rate was indistinguishable from v18's. Seeds 21, 24 and 25
+fell in 200/200 course episodes, as v18 did. Mean boxes cleared (pooled over
+1,000 episodes): v18 1.59, teacher 2.01, v21 teacher 1.89, control 3.53.
+
+**Teacher arm vs v21 teacher (reported).** Every pooled difference is within
+±1.5 points and every CI contains 0. Raising obstacle workers from 6 to 8
+under the teacher changed nothing measurable.
+
+**Control (reported only).** The control won the course gate in seeds 21 and
+22 (inconclusive at 2/5). It is the only arm with a large course effect:
+−8.9 points pooled, and 4.4 and 7.4 mean boxes cleared in those two seeds
+against v18's 0.7 and 3.9. But it failed push_180, push_strong, push_timing,
+uneven and forced_lift retention, with clearly regressed seeds in each. This
+is the same trade-off v19–v21 showed.
+
+**Teacher KL.** `experiment/push_teacher_kl` (TensorBoard) rose from about
+0.01–0.02 at the start of each teacher run to 0.21–0.28 at the end. The
+policy did move away from v18 on push states, but not in a way that changed
+course behaviour.
+
+**Interpretation.** Within the 5M-step budget, the push teacher holds the
+policy near v18 everywhere, including on the course. Without the teacher,
+obstacle learning happens but costs push robustness. A third of workers on
+obstacles was not enough to change this. The question for any successor is
+how to get the control's obstacle gain without its push loss: for example,
+applying the teacher only on push states, or a later curriculum stage. Simply
+adding more obstacle exposure under the current teacher is not it. Evidence
+is in `docs/experiments/v22_teacher_obstacle_third/`.

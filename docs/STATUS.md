@@ -171,12 +171,13 @@ passed all retention checks. It won 0/5 seeds on repeated 3 cm course
 falls and the control won 1/5, below the 3/5 requirement. v18 remains
 adopted. Evidence is in `docs/experiments/v21_obstacle_matched_2026-12-13/`.
 
-**Next walker experiment: v22, pre-registered.** v21's push teacher with
-obstacle exposure raised to a third of workers (8/8/8), aimed at the repeated
-3 cm course gate that every quarter-exposure arm failed. The evaluator and
-scorer are frozen at 53d853d. Training launched 2026-12-15 (both arms, seeds
-21–25, sequential); provenance in
-`docs/experiments/v22_teacher_obstacle_third/training_launch.txt`.
+**v22 push teacher with obstacles at a third of workers: refuted (2026-12-15).**
+The teacher arm passed every retention check but won 0/5 seeds on repeated
+3 cm course falls (pooled −0.6 points vs v18, CI [−2.3, +1.2]). It was
+indistinguishable from the v21 teacher. The control cut course falls by 8.9
+points (2/5 seed wins) but regressed on every push condition. v18 remains
+adopted. Evidence is in `docs/experiments/v22_teacher_obstacle_third/`. No
+successor is pre-registered.
 
 Research decisions the 2026-11-14 review raised and left to the owner: whether
 lateral push recovery is in scope (the robot has no hip roll; v14 assumes yes
