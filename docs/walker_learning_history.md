@@ -6294,3 +6294,17 @@ how to get the control's obstacle gain without its push loss: for example,
 applying the teacher only on push states, or a later curriculum stage. Simply
 adding more obstacle exposure under the current teacher is not it. Evidence
 is in `docs/experiments/v22_teacher_obstacle_third/`.
+
+## 2026-12-15 — v22 result: correction to the interpretation
+
+The v22 result entry above suggested "applying the teacher only on push states"
+as a successor. That is already the v22 design. `PushTeacher._match_actions`
+in `scripts/walker_train_obstacle_teacher.py` collects observations from the
+push workers only (`[: push_workers]`) and matches them to v18 after each
+rollout. The KL reported there is also measured on push-worker states only.
+The corrected reading: a teacher constraint restricted to push states still
+left course behaviour at v18's level. The suppression of obstacle learning
+therefore does not come from the teacher acting on obstacle states. Untested
+candidates are interference through the shared network from the teacher's
+separate Adam steps, and the teacher's strength (learning rate and updates per
+rollout). The verdict (refuted, v18 stays adopted) is unchanged.
