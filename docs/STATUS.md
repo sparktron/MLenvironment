@@ -161,7 +161,9 @@ repeated-course gate and retention on pushes and uneven ground failed.
 v18 remains adopted. The matched course replay found gains at box 1
 (64.1% → 80.2% conditional clearance) and across boxes 2–4 (62.8% → 75.0%).
 Box 2 accounted for v20's largest number of falls before clearing a box.
-Evidence is in `docs/experiments/v20_repeated_course_replay_2026-12-13/`.
+The registered scoring is in
+`docs/experiments/v20_obstacle_push_protected_2026-12-06/`. The replay evidence is in
+`docs/experiments/v20_repeated_course_replay_2026-12-13/`.
 
 **v21 evaluated.** Action matching preserved v18's push recovery and cut
 180 N push falls by 17.0 points versus the matched control. The teacher
