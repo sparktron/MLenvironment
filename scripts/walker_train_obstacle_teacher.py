@@ -27,8 +27,17 @@ TEACHER_UPDATES_PER_ROLLOUT = 4
 class PushTeacher(BaseCallback):
     """Check exposure in both arms and apply teacher updates between rollouts."""
 
-    def __init__(self, source: Path, counts: list[int], use_teacher: bool):
+    def __init__(
+        self,
+        source: Path,
+        counts: list[int],
+        use_teacher: bool,
+        updates_per_rollout: int = TEACHER_UPDATES_PER_ROLLOUT,
+    ):
         super().__init__()
+        if updates_per_rollout < 1:
+            raise ValueError("updates_per_rollout must be at least 1")
+        self.updates_per_rollout = updates_per_rollout
         self.terrains = (
             ["push_recovery"] * counts[0]
             + ["uneven"] * counts[1]
@@ -105,7 +114,7 @@ class PushTeacher(BaseCallback):
                 target = self.teacher.policy.get_distribution(
                     teacher_input
                 ).distribution
-            for _ in range(TEACHER_UPDATES_PER_ROLLOUT):
+            for _ in range(self.updates_per_rollout):
                 student = policy.get_distribution(student_input).distribution
                 loss = kl_divergence(target, student).sum(-1).mean()
                 if not torch.isfinite(loss):
