@@ -1,0 +1,27 @@
+2026-12-16T04:36:30Z
+c8f3a74f88ebb2df8c825b3619e5c504b519b444
+## master...origin/master
+Python 3.11.16
+{'stable-baselines3': '2.8.0', 'pybullet': '3.2.7', 'torch': '2.15.0', 'numpy': '2.2.6', 'gymnasium': '1.2.3'}
+CPU(s):                                  20
+Model name:                              Intel(R) Core(TM) i9-10900K CPU @ 3.70GHz
+66be66c8b871c13dcac5011e98a0ec5489b7a68b9de39dd0928eb307e156dc58  src/rl_framework/configs/experiments/walker_reward_v22_teacher_obstacle_third.yaml
+e10b4506f04bc5523ec1fdb7e177f3d06d6261ce3ec6939278a629ff30fd113d  scripts/walker_train_v23.py
+572c32891adb22ed3ddcef45ffbaf3d654dfa189a0587a8d0ce04b15734d84bc  scripts/walker_train_v22.py
+8f50bdcee423abdd612d9a958df2bfaff1e75df89c06ec9fcfda45fb154577ef  scripts/walker_train_obstacle_teacher.py
+89a96c67c4d44c6c1d142da520131ae25b0fbbba7f1e6d1c80dbc6ad8d7775e2  outputs/walker_reward_v18_swing_perturbation_continuation/seed_21/checkpoints/final_model.zip
+f8a44ae7b8e749d97e24a61f14587a832fd63347a89ec0caafdd813a28f93748  outputs/walker_reward_v18_swing_perturbation_continuation/seed_22/checkpoints/final_model.zip
+e35880d939ae35e5c33a2716229089e006b767dd49c1215f03eba8fc1c80077a  outputs/walker_reward_v18_swing_perturbation_continuation/seed_23/checkpoints/final_model.zip
+ba9e4c8c821ccbb8df039f68e56c17ef9fdac89e80976e65c3267f2dc4b6cb0b  outputs/walker_reward_v18_swing_perturbation_continuation/seed_24/checkpoints/final_model.zip
+84c5b0b0b2091dd553ab5b6059cce7eccf3835ac653467a02d353eef664a7b61  outputs/walker_reward_v18_swing_perturbation_continuation/seed_25/checkpoints/final_model.zip
+13f57261ee343ab2b5e3338e3c6f5f9cf07bf121082451c515cc8819ce564a6d  outputs/walker_reward_v18_swing_perturbation_continuation/seed_21/checkpoints/final_model_vecnormalize.pkl
+36768c42a849b91ff7e97c652b2d81272afcaa02b944cf13d1d4b9aa9ae1b7ab  outputs/walker_reward_v18_swing_perturbation_continuation/seed_22/checkpoints/final_model_vecnormalize.pkl
+f23c021d737533f1b3fa51dc3183ef604a5ad0ba79059d140a3fa36e02eb231f  outputs/walker_reward_v18_swing_perturbation_continuation/seed_23/checkpoints/final_model_vecnormalize.pkl
+99b137f5828cb04a4be29f93cf7e33f03b7cc1f5fb9faa2ad968dbe55996d7be  outputs/walker_reward_v18_swing_perturbation_continuation/seed_24/checkpoints/final_model_vecnormalize.pkl
+2fb5d7162d880d9f496a76e9e2987373d25b47a67feadbf038f32ea4954acd09  outputs/walker_reward_v18_swing_perturbation_continuation/seed_25/checkpoints/final_model_vecnormalize.pkl
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONUNBUFFERED=1 PYTHONPATH=scripts
+python scripts/walker_train_v23.py --seed 21
+python scripts/walker_train_v23.py --seed 22
+python scripts/walker_train_v23.py --seed 23
+python scripts/walker_train_v23.py --seed 24
+python scripts/walker_train_v23.py --seed 25
