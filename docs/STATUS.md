@@ -182,7 +182,8 @@ adopted. Evidence is in `docs/experiments/v22_teacher_obstacle_third/`.
 a quarter-strength push teacher (one update per rollout instead of four),
 seeds 21–25. The v22 control and teacher are reused as the 0- and 4-update
 points of a dose series. The evaluator and scorer are frozen at 678af16.
-Training has not started.
+Training launched 2026-12-16 (seeds 21–25, sequential); provenance in
+`docs/experiments/v23_weak_teacher/training_launch.txt`.
 
 Research decisions the 2026-11-14 review raised and left to the owner: whether
 lateral push recovery is in scope (the robot has no hip roll; v14 assumes yes
