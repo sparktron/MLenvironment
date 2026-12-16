@@ -6413,3 +6413,44 @@ constraint shows up as intended. No checkpoint was evaluated.
 | v23 weak teacher adopted | ~8% |
 | Weak teacher's pooled course difference from v18 lies between the control's and the v22 teacher's (reported) | ~65% |
 | Weak teacher's pooled push_180 difference lies between the two v22 arms' (reported) | ~70% |
+
+### 2026-12-15 — v23: evaluator and scorer frozen (addendum)
+
+Frozen at 678af16, before any v23 training run started.
+
+- `scripts/walker_v23_evaluation.py` is v22's evaluator with only the policy
+  set and episode block changed. It evaluates v18, the v22 control, the v22
+  teacher and the v23 weak teacher on episodes `11_000_000 + 1000 * seed`
+  onward, 200 per condition, under the same seven conditions. The v22 module
+  is unchanged.
+- `scripts/walker_v23_score.py` applies the registered rules using v22's
+  `judge`, `per_seed_scores` and `gate_verdict`, imported unchanged. It pins
+  the v18, v22-control and v22-teacher hashes for every seed to v22's
+  committed `checkpoints.json`, whose own sha256 (`3b198751…a8f7c`) is fixed
+  in the scorer. It rejects a manifest in which two policies share a
+  checkpoint, and records whose provenance, episode seeds or course layouts
+  disagree. The v22 arms are judged under the same rules and reported only,
+  together with the dose series (control, weak teacher, v22 teacher) on
+  course falls, push_180 falls and mean boxes cleared.
+
+After training, from the repository root:
+
+```
+PYTHONPATH=scripts python scripts/walker_v23_evaluation.py \
+  --manifest docs/experiments/v23_weak_teacher/checkpoints.json
+PYTHONPATH=scripts python scripts/walker_v23_evaluation.py \
+  --seed <21-25> --policy <v18|control|teacher|weak_teacher> \
+  --out docs/experiments/v23_weak_teacher/seed_<seed>_<policy>.json.gz
+PYTHONPATH=scripts python scripts/walker_v23_score.py \
+  --dir docs/experiments/v23_weak_teacher
+```
+
+**Smoke test, off the registered block.** Seed 21 ran for 2 episodes at
+base + 500 on all four policies, with the weak teacher pointed at the scratch
+training-smoke checkpoint. All seven conditions completed, all four policies
+drew identical course layouts, and the v18, control and teacher hash
+prefixes (89a96c67, 4421303f, bfad1298) matched v22's manifest. The scorer's
+16 synthetic tests cover the verdict thresholds, adoption, the dose-series
+report, blocking by a clearly regressed seed, the flat displacement rule,
+rejection of an unregistered v18 or v22 control, shared checkpoints,
+mismatched course layouts and a tampered v22 manifest.
