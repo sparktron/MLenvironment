@@ -6308,3 +6308,108 @@ therefore does not come from the teacher acting on obstacle states. Untested
 candidates are interference through the shared network from the teacher's
 separate Adam steps, and the teacher's strength (learning rate and updates per
 rollout). The verdict (refuted, v18 stays adopted) is unchanged.
+
+## 2026-12-15 — v23 quarter-strength push teacher (pre-registration)
+
+**Disclosure.** Chosen after seeing every result above, in particular v22:
+the full-strength teacher (four updates per rollout) held course behaviour at
+v18's level (0/5 seeds, pooled −0.6 points). The v22 control learned the
+course (−8.9 points, 2/5 seeds) but lost push robustness (+11 to +17 points
+on the three push conditions). The owner asked for a successor that varies
+the teacher's strength.
+
+**Hypothesis.** A weaker push teacher sits between the two v22 arms. It keeps
+enough of v18's push response to pass retention, and leaves enough freedom
+for the obstacle learning the control showed. With that, it passes the
+repeated 3 cm course gate against v18.
+
+**Single new arm.** `scripts/walker_train_v23.py` trains `weak_teacher` on
+v22's config (`walker_reward_v22_teacher_obstacle_third`, workers 8 push /
+8 uneven / 8 repeated 3 cm boxes, unchanged). Outputs go under the experiment
+name `walker_reward_v22_teacher_obstacle_third_weak_teacher`. Each seed
+(21–25) starts from the seed-matched v18 final model and normalizer and adds
+5M requested steps (5,001,216 actual, 1,667,072 push transitions). The
+callback is v22's `PushTeacher` with **one** Adam step per completed rollout
+instead of four. Learning rate 0.0003, gradient norm cap 0.5 and the push-only
+`KL(v18 || candidate)` target are unchanged. The only code change to the
+callback is an `updates_per_rollout` argument whose default (4) preserves
+v21's and v22's behaviour. The v22 control (0 updates) and v22 teacher
+(4 updates) are reused as matched comparisons, not retrained. They have the
+same config, seeds and starting checkpoints, so with this arm they form a
+three-point dose series.
+
+```bash
+source .venv/bin/activate
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONUNBUFFERED=1 PYTHONPATH=scripts python scripts/walker_train_v23.py --seed 21
+```
+
+Repeat sequentially for seeds 22–25.
+
+**Confounds, stated in advance.** "Strength" is varied through the number of
+updates only. A lower learning rate at four updates is a different
+weakening, and this experiment does not test it. The reused v22 arms were
+trained on a different day under different machine load. PPO training here
+is not bitwise reproducible across runs, so the dose comparison carries
+run-to-run noise that a fresh matched control would share equally. One
+point on the dose axis cannot locate an optimum. A refuted result means
+"not at one quarter", not "no strength works".
+
+**Evaluation.** Freeze the evaluator and scorer, and commit them, before the
+first v23 training run starts. Run v18, the v22 control, the v22 teacher and
+the v23 weak teacher on the fresh block `11_000_000 + 1000 * seed + index`,
+which no earlier evaluation has used. Use 200 stochastic episodes per policy,
+seed and condition. Conditions and protocol are v22's: flat, uneven,
+push_180, push_strong, push_timing, the randomized-spacing repeated 3 cm
+course with per-box trace, and forced lift at dose 0.4. Training
+perturbations are disabled. The scorer pins the v18, v22-control and
+v22-teacher hashes to v22's committed `checkpoints.json`. It verifies episode
+seeds and counts, and identical course layouts across all four policies.
+
+**Decision rules.** These are v22's rules, with the v23 weak teacher as the
+candidate:
+
+- **Primary: obstacle gate.** The weak teacher passes a seed when its 95%
+  Wilson interval for repeated 3 cm course falls lies entirely below v18's.
+  The hypothesis holds at 3–5 seeds, is refuted at 0–1 and is inconclusive
+  at 2.
+- **Retention against v18.** For push_180, push_strong, push_timing, uneven
+  and forced lift 0.4, the upper end of the 95% interval for the pooled
+  paired fall difference (weak teacher − v18) must be at most +5 points. No
+  seed's weak-teacher fall interval may lie entirely above v18's. For flat,
+  at least 4/5 seeds must have falls within +10 points of v18 and
+  displacement at least 90% of v18's, both in the same seed. Use 2,000 paired
+  bootstrap draws within training seed, RNG seed 0.
+- **Adoption.** Adopt the v23 weak teacher only if the obstacle gate and
+  every retention check pass. The two v22 arms are comparisons, not
+  adoption candidates.
+
+**Reported, not scored.**
+
+- The dose series (control, weak teacher, v22 teacher) on course falls, mean
+  boxes cleared and push_180 falls, as pooled differences from v18.
+- Weak teacher − v22 control and weak teacher − v22 teacher on every
+  condition.
+- Per-box reach and conditional clearance, falls before crossing and between
+  boxes, and course displacement for all four policies.
+- Push transitions, push pulses and the final `experiment/push_teacher_kl`
+  for each run.
+- On the new block, whether the v22 control and v22 teacher reproduce their
+  v22 verdicts (a check on block-to-block noise).
+
+**Smoke test.** Seed 21 completed two 24-worker rollouts from v18 in a scratch
+directory. Every worker kept its assigned terrain. There were 4,096 push
+transitions and 30 pulses, and the single teacher update logged a finite KL
+of 0.0508. The v22 four-update smoke run logged 0.0148, so the weaker
+constraint shows up as intended. No checkpoint was evaluated.
+
+**Priors, stated before any v23 checkpoint exists:**
+
+| Prediction | Prior |
+|---|---|
+| Obstacle gate holds (≥3/5 seeds) | ~20%. The control reached only 2/5 with no teacher at all |
+| Obstacle gate refuted (0–1/5) | ~55% |
+| All three push retention checks pass | ~40% |
+| Uneven, forced lift and flat retention all pass | ~50% |
+| v23 weak teacher adopted | ~8% |
+| Weak teacher's pooled course difference from v18 lies between the control's and the v22 teacher's (reported) | ~65% |
+| Weak teacher's pooled push_180 difference lies between the two v22 arms' (reported) | ~70% |

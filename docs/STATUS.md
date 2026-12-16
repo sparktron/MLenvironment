@@ -176,8 +176,13 @@ The teacher arm passed every retention check but won 0/5 seeds on repeated
 3 cm course falls (pooled −0.6 points vs v18, CI [−2.3, +1.2]). It was
 indistinguishable from the v21 teacher. The control cut course falls by 8.9
 points (2/5 seed wins) but regressed on every push condition. v18 remains
-adopted. Evidence is in `docs/experiments/v22_teacher_obstacle_third/`. No
-successor is pre-registered.
+adopted. Evidence is in `docs/experiments/v22_teacher_obstacle_third/`.
+
+**Next walker experiment: v23, pre-registered.** One new arm: v22's mix with
+a quarter-strength push teacher (one update per rollout instead of four),
+seeds 21–25. The v22 control and teacher are reused as the 0- and 4-update
+points of a dose series. The evaluator and scorer must be frozen before
+training.
 
 Research decisions the 2026-11-14 review raised and left to the owner: whether
 lateral push recovery is in scope (the robot has no hip roll; v14 assumes yes
