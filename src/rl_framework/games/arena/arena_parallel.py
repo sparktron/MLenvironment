@@ -268,8 +268,9 @@ class OrganismArenaParallelEnv(ParallelEnv):
         )
         nearest: str | None = None
         best = float("inf")
-        for other in pool:
-            if other == agent:
+        # Keep equal-distance targeting stable across worker hash seeds.
+        for other in self.possible_agents:
+            if other == agent or other not in pool:
                 continue
             dist = float(np.linalg.norm(me_pos - self.state[other]["pos"]))
             if dist < best:
@@ -375,7 +376,7 @@ class OrganismArenaParallelEnv(ParallelEnv):
             size calculations and subsequent resets.
           * ``sim.arena_half_extent`` — updates arena bounds immediately.
 
-        Unknown keys and values that cannot be coerced raise an error.
+        Reject invalid batches before changing arena state or the raw config.
         """
         LIVE_PARAM_SET.check(params)
         sections: dict[str, Any] = {
@@ -383,24 +384,33 @@ class OrganismArenaParallelEnv(ParallelEnv):
             "resources": self.resources,
             "reward": self.reward_rules,
         }
+        updates = []
         for key, value in params.items():
             section, field = key.split(".", 1)
-            spec = LIVE_PARAM_SET[key]
+            raw = self.cfg.get(section)
+            if raw is not None and not isinstance(raw, dict):
+                raise ValueError(f"{section} must be a mapping")
             if section == "morphology":
-                cast_val = spec.coerce(value, current=self.morphology.get(field))
-                self.morphology[field] = cast_val
+                current = self.morphology.get(field)
             elif section == "sim":
-                cast_val = spec.coerce(value)
-                self.bounds = cast_val
+                current = self.bounds
             else:
-                target = sections[section]
-                cast_val = spec.coerce(value, current=getattr(target, field))
-                setattr(target, field, cast_val)
-                if key == "reward.damage_scale":
-                    self._damage_scale = cast_val
-            # get_section also repairs an explicit `section: null` before the
-            # write, which setdefault would leave as None.
-            get_section(self.cfg, section)[field] = cast_val
+                current = getattr(sections[section], field)
+            cast_val = LIVE_PARAM_SET[key].coerce(value, current=current)
+            if key == "sim.arena_half_extent" and cast_val <= 0:
+                raise ValueError("sim.arena_half_extent must be positive")
+            updates.append((section, field, cast_val))
+
+        for section, field, value in updates:
+            if section == "morphology":
+                self.morphology[field] = value
+            elif section == "sim":
+                self.bounds = value
+            else:
+                setattr(sections[section], field, value)
+                if (section, field) == ("reward", "damage_scale"):
+                    self._damage_scale = value
+            get_section(self.cfg, section)[field] = value
 
     def step(self, actions: dict[str, np.ndarray]):
         """Advance one tick. Rules live in the ``_phase_*`` methods below, in
