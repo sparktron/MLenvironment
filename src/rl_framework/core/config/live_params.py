@@ -19,6 +19,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass, fields, is_dataclass
+from math import isfinite
 from typing import Any, Literal
 
 When = Literal["immediate", "reset"]
@@ -33,7 +34,12 @@ def cast_pair(value: Any) -> list[float]:
     """Coerce a ``[low, high]`` pair, e.g. a randomisation range."""
     if not isinstance(value, (list, tuple)) or len(value) != 2:
         raise ValueError("must be a pair of numbers")
-    return [float(item) for item in value]
+    pair = [float(item) for item in value]
+    if not all(map(isfinite, pair)):
+        raise ValueError("pair must contain finite numbers")
+    if pair[0] > pair[1]:
+        raise ValueError("pair must be ordered [low, high]")
+    return pair
 
 
 def cast_mapping(value: Any) -> dict[str, Any]:
@@ -57,14 +63,14 @@ class LiveParam:
     fallback: Callable[[Any], Any] | None = None
 
     def coerce(self, value: Any, current: Any = None) -> Any:
-        if self.cast is not None:
-            try:
-                return self.cast(value)
-            except ValueError as exc:
-                raise ValueError(f"{self.key}: {exc}") from exc
-        if current is None:
-            return self.fallback(value) if self.fallback is not None else value
-        return type(current)(value)
+        cast = self.cast or (type(current) if current is not None else self.fallback)
+        try:
+            result = cast(value) if cast is not None else value
+            if isinstance(result, float) and not isfinite(result):
+                raise ValueError("must be finite")
+        except (TypeError, ValueError, OverflowError) as exc:
+            raise ValueError(f"{self.key}: {exc}") from exc
+        return result
 
 
 class LiveParamSet:
