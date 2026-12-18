@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import warnings
+from math import isfinite
 from typing import Any
 
 import numpy as np
@@ -39,7 +40,13 @@ class OrganismArenaParallelEnv(ParallelEnv):
         # agent set as inert spectators (so the population — and the SuperSuit
         # vec-env — stays a constant size) until the episode ends for everyone.
         self._dead: set[str] = set()
-        self._rng = np.random.default_rng(cfg.get("seed", 0))
+        seed = cfg.get("seed", 0)
+        self._rng = np.random.default_rng(seed)
+        self._action_spaces = {
+            agent: spaces.Box(low=-1.0, high=1.0, shape=(3,), dtype=np.float32)
+            for agent in self.possible_agents
+        }
+        self._seed_action_spaces(seed)
         # get_section tolerates both a missing key and an explicit `key: null`
         # (the GUI wizard has historically written the latter for empty
         # nested groups) — a plain `.get(key, {})` only covers the former.
@@ -95,6 +102,8 @@ class OrganismArenaParallelEnv(ParallelEnv):
                 if key in RewardRules.__annotations__
             }
         )
+        if not 0.0 <= self.reward_rules.approach_discount <= 1.0:
+            raise ValueError("reward.approach_discount must be in [0, 1]")
         self.morphology = get_section(cfg, "morphology")
         self.state: dict[str, dict[str, Any]] = {}
         # Previous-step positions, used to derive each agent's velocity for the
@@ -126,7 +135,12 @@ class OrganismArenaParallelEnv(ParallelEnv):
 
     def action_space(self, agent: str):
         # move_x, move_y, attack_trigger
-        return spaces.Box(low=-1.0, high=1.0, shape=(3,), dtype=np.float32)
+        return self._action_spaces[agent]
+
+    def _seed_action_spaces(self, seed: int | None) -> None:
+        seeds = np.random.SeedSequence(seed).spawn(len(self._action_spaces))
+        for space, stream in zip(self._action_spaces.values(), seeds):
+            space.seed(int(stream.generate_state(1, dtype=np.uint64)[0]))
 
     def _max_health_for_size(self, size: float) -> float:
         """Health pool for an organism of the given *size*.
@@ -196,6 +210,7 @@ class OrganismArenaParallelEnv(ParallelEnv):
     def reset(self, seed: int | None = None, options: dict[str, Any] | None = None):
         if seed is not None:
             self._rng = np.random.default_rng(seed)
+            self._seed_action_spaces(seed)
         self.agents = self.possible_agents[:]
         self._dead = set()
         self.step_count = 0
@@ -300,7 +315,7 @@ class OrganismArenaParallelEnv(ParallelEnv):
             food_x, food_y, food_visible = float(food_rel[0]), float(food_rel[1]), 1.0
         else:
             food_x = food_y = food_visible = 0.0
-        return np.array(
+        obs = np.array(
             [
                 vel[0],
                 vel[1],
@@ -318,6 +333,9 @@ class OrganismArenaParallelEnv(ParallelEnv):
             ],
             dtype=np.float32,
         )
+        if not np.isfinite(obs).all():
+            raise FloatingPointError(f"Arena observation for {agent} is non-finite")
+        return obs
 
     def observe(self, agent: str) -> np.ndarray:
         """Public read-only observation accessor for *agent*.
@@ -386,8 +404,8 @@ class OrganismArenaParallelEnv(ParallelEnv):
 
     def step(self, actions: dict[str, np.ndarray]):
         """Advance one tick. Rules live in the ``_phase_*`` methods below, in
-        order: movement, collisions, approach shaping, food, combat,
-        knock-outs, then outcome/observation assembly. Each phase mutates
+        order: movement, collisions, food, combat, knock-outs, then approach
+        shaping and outcome/observation assembly. Each phase mutates
         ``self.state`` and the shared ``rewards`` dict only, so it can be
         driven directly in tests without a PettingZoo wrapper."""
         if not self.agents:
@@ -395,22 +413,34 @@ class OrganismArenaParallelEnv(ParallelEnv):
             # dict below makes all(...) vacuously True and the step fabricates
             # a spurious timeout outcome.
             return {}, {}, {}, {}, {}
-        self.step_count += 1
         # Capture the active agent set at step entry; all returned dicts must share these keys.
         active_agents = list(self.agents)
+        validated_actions = {}
+        for agent in active_agents:
+            if agent not in actions or not self._is_alive(agent):
+                continue
+            action = np.asarray(actions[agent], dtype=np.float32)
+            shape = self.action_space(agent).shape
+            if action.shape != shape or not np.isfinite(action).all():
+                raise ValueError(f"Arena action for {agent} must be finite with shape {shape}")
+            validated_actions[agent] = np.clip(action, -1.0, 1.0)
+
+        self.step_count += 1
         rewards = {agent: 0.0 for agent in active_agents}
-        pre_move_distances = {
-            agent: self._nearest_opponent(agent)[1]
-            for agent in active_agents
-            if self._is_alive(agent)
+        self._prev_positions = {
+            agent: self.state[agent]["pos"].copy() for agent in active_agents
         }
-        self._phase_movement(actions)
+        previous_potentials = {
+            agent: self._approach_potential(agent)
+            for agent in active_agents
+            if self.reward_rules.approach_weight > 0.0 and self._is_alive(agent)
+        }
+        self._phase_movement(validated_actions)
         self._resolve_collisions(active_agents)
-        self._apply_approach_rewards(active_agents, pre_move_distances, rewards)
         self._update_food(active_agents, rewards)
-        self._phase_combat(actions, active_agents, rewards)
+        self._phase_combat(validated_actions, active_agents, rewards)
         self._phase_knockouts(active_agents, rewards)
-        return self._phase_outcome(active_agents, rewards)
+        return self._phase_outcome(active_agents, rewards, previous_potentials)
 
     def _phase_movement(self, actions: dict[str, np.ndarray]) -> None:
         """Movement, cooldown decay, and growth — living agents only;
@@ -513,7 +543,12 @@ class OrganismArenaParallelEnv(ParallelEnv):
                 self._dead.add(agent)
                 rewards[agent] -= 1.0
 
-    def _phase_outcome(self, active_agents: list[str], rewards: dict[str, float]):
+    def _phase_outcome(
+        self,
+        active_agents: list[str],
+        rewards: dict[str, float],
+        previous_potentials: dict[str, float],
+    ):
         """Decide termination/truncation, attach the outcome, build observations."""
         terminations = {agent: False for agent in active_agents}
         truncations = {
@@ -556,6 +591,16 @@ class OrganismArenaParallelEnv(ParallelEnv):
             }
             self.agents = []
 
+        # A knockout is absorbing. A time limit preserves the final state's
+        # potential because the learner can bootstrap across truncation.
+        for agent, previous in previous_potentials.items():
+            current = self._approach_potential(agent) if agent in living else 0.0
+            shaped_reward = self.reward_rules.approach_discount * current - previous
+            rewards[agent] += shaped_reward
+            self._episode_stats[agent]["approach_reward"] += shaped_reward
+        if not all(map(isfinite, rewards.values())):
+            raise FloatingPointError("Arena reward is non-finite")
+
         # All five dicts must have identical keys (active_agents) per PettingZoo Parallel API.
         observations = {agent: self._obs(agent) for agent in active_agents}
         infos: dict[str, dict[str, Any]] = {
@@ -565,42 +610,16 @@ class OrganismArenaParallelEnv(ParallelEnv):
             for agent in active_agents:
                 infos[agent]["episode_outcome"] = episode_outcome
                 infos[agent]["episode_metrics"] = dict(self._episode_stats[agent])
-        # Record positions *after* building observations so the next step's
-        # velocity reflects the displacement that occurs during that step.
-        for agent in active_agents:
-            self._prev_positions[agent] = self.state[agent]["pos"].copy()
         return observations, rewards, terminations, truncations, infos
 
-    def _apply_approach_rewards(
-        self,
-        active_agents: list[str],
-        pre_move_distances: dict[str, float],
-        rewards: dict[str, float],
-    ) -> None:
-        """Reward bounded distance progress toward the nearest opponent."""
-        weight = self.reward_rules.approach_weight
-        if weight <= 0.0:
-            return
-        for agent in active_agents:
-            previous = pre_move_distances.get(agent)
-            if (
-                previous is None
-                or not np.isfinite(previous)
-                or previous <= self.rules.attack_range
-                or not self._is_alive(agent)
-            ):
-                continue
-            _, current = self._nearest_opponent(agent)
-            if not np.isfinite(current):
-                continue
-            normalized_progress = np.clip(
-                (previous - current) / max(self.move_speed, 1e-8),
-                -1.0,
-                1.0,
-            )
-            shaped_reward = float(weight * normalized_progress)
-            rewards[agent] += shaped_reward
-            self._episode_stats[agent]["approach_reward"] += shaped_reward
+    def _approach_potential(self, agent: str) -> float:
+        """Closeness to attack range, scaled to [0, approach_weight]."""
+        opponent, distance = self._nearest_opponent(agent)
+        if opponent is None:
+            return 0.0
+        max_gap = max(2.0 * np.sqrt(2.0) * self.bounds - self.rules.attack_range, 1e-8)
+        fraction = np.clip((distance - self.rules.attack_range) / max_gap, 0.0, 1.0)
+        return self.reward_rules.approach_weight * (1.0 - float(fraction))
 
     def _resolve_collisions(self, active_agents: list[str]) -> None:
         """Separate overlapping living organisms after movement."""

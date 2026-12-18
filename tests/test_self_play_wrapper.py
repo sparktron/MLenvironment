@@ -75,6 +75,58 @@ def test_wrapper_uses_random_action_when_league_empty() -> None:
         wrapped.step({"agent_0": np.zeros(3, dtype=np.float32)})
 
 
+def test_empty_league_opponent_replays_with_the_same_seed() -> None:
+    env = _arena(max_steps=20)
+    wrapped = SelfPlayEnvWrapper(env, _StubSampler())
+
+    def rollout(seed):
+        wrapped.reset(seed=seed)
+        positions = []
+        for _ in range(5):
+            wrapped.step({"agent_0": np.zeros(3, dtype=np.float32)})
+            positions.append(env.state["agent_1"]["pos"].copy())
+        return np.asarray(positions)
+
+    try:
+        first = rollout(37)
+        np.testing.assert_array_equal(rollout(37), first)
+        # Compare movement as well as spawn positions.
+        assert not np.array_equal(np.diff(rollout(38), axis=0), np.diff(first, axis=0))
+    finally:
+        wrapped.close()
+
+
+def test_frozen_opponent_observes_its_previous_step_velocity(monkeypatch) -> None:
+    env = _arena(max_steps=20)
+    policy = _SpyPolicy([1.0, 0.0, 0.0])
+    received = []
+    predict = policy.predict
+
+    def capture(obs, deterministic=True):
+        received.append(obs[0].copy())
+        return predict(obs, deterministic=deterministic)
+
+    monkeypatch.setattr(policy, "predict", capture)
+    step = env.step
+    returned = []
+
+    def record_step(actions):
+        transition = step(actions)
+        returned.append(transition[0]["agent_1"])
+        return transition
+
+    monkeypatch.setattr(env, "step", record_step)
+    wrapped = SelfPlayEnvWrapper(env, _StubSampler(policy))
+    try:
+        wrapped.reset(seed=7)
+        for _ in range(2):
+            wrapped.step({"agent_0": np.zeros(3, dtype=np.float32)})
+        assert returned[0][0] > 0.0
+        np.testing.assert_array_equal(received[1], returned[0])
+    finally:
+        wrapped.close()
+
+
 def test_wrapper_drives_all_opponents_in_n_agent_arena() -> None:
     """In a 3-agent arena the wrapper exposes only agent_0 and drives both
     agent_1 and agent_2 from the frozen policy."""

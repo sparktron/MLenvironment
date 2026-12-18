@@ -2,7 +2,7 @@ from rl_framework.core.registry import TaskSpec, register_task
 from rl_framework.games.arena.evaluation import build_eval_vec_env, evaluate_rollouts
 from rl_framework.games.arena.gui_schema import gui_schema
 from rl_framework.games.arena.arena_parallel import OrganismArenaParallelEnv
-from rl_framework.games.arena.config import LIVE_PARAMS
+from rl_framework.games.arena.config import LIVE_PARAMS, with_approach_discount
 from rl_framework.games.arena.validation import validate_config
 
 
@@ -38,6 +38,7 @@ register_task(
         build_train_vec_env=_build_train_vec_env,
         train_callbacks=_train_callbacks,
         build_eval_vec_env=build_eval_vec_env,
+        evaluation_env_config=with_approach_discount,
         evaluate_rollouts=evaluate_rollouts,
         live_params=LIVE_PARAMS,
     )

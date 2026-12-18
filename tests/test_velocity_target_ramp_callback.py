@@ -99,7 +99,9 @@ def test_evaluation_env_config_hook_dispatches_by_task() -> None:
     assert evaluation_env_config(walker, ramp)["reward"]["target_velocity"] == 1.0
     assert evaluation_env_config(walker, None) is walker
     arena = {"type": "organism_arena_parallel"}
-    assert evaluation_env_config(arena, ramp) is arena
+    scored_arena = evaluation_env_config(arena, {**ramp, "gamma": 0.95})
+    assert scored_arena["reward"] == {"approach_discount": 0.95}
+    assert "reward" not in arena
 
 
 def test_walker_evaluation_env_reports_ramp_end_target(tmp_path) -> None:

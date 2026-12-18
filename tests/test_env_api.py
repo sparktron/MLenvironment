@@ -940,7 +940,7 @@ def test_organism_env_approach_reward_tracks_distance_progress() -> None:
             "seed": 0,
             "sim": {"spawn_jitter": 0.0},
             "resources": {"food_count": 0, "movement_cost": 0.0},
-            "reward": {"approach_weight": 0.1},
+            "reward": {"approach_weight": 0.1, "approach_discount": 1.0},
         },
     )
     try:
@@ -952,8 +952,44 @@ def test_organism_env_approach_reward_tracks_distance_progress() -> None:
 
         _, rewards, _, _, _ = env.step({"agent_0": toward, "agent_1": noop})
 
-        assert rewards["agent_0"] == pytest.approx(0.1)
-        assert env._episode_stats["agent_0"]["approach_reward"] == pytest.approx(0.1)
+        expected = 0.1 * 0.05 / (2.0 * np.sqrt(2.0) - 0.2)
+        assert rewards["agent_0"] == pytest.approx(expected)
+        assert env._episode_stats["agent_0"]["approach_reward"] == pytest.approx(expected)
+    finally:
+        env.close()
+
+
+def test_arena_cannot_farm_approach_reward_by_crossing_attack_range() -> None:
+    discount = 0.95
+    env = make_env(
+        "organism_arena_parallel",
+        {
+            "sim": {"spawn_jitter": 0.0},
+            "resources": {"food_count": 0, "movement_cost": 0.0},
+            "reward": {"approach_weight": 0.1, "approach_discount": discount},
+            "battle_rules": {"max_steps": 20},
+        },
+    )
+    try:
+        env.reset(seed=0)
+        env.state["agent_0"]["pos"] = np.array([-0.09, 0.0], dtype=np.float32)
+        env.state["agent_1"]["pos"] = np.array([0.09, 0.0], dtype=np.float32)
+        discounted_return = 0.0
+        episode_return = 0.0
+        for step in range(20):
+            move = [-1.0, 0.0, 0.0] if step % 2 == 0 else [1.0, 0.0, 0.0]
+            _, rewards, _, truncated, infos = env.step(
+                {"agent_0": np.array(move), "agent_1": np.zeros(3)}
+            )
+            reward = rewards["agent_0"]
+            if step % 2 == 0:
+                assert reward < 0.0
+            discounted_return += discount**step * reward
+            episode_return += reward
+        assert discounted_return == pytest.approx(0.1 * (discount**20 - 1.0))
+        assert episode_return < 0.0
+        assert truncated["agent_0"]
+        assert infos["agent_0"]["episode_metrics"]["attack_hits"] == 0
     finally:
         env.close()
 

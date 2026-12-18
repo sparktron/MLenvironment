@@ -116,10 +116,15 @@ food respawns after `food_respawn_steps`.
 
 - **Dense:** the attacker gains `+damage_dealt`, the defender loses the same,
   multiplied by the live `damage_scale` (annealed toward 0 — see below).
-- **Approach shaping:** optional `environment.reward.approach_weight` multiplies
-  bounded progress toward the nearest opponent while outside attack range.
-  The default is `0.0`; the quality study enables `0.02` only for its approach
-  candidate.
+- **Approach shaping** uses a bounded distance potential. The potential is
+  `approach_weight` inside attack range and decreases toward zero at the
+  maximum separation. Each step adds `gamma * next_potential - potential`,
+  including when an agent leaves attack range. An eliminated agent or an
+  episode ending in a knockout uses zero as its next potential. A time limit
+  keeps the final state's potential for value bootstrapping. Training and
+  evaluation use `training.gamma`. A standalone arena uses
+  `environment.reward.approach_discount` (default `0.99`). The weight defaults
+  to `0.0`. Shaped returns from earlier versions use a different formula.
 - **Terminal:** the winner gains `+1.0`, the loser `−1.0` on a knockout.
 
 ## Arena-relevant training sections

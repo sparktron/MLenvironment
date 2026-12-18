@@ -50,6 +50,14 @@ class ResourceRules:
 class RewardRules:
     damage_scale: float = 1.0
     approach_weight: float = 0.0
+    approach_discount: float = 0.99
+
+
+def with_approach_discount(env_cfg: dict, training_cfg: dict) -> dict:
+    """Use the learner's discount for potential-based shaping."""
+    reward = dict(env_cfg.get("reward") or {})
+    reward["approach_discount"] = float(training_cfg.get("gamma", 0.99))
+    return {**env_cfg, "reward": reward}
 
 
 # Every live key, declared once. Rules/resources fields are all tunable and keep
