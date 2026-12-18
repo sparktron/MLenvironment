@@ -599,7 +599,7 @@ def test_walker_diverged_physics_terminates_with_finite_reward() -> None:
     }
     env = make_env("walker_bullet", cfg)
     try:
-        env.reset(seed=1)
+        initial_obs, _ = env.reset(seed=1)
         real_get_base_velocity = p.getBaseVelocity
 
         def _diverged_velocity(*args, **kwargs):
@@ -613,9 +613,67 @@ def test_walker_diverged_physics_terminates_with_finite_reward() -> None:
             p.getBaseVelocity = real_get_base_velocity
 
         assert np.isfinite(obs).all()
-        assert np.isfinite(reward)
+        np.testing.assert_array_equal(obs, initial_obs)
+        assert reward == -env.reward_fn.fall_penalty
+        assert sum(info["reward_components"].values()) == reward
         assert terminated is True
-        assert info["torso_contact"] is True
+        assert truncated is False
+        assert info["termination_reason"] == "physics_divergence"
+    finally:
+        env.close()
+
+
+@pytest.mark.parametrize("type_name", ["walker_bullet", "organism_arena_parallel"])
+@pytest.mark.parametrize("defect", ["nan", "inf", "shape"])
+def test_invalid_actions_are_rejected_before_a_step(type_name, defect) -> None:
+    env = make_env(type_name, {"type": type_name})
+    try:
+        initial_obs, _ = env.reset(seed=11)
+        if type_name == "walker_bullet":
+            action = np.zeros(10, dtype=np.float32)
+            valid = action.copy()
+        else:
+            action = np.zeros(3, dtype=np.float32)
+            valid = {agent: action.copy() for agent in initial_obs}
+        if defect == "shape":
+            action = action[None, :]
+        else:
+            action[0] = float(defect)
+        # Validate all arena actions before processing even the first agent.
+        invalid = (
+            action if type_name == "walker_bullet" else {**valid, "agent_1": action}
+        )
+        with pytest.raises(ValueError, match="action.*finite with shape"):
+            env.step(invalid)
+        assert env.step_count == 0
+        result = env.step(valid)
+        assert env.step_count == 1
+        rewards = result[1]
+        if isinstance(rewards, dict):
+            assert all(np.isfinite(value) for value in rewards.values())
+        else:
+            assert np.isfinite(rewards)
+    finally:
+        env.close()
+
+
+def test_walker_nonfinite_foot_sample_ends_the_episode(monkeypatch) -> None:
+    from dataclasses import replace
+
+    env = make_env("walker_bullet", {"type": "walker_bullet"})
+    try:
+        initial_obs, _ = env.reset(seed=11)
+        snapshot = env.sensor.snapshot
+        monkeypatch.setattr(
+            env.sensor, "snapshot",
+            lambda: replace(snapshot(), contact_slip_speeds=(float("nan"), 0.0)),
+        )
+        obs, reward, terminated, truncated, info = env.step(np.zeros(10))
+        np.testing.assert_array_equal(obs, initial_obs)
+        assert reward == -env.reward_fn.fall_penalty
+        assert terminated and not truncated
+        assert info["termination_reason"] == "physics_divergence"
+        assert all(np.isfinite(value) for value in info["walker_episode"].values())
     finally:
         env.close()
 

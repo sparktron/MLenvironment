@@ -15,6 +15,7 @@ live in one 1,400-line class are separate modules:
 from __future__ import annotations
 
 from copy import deepcopy
+from math import isfinite
 from typing import Any
 
 import gymnasium as gym
@@ -42,7 +43,7 @@ from rl_framework.physics.locomotion.dynamics import (
     WalkerDynamics,
 )
 from rl_framework.physics.locomotion.gait import WalkerGaitTracker
-from rl_framework.physics.locomotion.observation import ObservationLayout
+from rl_framework.physics.locomotion.observation import STEP_INFO_KEYS, ObservationLayout
 from rl_framework.physics.locomotion.perturbations import (
     ActionLatency,
     DomainRandomizer,
@@ -297,8 +298,7 @@ class WalkerBulletEnv(gym.Env):
             ).astype(np.float32)
         else:
             obs = self._obs_buf.copy()
-        # Guard against PyBullet solver divergence poisoning VecNormalize stats.
-        return np.nan_to_num(obs, nan=0.0, posinf=1e6, neginf=-1e6)
+        return obs
 
     # -- reset ------------------------------------------------------------
     def reset(self, *, seed: int | None = None, options: dict[str, Any] | None = None):
@@ -393,41 +393,41 @@ class WalkerBulletEnv(gym.Env):
         )
         self._previous_action.fill(0.0)
         self._gait_phase = 0.0
-        return self._get_obs(foot_contacts=foot_contacts), {}
+        obs = self._get_obs(foot_contacts=foot_contacts)
+        if not np.isfinite(obs).all() or not np.isfinite(settled_pos).all():
+            raise FloatingPointError("Walker physics diverged during reset")
+        self._last_valid_obs = obs.copy()
+        self._last_valid_info: dict[str, Any] = {
+            "x_position": self._episode_start_x,
+            "z_position": float(settled_pos[2]),
+        }
+        return obs, {}
 
     # -- step -------------------------------------------------------------
     def _read_base_state(self):
-        """Base pose/velocity, sanitised. Returns (pos, quat, lin_vel, ang_vel, diverged)."""
+        """Return the base state and whether any component is non-finite."""
         cid = self._connection
         pos, quat = p.getBasePositionAndOrientation(self.robot_id, physicsClientId=cid)
         lin_vel, ang_vel = p.getBaseVelocity(self.robot_id, physicsClientId=cid)
-        # Rare PyBullet solver divergence (stiff PD + contact impulse blowup)
-        # can return NaN/Inf here. _get_obs() sanitizes its own copy, but pos/
-        # lin_vel/quat feed termination and reward directly — without this
-        # guard a NaN reward poisons GAE for the whole episode's rollout rows
-        # and corrupts the next PPO gradient update (NaN action means).
-        diverged = not (
-            np.all(np.isfinite(pos))
-            and np.all(np.isfinite(quat))
-            and np.all(np.isfinite(lin_vel))
-            and np.all(np.isfinite(ang_vel))
-        )
-        if diverged:
-            pos = tuple(np.nan_to_num(pos, nan=0.0, posinf=1e6, neginf=-1e6))
-            quat = (0.0, 0.0, 0.0, 1.0)  # identity; avoids Euler conversion on garbage
-            lin_vel = tuple(np.nan_to_num(lin_vel, nan=0.0, posinf=1e6, neginf=-1e6))
-            ang_vel = tuple(np.nan_to_num(ang_vel, nan=0.0, posinf=1e6, neginf=-1e6))
+        diverged = not np.isfinite((*pos, *quat, *lin_vel, *ang_vel)).all()
         return pos, quat, lin_vel, ang_vel, diverged
 
     def step(self, action: np.ndarray):
         sim = self.sim
-        action = np.clip(np.asarray(action, dtype=np.float32), -1.0, 1.0)
+        action = np.asarray(action, dtype=np.float32)
+        if action.shape != self.action_space.shape or not np.isfinite(action).all():
+            raise ValueError(
+                f"Walker action must be finite with shape {self.action_space.shape}"
+            )
+        action = np.clip(action, -1.0, 1.0)
         # Training-time forced lift: added to the policy's action before
         # latency, exactly where the evaluator's probe adds it.
         action, swing_pulse = self._swing.apply(action)
         # Action latency: buffer the current action and apply the delayed one.
         action = self._latency.delay(action, self.domain_rand.action_latency_steps)
         applied_action = action * sim.action_scale
+        if not np.isfinite(applied_action).all():
+            raise FloatingPointError("Walker action became non-finite after scaling")
         push_applied = self._pushes.maybe_start(
             self.terrain.push, self.step_count, self._rng, sim.timestep
         )
@@ -443,7 +443,35 @@ class WalkerBulletEnv(gym.Env):
         self.step_count += 1
 
         pos, quat, lin_vel, ang_vel, diverged = self._read_base_state()
+        if diverged:
+            return self._physics_failure(push_applied, swing_pulse)
         feet = self.sensor.snapshot()
+        foot_readings = (
+            *feet.slip_speeds,
+            *feet.contact_slip_speeds,
+            *feet.normal_forces,
+            *feet.positions[0],
+            *feet.positions[1],
+            *feet.tangential_velocities[0],
+            *feet.tangential_velocities[1],
+        )
+        if not np.isfinite(foot_readings).all():
+            return self._physics_failure(push_applied, swing_pulse)
+        # Score against the schedule the policy saw and expose the next phase.
+        expected_stance = self._expected_stance(self._gait_phase)
+        self._gait_phase = (
+            self._gait_phase + sim.control_timestep / self.gait.cycle_period_s
+        ) % 1.0
+        self._previous_action = applied_action.astype(np.float32, copy=True)
+        obs = self._get_obs(
+            pos=pos,
+            quat=quat,
+            lin_vel=lin_vel,
+            ang_vel=ang_vel,
+            foot_contacts=feet.foot_contacts,
+        )
+        if not np.isfinite(obs).all():
+            return self._physics_failure(push_applied, swing_pulse)
         self._swing.observe(feet.foot_contacts)
         gait_step = self._gait_tracker.update(
             step=self.step_count,
@@ -454,35 +482,18 @@ class WalkerBulletEnv(gym.Env):
             foot_positions=feet.positions,
             applied_action=applied_action,
         )
-        # The next observation receives the command that actually reached the
-        # PD controller, including curriculum/action scaling and any latency.
-        self._previous_action = applied_action.astype(np.float32, copy=True)
-        # Score against the schedule the policy actually saw, then advance.
-        expected_stance = self._expected_stance(self._gait_phase)
         phase_contact_match = 0.5 * sum(
             float(actual == want)
             for actual, want in zip(feet.foot_contacts, expected_stance)
         )
         phase_expects_double_support = all(expected_stance)
-        self._gait_phase = (
-            self._gait_phase + sim.control_timestep / self.gait.cycle_period_s
-        ) % 1.0
-        obs = self._get_obs(
-            pos=pos,
-            quat=quat,
-            lin_vel=lin_vel,
-            ang_vel=ang_vel,
-            foot_contacts=feet.foot_contacts,
-        )
         roll, pitch, _ = p.getEulerFromQuaternion(quat)
 
         # Torso (base, linkIndexA=-1) touching any supporting world surface =
         # the robot has fallen. Checking only plane_id let policies lie prone
-        # on raised uneven/obstacle bodies without terminating. Divergence
-        # counts as an immediate fall so a corrupted physics state never
-        # lingers until max_steps truncation.
+        # on raised uneven/obstacle bodies without terminating.
         torso_surface_contacts = feet.torso_contacts
-        torso_contact = diverged or bool(torso_surface_contacts)
+        torso_contact = bool(torso_surface_contacts)
         torso_contact_body = (
             int(torso_surface_contacts[0][2]) if torso_surface_contacts else None
         )
@@ -515,14 +526,15 @@ class WalkerBulletEnv(gym.Env):
         reward = self.reward_fn.compute(**reward_inputs)
         abs_tilt = float(abs(roll) + abs(pitch))
         action_l2 = float(applied_action @ applied_action)
+        values = (reward, abs_tilt, action_l2, *reward_components.values())
+        if not all(map(isfinite, values)):
+            return self._physics_failure(push_applied, swing_pulse)
         self._episode_abs_tilt += abs_tilt
         self._episode_action_l2 += action_l2
         for name, value in reward_components.items():
             self._episode_reward_components[name] += value
 
-        termination_reason = self._termination_reason(
-            diverged, torso_contact, pos[2], truncated
-        )
+        termination_reason = self._termination_reason(torso_contact, pos[2], truncated)
         right_foot_contact, left_foot_contact = feet.foot_contacts
         info = {
             "x_position": pos[0],
@@ -586,15 +598,49 @@ class WalkerBulletEnv(gym.Env):
             # a mixed run's aggregate hides which terrain produced a fall.
             "terrain_preset": self.terrain.preset,
         }
+        self._last_valid_obs = obs.copy()
+        self._last_valid_info = info.copy()
         if terminated or truncated:
             info["walker_episode"] = self._episode_summary(float(pos[0]), terminated)
         return obs, reward, terminated, truncated, info
 
+    def _physics_failure(self, push_applied, swing_pulse):
+        """Terminate with a finite penalty and the last valid observation."""
+        penalty = self.reward_fn.fall_penalty
+        reward = -float(np.clip(penalty, 0.0, 1e6)) if isfinite(penalty) else -10.0
+        components = dict.fromkeys(_REWARD_COMPONENT_NAMES, 0.0)
+        components["fall"] = reward
+        self._episode_reward_components["fall"] += reward
+        # Keep the telemetry contract for diagnostic callers. On the first
+        # step, there is reset pose data but no previous contact or gait sample.
+        summary = self._episode_summary(self._last_valid_info["x_position"], True)
+        info = {
+            **dict.fromkeys(STEP_INFO_KEYS, 0.0),
+            "right_foot_tangential_velocity": (0.0, 0.0),
+            "left_foot_tangential_velocity": (0.0, 0.0),
+            "right_foot_contact": False,
+            "left_foot_contact": False,
+            **self._last_valid_info,
+            "target_velocity": self.reward_fn.target_velocity,
+            "torso_contact": False,
+            "torso_contact_body": None,
+            "right_foot_touchdown": False,
+            "left_foot_touchdown": False,
+            "valid_alternating_touchdown": False,
+            "swing_touchdown_event": None,
+            "stance_completion_event": None,
+            "reward_components": components,
+            "termination_reason": "physics_divergence",
+            "push_applied": push_applied,
+            "swing_pulse": swing_pulse,
+            "terrain_preset": self.terrain.preset,
+            "walker_episode": {key: value for key, value in summary.items() if isfinite(value)},
+        }
+        return self._last_valid_obs.copy(), reward, True, False, info
+
     def _termination_reason(
-        self, diverged: bool, torso_contact: bool, z: float, truncated: bool
+        self, torso_contact: bool, z: float, truncated: bool
     ) -> str | None:
-        if diverged:
-            return "physics_divergence"
         if torso_contact:
             return "torso_contact"
         if z < self.termination.min_height:
