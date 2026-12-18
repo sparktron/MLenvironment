@@ -22,6 +22,10 @@ experiment configs through one CLI, with a Flask GUI for experiment management.
 - Walker and arena steps reject malformed or non-finite actions before
   changing simulator state. A walker physics failure ends the episode with
   a finite fall penalty and the last valid observation.
+- Live config batches are validated before any fields are applied. A failed
+  walker batch leaves the existing terrain queue and action latency intact.
+- PyBullet walkers own separate clients. An explicit seed rebuilds that
+  client's world for replay. Unseeded episode resets reuse pooled bodies.
 - **Per-episode terrain sampling** via `terrain.mix` (added 2026-08-11); the
   drawn terrain is reported in `info["terrain_preset"]`.
 - **Terrain rebuilt 2026-11-14** after an audit found three defects (see the

@@ -50,7 +50,7 @@ from rl_framework.physics.locomotion.perturbations import (
     SwingPerturber,
     PushController,
 )
-from rl_framework.physics.locomotion.rewards import WalkerReward
+from rl_framework.physics.locomotion.rewards import VELOCITY_MODES, WalkerReward
 from rl_framework.physics.locomotion.robot import (
     TORSO_STAND_Z,
     build_robot,
@@ -59,9 +59,9 @@ from rl_framework.physics.locomotion.sensing import FootSensor
 from rl_framework.physics.locomotion.terminations import WalkerTermination
 from rl_framework.physics.locomotion.terrain import (
     TerrainManager,
-    parse_terrain_mix,
     uneven_profile,
 )
+from rl_framework.physics.locomotion.validation import validate_terrain_config
 
 __all__ = ["LIVE_PARAMS", "VALID_CLEARANCE_POINTS", "WalkerBulletEnv"]
 
@@ -98,10 +98,12 @@ class WalkerBulletEnv(gym.Env):
         self.cfg = cfg
         self.render_mode = cfg.get("render_mode")
         self._connection = p.connect(p.GUI if self.render_mode == "human" else p.DIRECT)
+        if self._connection < 0:
+            raise RuntimeError("Could not open a PyBullet client for the walker")
         try:
             self._configure(cfg)
         except Exception:
-            p.disconnect(self._connection)
+            self.close()
             raise
 
     def _configure(self, cfg: dict[str, Any]) -> None:
@@ -235,7 +237,7 @@ class WalkerBulletEnv(gym.Env):
         cid = self._connection
         p.resetSimulation(physicsClientId=cid)
         p.setTimeStep(self.sim.timestep, physicsClientId=cid)
-        p.setAdditionalSearchPath(pybullet_data.getDataPath())
+        p.setAdditionalSearchPath(pybullet_data.getDataPath(), physicsClientId=cid)
         p.setGravity(0, 0, self.sim.gravity, physicsClientId=cid)
         self.plane_id = p.loadURDF("plane.urdf", physicsClientId=cid)
         self.terrain.reset_pools()
@@ -317,9 +319,10 @@ class WalkerBulletEnv(gym.Env):
             self._pending_terrain = None
         self.terrain.sample(self._rng)
 
-        # Build the world once; subsequent resets just rewind state. Saves
-        # ~tens of ms per episode (no resetSimulation/loadURDF/createMultiBody).
-        if self.robot_id < 0:
+        # An explicit seed restarts the world as well as the RNGs. Changing
+        # poses alone can leave Bullet's collision state dependent on previous
+        # episodes. Unseeded resets within a run still reuse pooled bodies.
+        if self.robot_id < 0 or seed is not None:
             self._build_world()
         elif self.terrain.mix or terrain_changed or self.terrain.varies_per_episode():
             # World already exists: swap only the terrain bodies.
@@ -710,53 +713,108 @@ class WalkerBulletEnv(gym.Env):
         reset for terrain) is declared on the config types
         (``config.LIVE_PARAM_SET``); this method only dispatches.
 
-        The raw ``self.cfg`` dict is updated too, so future resets and
-        anything reading ``env.cfg`` see the same values.
+        Validate the complete batch before changing simulator or config state.
+        The raw ``self.cfg`` dict is updated on success.
         """
         now, at_reset = LIVE_PARAM_SET.split(params)
-        if at_reset:
-            self._stage_terrain_update(at_reset)
         targets = {
             "reward": self.reward_fn,
             "termination": self.termination,
             "sim": self.sim,
             "domain_randomization": self.domain_rand,
         }
+        updates = {}
         for key, value in now.items():
             section, attr = key.split(".", 1)
             target = targets[section]
-            cast_val = LIVE_PARAM_SET[key].coerce(value, current=getattr(target, attr))
-            setattr(target, attr, cast_val)
-            get_section(self.cfg, section)[attr] = cast_val
-            self._on_live_change(key, cast_val)
-        if {"sim.timestep", "sim.frame_skip"} & params.keys():
-            self._gait_tracker.set_control_timestep(self.sim.control_timestep)
+            raw = self.cfg.get(section)
+            if raw is not None and not isinstance(raw, dict):
+                raise ValueError(f"{section} must be a mapping")
+            updates[key] = LIVE_PARAM_SET[key].coerce(value, current=getattr(target, attr))
 
-    def _on_live_change(self, key: str, value: Any) -> None:
-        """Side effects for the few live keys that touch PyBullet or buffers."""
-        if key == "sim.gravity":
-            p.setGravity(0, 0, float(value), physicsClientId=self._connection)
-        elif key == "sim.timestep":
-            p.setTimeStep(float(value), physicsClientId=self._connection)
-        elif key == "domain_randomization.action_latency_steps":
-            self._latency.clear()
+        if (
+            "reward.velocity_mode" in updates
+            and updates["reward.velocity_mode"] not in VELOCITY_MODES
+        ):
+            raise ValueError(f"reward.velocity_mode must be one of {sorted(VELOCITY_MODES)}")
 
-    def _stage_terrain_update(self, updates: dict[str, Any]) -> None:
-        """Stage terrain changes; they take effect at the next ``reset()``."""
+        terrain = self._prepare_terrain_update(at_reset) if at_reset else None
+        raw_terrain = deepcopy(terrain)
+        control_timestep = None
+        if {"sim.timestep", "sim.frame_skip"} & updates.keys():
+            timestep = updates.get("sim.timestep", self.sim.timestep)
+            frame_skip = updates.get("sim.frame_skip", self.sim.frame_skip)
+            control_timestep = timestep * max(1, frame_skip)
+            if not isfinite(control_timestep) or control_timestep <= 0:
+                raise ValueError(
+                    "sim.timestep must yield a positive finite control timestep"
+                )
+
+        latency = None
+        if "domain_randomization.action_latency_steps" in updates:
+            steps = updates["domain_randomization.action_latency_steps"]
+            if steps < 0:
+                raise ValueError(
+                    "domain_randomization.action_latency_steps must be non-negative"
+                )
+            assert self.action_space.shape is not None
+            latency = ActionLatency()
+            latency.reset(steps, self.action_space.shape)
+
+        self._apply_live_physics(updates)
+        for key, value in updates.items():
+            section, attr = key.split(".", 1)
+            setattr(targets[section], attr, value)
+            get_section(self.cfg, section)[attr] = value
+        if terrain is not None:
+            self._pending_terrain = terrain
+            self.cfg["terrain"] = raw_terrain
+        if control_timestep is not None:
+            self._gait_tracker.set_control_timestep(control_timestep)
+        if latency is not None:
+            self._latency = latency
+
+    def _apply_live_physics(self, updates: dict[str, Any]) -> None:
+        """Apply PyBullet changes before committing the corresponding config."""
+        if self.robot_id < 0:
+            return  # The first reset builds the world with the committed config.
+        cid = self._connection
+        change_gravity = "sim.gravity" in updates
+        change_timestep = "sim.timestep" in updates
+        previous_gravity = None
+        if change_gravity and change_timestep:
+            settings = p.getPhysicsEngineParameters(physicsClientId=cid)
+            previous_gravity = tuple(
+                settings[f"gravityAcceleration{axis}"] for axis in "XYZ"
+            )
+        if change_gravity:
+            p.setGravity(0, 0, updates["sim.gravity"], physicsClientId=cid)
+        try:
+            if change_timestep:
+                p.setTimeStep(updates["sim.timestep"], physicsClientId=cid)
+        except Exception:
+            if previous_gravity is not None:
+                p.setGravity(*previous_gravity, physicsClientId=cid)
+            raise
+
+    def _prepare_terrain_update(self, updates: dict[str, Any]) -> dict[str, Any]:
+        """Build and validate the next-reset terrain without changing state."""
         terrain = deepcopy(
             self._pending_terrain
             if self._pending_terrain is not None
-            else get_section(self.cfg, "terrain")
+            else self.cfg.get("terrain") or {}
         )
         for key, value in updates.items():
             cast_val = LIVE_PARAM_SET[key].coerce(value)
             set_nested(
                 terrain, key.removeprefix("terrain."), deepcopy(cast_val), strict=False
             )
-        parse_terrain_mix(terrain)
-        self._pending_terrain = terrain
-        self.cfg["terrain"] = deepcopy(terrain)
+        validate_terrain_config(terrain, live_update=True)
+        return terrain
 
     def close(self) -> None:
-        if p.isConnected(self._connection):
-            p.disconnect(self._connection)
+        cid = self._connection
+        if cid >= 0 and p.isConnected(cid):
+            p.disconnect(cid)
+        # Client IDs can be reused by a new env after disconnection.
+        self._connection = -1

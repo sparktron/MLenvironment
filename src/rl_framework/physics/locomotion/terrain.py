@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass
+from math import isfinite
 from typing import Any
 
 import numpy as np
@@ -92,13 +93,16 @@ def parse_terrain_mix(
             raise ValueError(f"terrain.mix entries must be mappings, got {entry!r}")
         spec = {k: v for k, v in entry.items() if k != "weight"}
         weight = float(entry.get("weight", 1.0))
-        if weight < 0:
-            raise ValueError("terrain.mix weights must be non-negative")
+        if not isfinite(weight) or weight < 0:
+            raise ValueError("terrain.mix weights must be finite and non-negative")
         spec.setdefault("preset", "flat")
         parsed.append((spec, weight))
     if not parsed:
         raise ValueError("terrain.mix must contain at least one entry")
-    if sum(w for _, w in parsed) <= 0:
+    total = sum(w for _, w in parsed)
+    if not isfinite(total):
+        raise ValueError("terrain.mix weight sum must be finite")
+    if total <= 0:
         raise ValueError("terrain.mix weights must not sum to zero")
     return parsed
 
@@ -130,6 +134,24 @@ def uneven_profile(
     frac = np.clip(position - left, 0.0, 1.0)
     weight = 0.5 - 0.5 * np.cos(np.pi * frac)
     return values[left] * (1.0 - weight) + values[left + 1] * weight
+
+
+def obstacle_parameters(spec: dict[str, Any]) -> tuple[float, float, float, float]:
+    """Read and check obstacle geometry for validation and construction."""
+    height = float(spec.get("obstacle_height", 0.10))
+    spacing = float(spec.get("obstacle_spacing", 1.2))
+    spacing_jitter = float(spec.get("obstacle_spacing_jitter", 0.3))
+    height_jitter = float(spec.get("obstacle_height_jitter", 0.0))
+    if height <= 0:
+        raise ValueError("terrain.obstacle_height must be positive")
+    if spacing_jitter < 0 or spacing <= 2 * spacing_jitter:
+        raise ValueError(
+            "terrain.obstacle_spacing must exceed twice a non-negative "
+            "obstacle_spacing_jitter"
+        )
+    if not 0 <= height_jitter < 1:
+        raise ValueError("terrain.obstacle_height_jitter must be in [0, 1)")
+    return height, spacing, spacing_jitter, height_jitter
 
 
 class TerrainManager:
@@ -315,19 +337,7 @@ class TerrainManager:
         rng: np.random.Generator,
     ) -> None:
         cid = self._connection
-        obstacle_height = float(spec.get("obstacle_height", 0.10))
-        spacing = float(spec.get("obstacle_spacing", 1.2))
-        spacing_jitter = float(spec.get("obstacle_spacing_jitter", 0.3))
-        height_jitter = float(spec.get("obstacle_height_jitter", 0.0))
-        if obstacle_height <= 0:
-            raise ValueError("terrain.obstacle_height must be positive")
-        if spacing_jitter < 0 or spacing <= 2 * spacing_jitter:
-            raise ValueError(
-                "terrain.obstacle_spacing must exceed twice a non-negative "
-                "obstacle_spacing_jitter"
-            )
-        if not 0 <= height_jitter < 1:
-            raise ValueError("terrain.obstacle_height_jitter must be in [0, 1)")
+        obstacle_height, spacing, spacing_jitter, height_jitter = obstacle_parameters(spec)
         # One shape at the tallest possible height; shorter obstacles are the
         # same box sunk into the ground, so jitter needs no new shapes.
         tallest = obstacle_height * (1.0 + height_jitter)

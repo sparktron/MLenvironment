@@ -8,6 +8,7 @@ types cannot express (ranges, signs, cross-field checks) are written out.
 """
 
 from dataclasses import fields
+from math import isfinite
 from typing import Any
 
 from rl_framework.core.config.config import _ensure_int
@@ -24,7 +25,11 @@ from rl_framework.physics.locomotion.config import (
 )
 from rl_framework.physics.locomotion.rewards import VELOCITY_MODES, WalkerReward
 from rl_framework.physics.locomotion.terminations import WalkerTermination
-from rl_framework.physics.locomotion.terrain import TERRAIN_PRESETS
+from rl_framework.physics.locomotion.terrain import (
+    TERRAIN_PRESETS,
+    obstacle_parameters,
+    parse_terrain_mix,
+)
 
 # Reward fields that may legitimately be negative.
 _SIGNED_REWARD_KEYS = {"target_velocity"}
@@ -40,7 +45,9 @@ _NON_NEGATIVE_TERRAIN_KEYS = (
 
 
 def _is_number(value: Any) -> bool:
-    return not isinstance(value, bool) and isinstance(value, (int, float))
+    return (
+        not isinstance(value, bool) and isinstance(value, (int, float)) and isfinite(value)
+    )
 
 
 def _reject_unknown(section: dict[str, Any], valid: set[str], name: str) -> None:
@@ -66,7 +73,11 @@ def _validate_terrain_spec(spec: dict[str, Any], name: str) -> None:
             raise ValueError(f"{name}.{key} must be a non-negative number")
     if "randomize" in spec and not isinstance(spec["randomize"], bool):
         raise TypeError(f"{name}.randomize must be bool")
-    push = spec.get("push_recovery") or {}
+    if preset == "obstacles":
+        obstacle_parameters(spec)
+    push = spec.get("push_recovery")
+    if push is None:
+        push = {}
     if not isinstance(push, dict):
         raise ValueError(f"{name}.push_recovery must be a mapping")
     _reject_unknown(push, set(PUSH_RECOVERY_KEYS), f"{name}.push_recovery")
@@ -79,6 +90,20 @@ def _validate_terrain_spec(spec: dict[str, Any], name: str) -> None:
         not _is_number(push["duration_s"]) or push["duration_s"] <= 0
     ):
         raise ValueError(f"{name}.push_recovery.duration_s must be positive")
+
+
+def validate_terrain_config(terrain: dict[str, Any], *, live_update: bool = False) -> None:
+    """Check the static terrain and every spec that could be sampled on reset."""
+    _validate_terrain_spec(terrain, "environment.terrain")
+    mix = terrain.get("mix")
+    if mix is not None and not live_update:
+        if not isinstance(mix, list) or not mix:
+            raise ValueError("environment.terrain.mix must be a non-empty list")
+        for index, entry in enumerate(mix):
+            if not isinstance(entry, dict):
+                raise ValueError(f"environment.terrain.mix[{index}] must be a mapping")
+    for index, (entry, _) in enumerate(parse_terrain_mix(terrain) or ()):
+        _validate_terrain_spec(entry, f"environment.terrain.mix[{index}]")
 
 
 def validate_config(cfg: dict[str, Any]) -> None:
@@ -177,13 +202,4 @@ def validate_config(cfg: dict[str, Any]) -> None:
         raise ValueError("environment.swing_perturbation must be a mapping")
     SwingPerturbationConfig.from_dict(swing)
 
-    terrain = env_cfg.get("terrain") or {}
-    _validate_terrain_spec(terrain, "environment.terrain")
-    mix = terrain.get("mix")
-    if mix is not None:
-        if not isinstance(mix, list) or not mix:
-            raise ValueError("environment.terrain.mix must be a non-empty list")
-        for index, entry in enumerate(mix):
-            if not isinstance(entry, dict):
-                raise ValueError(f"environment.terrain.mix[{index}] must be a mapping")
-            _validate_terrain_spec(entry, f"environment.terrain.mix[{index}]")
+    validate_terrain_config(env_cfg.get("terrain") or {})
