@@ -19,6 +19,9 @@ experiment configs through one CLI, with a Flask GUI for experiment management.
   legacy walker checkpoint's saved schedule only deserialises on 3.11.
 - Walker env on PD position control by default; 240 Hz physics with
   `frame_skip=4` → 60 Hz control; contact-based termination.
+- Walker and arena steps reject malformed or non-finite actions before
+  changing simulator state. A walker physics failure ends the episode with
+  a finite fall penalty and the last valid observation.
 - **Per-episode terrain sampling** via `terrain.mix` (added 2026-08-11); the
   drawn terrain is reported in `info["terrain_preset"]`.
 - **Terrain rebuilt 2026-11-14** after an audit found three defects (see the
@@ -34,6 +37,9 @@ experiment configs through one CLI, with a Flask GUI for experiment management.
   Behaviour-preserving (rollouts diffed step-for-step against the old envs).
 - Arena with self-play (parallelises across cores) and shared-policy
   (single-process only) paths, plus Bradley-Terry Elo tournament ranking.
+- Arena self-play gives frozen opponents the same velocity readings as the
+  parallel step API. Seeded resets replay empty-league opponents, and optional
+  approach shaping uses a bounded potential across the attack boundary.
 - Flask GUI with a config wizard.
 - Roadmap Priority 1 (runtime and GUI performance) and Priority 2 (evaluation
   and operations) are **complete** per `docs/open_items_todo.md` (2026-08-06).

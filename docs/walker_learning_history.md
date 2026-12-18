@@ -6454,3 +6454,16 @@ prefixes (89a96c67, 4421303f, bfad1298) matched v22's manifest. The scorer's
 report, blocking by a clearly regressed seed, the flat displacement rule,
 rejection of an unregistered v18 or v22 control, shared checkpoints,
 mismatched course layouts and a tampered v22 manifest.
+
+## Walker numerical failure handling
+
+A review probe sent an action with one NaN to the walker. The previous
+observation guard returned a finite observation, but the same transition
+carried a NaN reward into the rollout. The walker now rejects malformed or
+non-finite actions before advancing physics. A non-finite solver reading
+ends the episode with the last valid observation and a finite fall penalty.
+Regression tests inject both bad actions and non-finite solver readings.
+In a smoke test, the walker matched the baseline observations, rewards, and
+episode boundaries over 207 steps across three seeds on uneven terrain with
+sensor noise and action latency. This was a replay check, with no training
+comparison.
