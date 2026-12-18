@@ -8,6 +8,7 @@ from stable_baselines3.common.monitor import Monitor
 from stable_baselines3.common.vec_env import DummyVecEnv
 from stable_baselines3.common.vec_env.base_vec_env import VecEnvWrapper
 from rl_framework.core.registry import make_env
+from rl_framework.games.arena.config import with_approach_discount
 from rl_framework.games.arena.reward_annealing_callback import RewardAnnealingCallback
 from rl_framework.games.arena.self_play_callback import SelfPlayCallback
 from rl_framework.games.arena.self_play_env_wrapper import LeagueSampler, SelfPlayEnvWrapper, SingleAgentArenaEnv
@@ -214,8 +215,8 @@ def _build_arena_selfplay_env(
 
 
 def build_train_vec_env(cfg, paths, render_env_index):
-    env_cfg = cfg["environment"]
     train_cfg = cfg["training"]
+    env_cfg = with_approach_discount(cfg["environment"], train_cfg)
     num_envs = int(train_cfg.get("num_envs", 1))
     self_play_cfg = cfg.get("self_play", {})
     enabled = bool(self_play_cfg.get("enabled", False))

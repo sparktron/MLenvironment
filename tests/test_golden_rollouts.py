@@ -1,4 +1,4 @@
-"""Replay the pre-restructure environment traces without generating new actions."""
+"""Replay golden environment traces without generating new learner actions."""
 
 import gzip
 import json
@@ -35,16 +35,7 @@ def _make_case(case, seed, empty_league):
     if case != "arena_self_play":
         return arena_or_walker
 
-    # Arena action_space() creates a new Box each time. Give the empty-league
-    # fallback one seeded opponent Box so it still executes its real sample().
-    original_action_space = arena_or_walker.action_space
-    opponent_space = original_action_space("agent_1")
-    opponent_space.seed(seed)
-
-    def action_space(agent):
-        return opponent_space if agent == "agent_1" else original_action_space(agent)
-
-    arena_or_walker.action_space = action_space
+    # Exercise the real seeded empty-league opponent from the arena.
     sampler = LeagueSampler(empty_league, seed=seed)
     return SingleAgentArenaEnv(SelfPlayEnvWrapper(arena_or_walker, sampler))
 
