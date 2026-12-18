@@ -165,6 +165,8 @@ class WalkerGaitTracker:
         self._contact_slip_steps = 0
         self._mid_stance_slip_sum = 0.0
         self._mid_stance_steps = 0
+        self._mid_stance_contact_slip_sum = 0.0
+        self._mid_stance_contact_slip_steps = 0
         self._longest_same_foot_sequence = 0
         self._action_delta_sum = 0.0
         self._previous_action = np.zeros(action_size, dtype=np.float32)

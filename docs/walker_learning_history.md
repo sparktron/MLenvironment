@@ -6467,3 +6467,16 @@ In a smoke test, the walker matched the baseline observations, rewards, and
 episode boundaries over 207 steps across three seeds on uneven terrain with
 sensor noise and action latency. This was a replay check, with no training
 comparison.
+
+## Seeded replay across episodes
+
+Replaying from the same seed after other episodes exposed two sources of
+history in the walker. The gait tracker carried forward its mid-stance
+contact-point slip sum and count. PyBullet could also produce a different
+initial observation when reset reused a world with prior contacts. The gait
+tracker now clears both counters per episode. An explicit seed rebuilds
+the world in the walker's own client. Unseeded resets still reuse pooled
+terrain and robot bodies. Regression traces compare observations, rewards,
+episode boundaries and telemetry across separate and reused environments.
+The replay smoke test matched all 2,880 reference transitions across 36 seeds.
+Past mid-stance contact-point slip summaries may include earlier episodes.
