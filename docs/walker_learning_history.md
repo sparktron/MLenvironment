@@ -6480,3 +6480,29 @@ terrain and robot bodies. Regression traces compare observations, rewards,
 episode boundaries and telemetry across separate and reused environments.
 The replay smoke test matched all 2,880 reference transitions across 36 seeds.
 Past mid-stance contact-point slip summaries may include earlier episodes.
+
+### 2026-12-20 — v23 quarter-strength push teacher: result (gate holds, adopted by the registered rule)
+
+Evaluated with the frozen evaluator and scorer, run against a pinned checkout
+of c8f3a74. Commit 1913557 (2026-12-18) changed seeded resets to rebuild the
+PyBullet world. On master, the episodes would differ from those v22 was scored
+on and from the env v23 trained in. Evidence:
+`docs/experiments/v23_weak_teacher/` (manifest, 20 evaluations,
+`scores.json`). All 20 evaluations exited rc=0, from 19:00:52 to 19:55:22 UTC.
+
+- Course gate: **holds**. The Wilson CI is entirely below v18's on seeds 21,
+  22 and 23 (3/5).
+- Pooled differences in fall rate vs v18, in points (negative = fewer falls):
+  flat −1.8 [−3.1, −0.6], uneven −1.8 [−3.7, 0.0],
+  push_180 −2.3 [−4.3, −0.2], push_strong −11.0 [−14.8, −7.4],
+  push_timing −2.8 [−5.0, −0.6], obstacles_3cm −7.5 [−9.4, −5.6],
+  forced_lift −2.8 [−4.8, −0.8].
+- Every retention check passed (flat on 5/5 seeds; no clearly regressed seed
+  on any other condition). `adopt_v23_weak_teacher: true`.
+- Training: teacher KL ended at 2.25–2.85, about 10× v22's teacher.
+
+The pre-registration put adoption at about 8%. This is the first teacher dose
+to beat v18 on the course without losing push robustness. Two seeds did not
+win the course, so the effect is real but not uniform. The dose-series and
+teacher-comparison numbers are in `scores.json` under `reported` and have not
+yet been written up here.
