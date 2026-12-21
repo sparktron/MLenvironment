@@ -196,6 +196,16 @@ Result 2026-12-20: course gate holds (3/5 seeds), all retention checks pass,
 adopted by the registered rule; see the ledger and
 `docs/experiments/v23_weak_teacher/scores.json`.
 
+**v23 result (2026-12-20): adopted as the new walker base, replacing v18.**
+It won the course on 3/5 seeds (3 cm course falls −7.5 points vs v18,
+[−9.4, −5.6]), and every retention check passed; push_strong improved by
+−11.0 points. In the dose series, the course gain shrinks with teacher
+strength, while one update per rollout already protects push recovery.
+Checkpoints:
+`outputs/walker_reward_v22_teacher_obstacle_third_weak_teacher/seed_<s>/checkpoints/final_model.zip`
+(backed up under `~/checkpoint_backups/MLenvironment/`). The evaluation was run
+against c8f3a74, because 1913557 changed seeded resets.
+
 Research decisions the 2026-11-14 review raised and left to the owner: whether
 lateral push recovery is in scope (the robot has no hip roll; v14 assumes yes
 because the owner chose the target the lateral suite measures), a multi-seed
