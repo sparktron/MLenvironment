@@ -6539,3 +6539,58 @@ backed up with SHA256SUMS under
 The backed-up hashes match the evaluation manifest. Like v18, v23 is scored
 under the v22 config with the evaluation envs dropping training-only
 perturbations.
+
+## 2026-12-20 — v23 push_strong replication (pre-registration)
+
+**Question.** v23 (one teacher update per rollout) cut push_strong falls by
+11.0 points vs v18 ([−14.8, −7.4]; 5/5 seeds lower, 3 Wilson-separated:
+21, 22, 25). That comparison was reported, not registered. Does it replicate
+on episodes neither policy has been scored on?
+
+**Design.** Evaluation only, with no training. The checkpoints are fixed:
+v18 and v23 (`walker_reward_v22_teacher_obstacle_third_weak_teacher`), seeds
+21–25, with the hashes in `docs/experiments/v23_weak_teacher/checkpoints.json`.
+The v22 teacher (4 updates) is evaluated as a reported reference.
+
+- Fresh episode block: `12_000_000 + 1000·seed`, unused by any earlier study.
+- 400 episodes per seed and condition (v23 used 200), stochastic actions, as
+  in every earlier walker evaluation.
+- Conditions: push_strong (240 N, the primary), plus push_180 and push_timing
+  (reported). Push terrain definitions are `walker_v14_evaluation.TERRAINS`,
+  unchanged.
+- Env code: **current master**, pinned at the commit that freezes the tools.
+  This deliberately differs from v23's evaluation, which ran against c8f3a74.
+  The adopted policy is characterised in the env that will be used from now
+  on, which includes 1913557's per-seed world rebuild. Both policies are paired
+  under the same env, so the comparison stays fair. A pass shows the gain
+  holds on fresh episodes and survives the env change. A failure cannot by
+  itself tell those two apart, and the ledger will say so.
+
+**Hypothesis H-strong.** v23 falls less than v18 under 240 N pushes.
+
+**Decision rule** (pooled paired difference v23 − v18 on push_strong, same
+`difference` routine as v21–v23):
+
+- **Holds:** upper 95% CI < 0, and v23 has fewer falls than v18 in ≥ 4/5
+  seeds.
+- **Refuted:** the point estimate is ≥ 0, or the upper CI is ≥ +2 points.
+- **Inconclusive:** anything else.
+
+Also reported, with no decision attached: the effect size against the
+original −11.0, push_180 and push_timing differences, per-seed Wilson
+intervals, and the v22 teacher's differences.
+
+**Consequence.** v23's adoption does not depend on this. It passed its own
+registered rules. If H-strong holds, push_strong robustness is cited as a
+property of v23. If it is refuted or inconclusive, the ledger records the
+original −11.0 as unreplicated and STATUS stops quoting it.
+
+**Priors.** Holds ~65%, inconclusive ~20%, refuted ~15%. The original effect
+was 5/5 seeds with a CI well clear of 0, but it was found among 7 reported
+conditions, so some shrinkage is expected. My point estimate for the
+replication is about −7 points.
+
+**Next.** Build `scripts/walker_v23r_evaluation.py` and
+`scripts/walker_v23r_score.py` from the v23 tools, with tests and smoke runs.
+Freeze them in one commit and record the freeze here before any full
+evaluation. Pre-registered at 1922c76.
