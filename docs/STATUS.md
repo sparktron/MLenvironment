@@ -210,7 +210,7 @@ against c8f3a74, because 1913557 changed seeded resets.
 (2026-12-20).** Evaluation only, with no training: v18 vs v23 on a fresh
 episode block (12,000,000 + 1000·seed), 400 episodes per seed, under
 current master. Until it holds, the −11.0 push_strong gain is unreplicated.
-The tools are not yet built.
+The evaluator and scorer are frozen at 596d5f5. No registered episode has run.
 
 Research decisions the 2026-11-14 review raised and left to the owner: whether
 lateral push recovery is in scope (the robot has no hip roll; v14 assumes yes
