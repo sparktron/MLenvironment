@@ -6506,3 +6506,36 @@ to beat v18 on the course without losing push robustness. Two seeds did not
 win the course, so the effect is real but not uniform. The dose-series and
 teacher-comparison numbers are in `scores.json` under `reported` and have not
 yet been written up here.
+
+### 2026-12-20 — v23: dose series and adoption
+
+The teacher dose series (updates per rollout: 0 = v22 control,
+1 = v23, 4 = v22 teacher) from `scores.json`. Each row is the pooled change
+in fall rate vs v18, in points, with the mean number of boxes cleared on the
+repeated 3 cm course (v18: 1.60).
+
+| Dose | obstacles_3cm | push_180 | push_strong | forced_lift | boxes |
+|---|---|---|---|---|---|
+| 0 (control) | −10.9 [−13.0, −8.8] | +12.0 [+9.1, +15.0] | +13.1 | +10.8 | 3.52 |
+| 1 (v23) | −7.5 [−9.4, −5.6] | −2.3 [−4.3, −0.2] | −11.0 | −2.8 | 2.93 |
+| 4 (teacher) | −2.7 [−4.2, −1.1] | −0.8 [−2.9, +1.4] | +0.0 | +0.4 | 1.98 |
+
+The obstacle gain shrinks monotonically with teacher strength, as
+pre-registered. Push robustness does not: one update per rollout already keeps
+every push condition at or better than v18. v23 is better than the full
+teacher on push_strong (−11.0 [−14.6, −7.4]), course (−4.8 [−6.9, −2.8]) and
+forced lift (−3.2 [−5.1, −1.2]). It keeps about 70% of the control's course
+gain (+3.4 [+0.9, +5.9] more falls than control) and avoids every one of the
+control's push regressions (push_strong −24.1, push_timing −19.8 points).
+
+The push_strong gain over v18 was not predicted, and it is a reported
+comparison, not a registered hypothesis. It should be replicated before it is
+cited as a property of v23.
+
+**v23 is adopted as the walker base, replacing v18.** Checkpoints:
+`outputs/walker_reward_v22_teacher_obstacle_third_weak_teacher/seed_<s>/checkpoints/final_model.zip`,
+backed up with SHA256SUMS under
+`~/checkpoint_backups/MLenvironment/walker_reward_v22_teacher_obstacle_third_weak_teacher/`.
+The backed-up hashes match the evaluation manifest. Like v18, v23 is scored
+under the v22 config with the evaluation envs dropping training-only
+perturbations.
