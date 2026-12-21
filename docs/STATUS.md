@@ -206,6 +206,12 @@ Checkpoints:
 (backed up under `~/checkpoint_backups/MLenvironment/`). The evaluation was run
 against c8f3a74, because 1913557 changed seeded resets.
 
+**Next walker experiment: v23 push_strong replication, pre-registered
+(2026-12-20).** Evaluation only, with no training: v18 vs v23 on a fresh
+episode block (12,000,000 + 1000·seed), 400 episodes per seed, under
+current master. Until it holds, the −11.0 push_strong gain is unreplicated.
+The tools are not yet built.
+
 Research decisions the 2026-11-14 review raised and left to the owner: whether
 lateral push recovery is in scope (the robot has no hip roll; v14 assumes yes
 because the owner chose the target the lateral suite measures), a multi-seed
