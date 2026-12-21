@@ -6594,3 +6594,30 @@ replication is about −7 points.
 `scripts/walker_v23r_score.py` from the v23 tools, with tests and smoke runs.
 Freeze them in one commit and record the freeze here before any full
 evaluation. Pre-registered at 1922c76.
+
+### 2026-12-21 — v23 push_strong replication: evaluator and scorer frozen (addendum)
+
+`scripts/walker_v23r_evaluation.py` and `scripts/walker_v23r_score.py` are
+frozen at 596d5f5, before any registered episode was run. The pre-registration
+was committed at 0053596; the entry's last line names its parent, 1922c76.
+
+- Checkpoints are pinned to v23's manifest by sha256 (c3b749f8…), so no new
+  manifest is written.
+- The env is pinned to the `src/` and `scripts/` trees at 596d5f5. Later
+  docs-only commits leave those trees unchanged. Every output records its
+  commit. The evaluator refuses uncommitted changes under `src/` or
+  `scripts/`, and the scorer rejects evaluations from different commits, so
+  nothing may be committed while the evaluations run.
+- "Fewer falls" in the 4/5-seed rule is a strict raw count. The refutation
+  conditions are checked first.
+
+Commands (`PYTHONPATH=scripts`, seeds 21–25, policies v18, weak_teacher and
+teacher; 15 evaluations):
+
+- `python scripts/walker_v23r_evaluation.py --seed <seed> --policy <policy> --out docs/experiments/v23_push_strong_replication/seed_<seed>_<policy>.json.gz`
+- `python scripts/walker_v23r_score.py --dir docs/experiments/v23_push_strong_replication`
+
+Smoke run: seed 21, 2 episodes per condition at base + 500 (outside the
+registered block), all three policies. Every condition ran and the hashes
+matched the manifest. Gate: 780 passed, 85.95% coverage; ruff, policy check
+and mypy clean.
