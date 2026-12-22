@@ -208,10 +208,18 @@ against c8f3a74, because 1913557 changed seeded resets.
 
 **v23 push_strong replication (2026-12-22): holds, at about half the original
 size.** On fresh episodes under current master, v23 falls 5.4 points less than
-v18 under 240 N pushes ([−7.95, −2.75], 4/5 seeds; seed 23 shows no gain). The
-original unregistered estimate was −11.0; cite −5.4. Evidence is in
-`docs/experiments/v23_push_strong_replication/`. No next walker experiment is
-registered.
+v18 under 240 N pushes ([−7.95, −2.75], 4/5 seeds). The
+original unregistered estimate was −11.0; cite −5.4. Seed 23 showed no gain
+here, but did on a later diagnostic block (−10.0 ± 3.0), so it is not treated
+as an exception. Evidence is in
+`docs/experiments/v23_push_strong_replication/` and
+`docs/experiments/v23_seed23_push_diagnostic_2026-12-22/`.
+
+**Next: v24, pre-registered 2026-12-22; nothing built or trained yet.** Another
+5M steps per seed from v23 with the same settings and v18 still the teacher.
+The primary is boxes cleared on the 3 cm course against v23, with push, uneven,
+forced-lift, course-fall and flat retention, over two fresh episode blocks.
+The launcher, evaluator and scorer must be frozen before training.
 
 Research decisions the 2026-11-14 review raised and left to the owner: whether
 lateral push recovery is in scope (the robot has no hip roll; v14 assumes yes
