@@ -6726,3 +6726,51 @@ episodes from 90,000,000 (not a registered block). It asks whether:
 2. gains for some push directions or stances are offset by losses for others.
 
 No cause has been identified. v23 stays the walker base.
+
+### 2026-12-22 — Seed 23 diagnostic: result — the missing gain does not repeat (post-hoc)
+
+This is the diagnostic left open in the entry above. It ran push_strong with
+v18 and final v23 at 400 paired episodes per seed, and v23's four earlier
+checkpoints at 200, on episodes from 90,000,000 + 10,000·seed. `src/` and
+`scripts/` were identical to the replication's. It is exploratory: no
+decision rule was registered.
+
+**Seed 23 improves on these episodes: 137 → 97 falls out of 400,
+−10.0 ± 3.0 points.** v23 − v18, paired, ± 1 SE:
+
+| Seed | Original (200) | Replication (400) | Diagnostic (400) | Combined |
+|---|---|---|---|---|
+| 21 | −22.5 ± 4.3 | −9.0 ± 3.3 | −14.2 ± 3.2 | −14.1 ± 2.0 |
+| 22 | −13.0 ± 4.7 | −7.5 ± 3.3 | −11.8 ± 3.4 | −10.2 ± 2.1 |
+| 23 | −5.5 ± 4.7 | +0.5 ± 3.3 | −10.0 ± 3.0 | −5.3 ± 2.0 |
+| 24 | −5.5 ± 4.0 | −3.2 ± 2.7 | −6.5 ± 2.9 | −4.9 ± 1.8 |
+| 25 | −8.5 ± 2.6 | −7.8 ± 2.0 | −7.8 ± 2.2 | −7.9 ± 1.3 |
+| Mean | −11.0 | −5.4 | −10.1 ± 1.3 | |
+
+**Conclusion.** Seed 23 has a gain, of ordinary size: close to seed 24's, and
+not separated from the other four (z = 1.6). The replication's +0.5 was
+probably mostly an unlucky draw of episodes, which the entry above had not
+excluded. The spread between seeds remains (Q, 4 df, p = 0.005), with seed 21
+at the large end.
+
+**Both open explanations fail.**
+
+- *Gained, then lost by the final checkpoint:* refuted. At about 1M-step
+  intervals seed 23 is −6.5, −5.5, −6.5, −3.0 (each ± 4–5), then −10.0.
+- *Offsetting gains and losses:* not seen. Falls per push drop 2.3 ± 1.0
+  points for pushes in each direction, and no stance or stance × direction
+  group gets worse.
+
+**Side findings.**
+
+- The pooled effect here (−10.1) is larger than the replication's (−5.4;
+  z = 2.5) on the same code and checkpoints. So the env change (1913557) is
+  not needed to explain the replication's shrinkage, and episode blocks vary
+  more than their SEs suggest. −5.4 stays the cited, registered figure, but it
+  may be conservative.
+- In seeds 21–23, v18's weakest case is a push toward +y with only the right
+  foot down (11–20% falls per push). v23 lowers it to 7–13%, still the
+  weakest or close to it.
+
+No verdict changes, and nothing here argues for treating seed 23 differently
+in v24. Evidence and script: `docs/experiments/v23_seed23_push_diagnostic_2026-12-22/`.
