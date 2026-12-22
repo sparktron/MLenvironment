@@ -6774,3 +6774,110 @@ at the large end.
 
 No verdict changes, and nothing here argues for treating seed 23 differently
 in v24. Evidence and script: `docs/experiments/v23_seed23_push_diagnostic_2026-12-22/`.
+
+## 2026-12-22 — v24: another 5M steps with the quarter-strength push teacher (pre-registration)
+
+**Question.** v23 added 5M steps to v18 and gained on the repeated 3 cm
+course without losing push recovery. Does a second 5M steps under the same
+settings extend the course gain, and does push recovery still hold?
+
+**Design.** One new arm, seeds 21–25. Each seed starts from its v23 final
+model and normalizer (`walker_reward_v22_teacher_obstacle_third_weak_teacher`,
+35,008,512 steps, hashes in `docs/experiments/v23_weak_teacher/checkpoints.json`)
+and adds 5M requested steps. Unchanged from v23: the v22 config, workers
+(8 push / 8 uneven / 8 repeated 3 cm boxes), PPO learning rate (constant
+0.0003), and one teacher Adam step per rollout (0.0003, gradient norm cap
+0.5, push workers only). Outputs go under the new experiment name
+`walker_reward_v24_weak_teacher_continuation`. Only the final checkpoint is a
+candidate.
+
+**The teacher stays v18.** The loss is still `KL(v18 || candidate)`, with v18's
+own normalizer. This keeps training steps as the only intended change.
+Copying v23's launcher with v23 as `source` would silently make v23 the
+teacher, because one path sets both roles there. The v24 launcher must pass
+the resume model and the teacher separately, and a test must check it. A v23
+teacher is a different experiment. The cost of this choice is that v18 is the
+weaker policy on push_strong, so the loss may pull against v23's gain there.
+
+**Evaluation.** Policies v18, v23 and v24, on current master. Two fresh
+episode blocks, `13_000_000 + 1000 * seed` and `14_000_000 + 1000 * seed`,
+with 200 stochastic episodes per policy, seed, condition and block (400 in
+total). Two blocks because the seed 23 diagnostic found that blocks differ by
+more than their SEs suggest. Conditions and protocol are v23's: flat, uneven,
+push_180, push_strong, push_timing, the randomized-spacing repeated 3 cm
+course with per-box trace, and forced lift at dose 0.4. All outputs must come
+from one commit with clean `src/` and `scripts/`.
+
+**Primary metric: boxes cleared, not course falls.** This departs from v23's
+gate. It was chosen from v23's saved evaluation, before any v24 checkpoint
+exists. v23 falls in 199 of 200 course episodes on seeds 24 and 25, so falls
+can barely show a gain there. Mean boxes cleared still separates policies
+(v23 − v18: +2.27, +2.15, +1.24, +0.49, +0.46 for seeds 21–25). Course falls
+are kept as a guard below.
+
+**Decision rules.** The reference is v23, the current base. Intervals are 95%
+from 2,000 paired bootstrap draws within seed (RNG seed 0), over both blocks
+together unless stated.
+
+- **Primary: course gate.** A seed wins when the interval for its mean paired
+  difference in boxes cleared (v24 − v23) is entirely above 0, and loses when
+  it is entirely below 0.
+  - *Holds:* at least 3/5 seeds win, no seed loses, the pooled difference is
+    at least +0.3 boxes, and it is above 0 in each block separately.
+  - *Refuted:* 0–1 seeds win, or the pooled difference is ≤ 0.
+  - *Inconclusive:* anything else. Refutation is checked first.
+- **Retention.** For push_180, push_strong, push_timing, uneven, forced lift
+  and course falls, the upper end of the interval for the pooled paired fall
+  difference (v24 − v23) must be at most +5 points, and no seed's v24 Wilson
+  interval may lie entirely above v23's. For flat, at least 4/5 seeds must
+  have falls within +10 points of v23 and displacement at least 90% of v23's,
+  both in the same seed.
+- **Adoption.** v24 replaces v23 only if the course gate holds and every
+  retention check passes. Otherwise v23 stays the base.
+
+The +0.3 floor is about a quarter of v23's own gain over v18 (+1.32). Below
+that, 5M more steps is not worth a change of base even if the gain is real.
+
+**Reported, not scored.** v24 − v18 and v23 − v18 on every condition; every
+pooled difference per block; per-box reach and clearance; course
+displacement; push transitions, pulses and final teacher KL. The v24 − v18
+push figures matter because small losses allowed at each generation can add
+up.
+
+**Confounds, stated in advance.**
+
+- There is no matched arm. A pass shows that this continuation improved v23,
+  not that the teacher was needed for it: v22's control also gained on the
+  course with no teacher, at the cost of push recovery.
+- Training code has changed since v23 trained at c8f3a74 (notably 1913557,
+  seeded resets, and ba2e820, non-finite guards). v24 trains on current
+  master, so steps are the only intended change but not the only one.
+- Resuming reseeds the run with the same seed number, as every continuation
+  here has. Worker reset streams therefore restart from the same seeds v23
+  used. The optimizer for the teacher loss also starts fresh.
+- The intervals cover episodes within these five training seeds, not
+  variation between training seeds.
+- KL to v18 had reached 2.25–2.85 by the end of v23. If it keeps growing, the
+  teacher's hold on push recovery may weaken.
+
+**Priors, stated before any v24 checkpoint exists:**
+
+| Prediction | Prior |
+|---|---|
+| Course gate holds | ~50% |
+| Course gate refuted | ~25% |
+| All three push retention checks pass | ~60% |
+| Uneven, forced lift, course falls and flat retention all pass | ~70% |
+| v24 adopted | ~30% |
+| Final teacher KL is higher than v23's in ≥ 3/5 seeds (reported) | ~65% |
+
+**What follows each outcome.** *Adopted:* v24 becomes the base. *Course gate
+holds but push retention fails:* v23 stays, and the next question is teacher
+strength or teacher identity, not more steps. *Refuted:* this mix has
+plateaued by v23, and the next change is to the training mix or the box
+height. *Inconclusive:* v23 stays, with no extra seeds or episodes added to
+v24 to rescue it.
+
+**Next.** Build the launcher, evaluator and scorer with tests and a smoke run,
+then freeze them in one commit and record it here. No v24 training starts
+before that. Nothing has been built or trained yet.
