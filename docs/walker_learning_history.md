@@ -6621,3 +6621,54 @@ Smoke run: seed 21, 2 episodes per condition at base + 500 (outside the
 registered block), all three policies. Every condition ran and the hashes
 matched the manifest. Gate: 780 passed, 85.95% coverage; ruff, policy check
 and mypy clean.
+
+## 2026-12-22 — v23 push_strong replication: result — H-strong holds, at about half the original size
+
+All 15 evaluations ran 2026-12-21 (19:48–20:19Z, all rc=0) at f58b3b5, whose
+`src/` and `scripts/` match the freeze (596d5f5). Scored 2026-12-22 with the
+frozen scorer and no deviations.
+
+**Verdict: holds.** Pooled v23 − v18 on push_strong is **−5.4 points,
+95% CI [−7.95, −2.75]**, and v23 has fewer falls in 4/5 seeds.
+
+push_strong falls out of 400:
+
+| Seed | v18 | v23 | v22 teacher | v23 − v18 (points) |
+|---|---|---|---|---|
+| 21 | 171 | 135 | 156 | −9.0 |
+| 22 | 166 | 136 | 179 | −7.5 |
+| 23 | 125 | 127 | 113 | +0.5 |
+| 24 | 81 | 68 | 82 | −3.25 |
+| 25 | 50 | 19 | 58 | −7.75 |
+| Pooled | 29.65% | 24.25% | 29.4% | −5.4 |
+
+Reported, with no decision attached (points):
+
+| Condition | v23 − v18 | v22 teacher − v18 | v23 − v22 teacher |
+|---|---|---|---|
+| push_180 | −2.2 [−3.5, −0.9] | −0.25 [−1.75, +1.2] | −1.95 [−3.3, −0.6] |
+| push_strong | −5.4 [−7.95, −2.75] | −0.25 [−2.95, +2.35] | −5.15 [−7.65, −2.45] |
+| push_timing | −4.1 [−5.75, −2.45] | −1.4 [−3.15, +0.4] | −2.7 [−4.25, −1.15] |
+
+**What this supports.**
+
+- The direction replicates on fresh episodes under current master. The size
+  does not: −5.4 is 49% of the original −11.0, and −11.0 lies outside the new
+  CI. **Cite −5.4, not −11.0.**
+- Some shrinkage was expected, because push_strong was picked out as the
+  largest of seven reported differences. The env also changed (1913557). This
+  study cannot separate the two.
+- It passed the seed rule with nothing to spare. Seed 23 shows no gain, and
+  only seed 25's Wilson intervals separate (originally 21, 22 and 25).
+- The registered CI resamples episodes within these five seeds, so it does not
+  cover variation between training seeds. A post-hoc t interval over the five
+  seed differences is [−10.3, −0.5]: still below 0, but only just.
+- The v22 teacher (4 updates) again matches v18 on push_strong, so the gain is
+  specific to the one-update arm. Why a weaker teacher does better than a
+  stronger one here is untested.
+
+**Prior check.** Holds was given 65%, with an expected effect of about −7.
+
+**Consequence.** As registered, push_strong robustness is now cited as a
+property of v23, at the replicated size. v23 stays the walker base.
+Evidence: `docs/experiments/v23_push_strong_replication/`.

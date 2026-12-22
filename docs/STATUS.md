@@ -198,19 +198,20 @@ adopted by the registered rule; see the ledger and
 
 **v23 result (2026-12-20): adopted as the new walker base, replacing v18.**
 It won the course on 3/5 seeds (3 cm course falls −7.5 points vs v18,
-[−9.4, −5.6]), and every retention check passed; push_strong improved by
-−11.0 points. In the dose series, the course gain shrinks with teacher
+[−9.4, −5.6]), and every retention check passed. Falls under 240 N
+pushes (push_strong) are 5.4 points lower than v18's (replicated, see below). In the dose series, the course gain shrinks with teacher
 strength, while one update per rollout already protects push recovery.
 Checkpoints:
 `outputs/walker_reward_v22_teacher_obstacle_third_weak_teacher/seed_<s>/checkpoints/final_model.zip`
 (backed up under `~/checkpoint_backups/MLenvironment/`). The evaluation was run
 against c8f3a74, because 1913557 changed seeded resets.
 
-**Next walker experiment: v23 push_strong replication, pre-registered
-(2026-12-20).** Evaluation only, with no training: v18 vs v23 on a fresh
-episode block (12,000,000 + 1000·seed), 400 episodes per seed, under
-current master. Until it holds, the −11.0 push_strong gain is unreplicated.
-The evaluator and scorer are frozen at 596d5f5. No registered episode has run.
+**v23 push_strong replication (2026-12-22): holds, at about half the original
+size.** On fresh episodes under current master, v23 falls 5.4 points less than
+v18 under 240 N pushes ([−7.95, −2.75], 4/5 seeds; seed 23 shows no gain). The
+original unregistered estimate was −11.0; cite −5.4. Evidence is in
+`docs/experiments/v23_push_strong_replication/`. No next walker experiment is
+registered.
 
 Research decisions the 2026-11-14 review raised and left to the owner: whether
 lateral push recovery is in scope (the robot has no hip roll; v14 assumes yes
