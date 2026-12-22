@@ -6672,3 +6672,57 @@ Reported, with no decision attached (points):
 **Consequence.** As registered, push_strong robustness is now cited as a
 property of v23, at the replicated size. v23 stays the walker base.
 Evidence: `docs/experiments/v23_push_strong_replication/`.
+
+### 2026-12-22 — Why does seed 23 show no push_strong gain? (post-hoc, interim)
+
+Exploratory analysis of saved data; nothing here was registered, and no
+verdict changes. It compares the same v18 and v23 checkpoints on the original
+v23 block (200 episodes per seed) and the replication block (400).
+
+push_strong, v23 − v18 in points, paired, ± 1 SE. "Combined" weights the two
+blocks by inverse variance:
+
+| Seed | Original | Replication | Combined |
+|---|---|---|---|
+| 21 | −22.5 ± 4.3 | −9.0 ± 3.3 | −13.9 ± 2.6 |
+| 22 | −13.0 ± 4.7 | −7.5 ± 3.3 | −9.3 ± 2.7 |
+| 23 | −5.5 ± 4.7 | +0.5 ± 3.3 | −1.5 ± 2.7 |
+| 24 | −5.5 ± 4.0 | −3.2 ± 2.7 | −4.0 ± 2.2 |
+| 25 | −8.5 ± 2.6 | −7.8 ± 2.0 | −8.0 ± 1.6 |
+
+**The gain differs between seeds.** Cochran's Q (4 df) gives p = 0.16 on the
+replication alone, 0.024 on the original block and **0.008 combined**.
+
+**That is not evidence that seed 23 alone is the exception.**
+
+- Seed 21's large gain contributes more than seed 23's small one: without
+  seed 21, p = 0.086; without seed 23, p = 0.037.
+- Seed 23 against the other four is z = 2.3 (p = 0.02). It was picked because
+  it was lowest, so with five seeds to pick from this is weak evidence.
+- Seed 23 is not separated from seed 24, or from zero. A small gain remains
+  possible.
+- The blocks ran on different env code (before and after 1913557), and the
+  original block is where the gain was first noticed.
+
+**Explanations the evidence rules out or counts against.**
+
+- *Episode sampling noise as the whole explanation for the spread between
+  seeds:* unlikely (p = 0.008, above). It is not excluded for seed 23 itself.
+- *Less push training:* ruled out. Push transitions are identical across seeds
+  and push pulses match to within 0.3%.
+- *A visibly abnormal training run:* not seen. Averaged over the last fifth of
+  training, seed 23's teacher KL (2.25; seeds 2.20–2.60) and clip fraction
+  (0.459; 0.438–0.463) are within the seeds' range. So is its drop in training
+  fall rate from the first fifth to the last (13 points; 7–16).
+- *v18 seed 23 had no room to improve:* counted against. It fell 125/400,
+  the middle of the five, while seeds 24 (81) and 25 (50) started lower and
+  still fell less under v23.
+
+**Still open.** A diagnostic was running when this was written: push_strong
+for v18 and v23's five checkpoints per seed, with the state at each push, on
+episodes from 90,000,000 (not a registered block). It asks whether:
+
+1. seed 23 gained partway through training and lost it by the final checkpoint;
+2. gains for some push directions or stances are offset by losses for others.
+
+No cause has been identified. v23 stays the walker base.
