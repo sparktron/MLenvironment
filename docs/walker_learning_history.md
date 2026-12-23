@@ -6881,3 +6881,49 @@ v24 to rescue it.
 **Next.** Build the launcher, evaluator and scorer with tests and a smoke run,
 then freeze them in one commit and record it here. No v24 training starts
 before that. Nothing has been built or trained yet.
+
+### 2026-12-23 — v24: launcher, evaluator and scorer frozen (addendum)
+
+Frozen at 9862ce6, before any v24 training run. The rules are those registered
+above, unchanged.
+
+- `scripts/walker_train_v24.py` resumes from v23 and gives `PushTeacher` v18
+  as a separate path. It checks both against v23's committed manifest
+  (c3b749f8…) and refuses uncommitted changes under `src/` or `scripts/`. A
+  test checks that the two paths differ and are the right way round.
+- `scripts/walker_v24_evaluation.py` uses v23's conditions and protocol on
+  v18, v23 and v24, one output per policy, seed and block (30 in total). Each
+  records its commit.
+- `scripts/walker_v24_score.py` pins v18 and v23 to v23's manifest. It rejects
+  mixed commits, wrong episode seeds, differing course layouts and shared
+  checkpoints.
+- Final teacher KL, push transitions and pulses are read from the training
+  logs at write-up. The scorer does not cover them.
+
+Training, one seed at a time (21–25):
+
+```
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONUNBUFFERED=1 PYTHONPATH=scripts \
+  python scripts/walker_train_v24.py --seed <seed>
+```
+
+Then, with no commits while the evaluations run:
+
+```
+PYTHONPATH=scripts python scripts/walker_v24_evaluation.py \
+  --manifest docs/experiments/v24_weak_teacher_continuation/checkpoints.json
+PYTHONPATH=scripts python scripts/walker_v24_evaluation.py \
+  --seed <seed> --policy <v18|v23|v24> --block <13000000|14000000> \
+  --out-dir docs/experiments/v24_weak_teacher_continuation
+PYTHONPATH=scripts python scripts/walker_v24_score.py \
+  --dir docs/experiments/v24_weak_teacher_continuation
+```
+
+**Smoke runs (seed 21).** Training completed two 24-worker rollouts in a
+scratch directory, with 4,096 push transitions and 31 pulses. The first logged
+teacher KL was 2.41, in line with v23's final 2.25–2.85, as expected with v18
+as teacher; with v23 as teacher it would start near 0. Evaluation ran 2
+episodes per condition at base + 500 in both blocks for all three policies,
+with v24 pointed at the smoke checkpoint. All seven conditions ran and course
+layouts matched. No result was scored. Gate: 812 passed, 86% coverage; ruff,
+policy check and mypy clean.

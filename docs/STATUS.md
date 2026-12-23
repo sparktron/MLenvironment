@@ -215,11 +215,11 @@ as an exception. Evidence is in
 `docs/experiments/v23_push_strong_replication/` and
 `docs/experiments/v23_seed23_push_diagnostic_2026-12-22/`.
 
-**Next: v24, pre-registered 2026-12-22; nothing built or trained yet.** Another
+**Next: v24, pre-registered 2026-12-22, tools frozen at 9862ce6; not trained yet.** Another
 5M steps per seed from v23 with the same settings and v18 still the teacher.
 The primary is boxes cleared on the 3 cm course against v23, with push, uneven,
 forced-lift, course-fall and flat retention, over two fresh episode blocks.
-The launcher, evaluator and scorer must be frozen before training.
+Commands are in the ledger's freeze addendum.
 
 Research decisions the 2026-11-14 review raised and left to the owner: whether
 lateral push recovery is in scope (the robot has no hip roll; v14 assumes yes
