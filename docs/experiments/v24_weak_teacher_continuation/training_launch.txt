@@ -1,0 +1,36 @@
+2026-12-23T18:35:10Z
+43faf250113b015edbdc5e61350e82b2d70f4ebc
+## master...origin/master
+Python 3.11.16
+{'stable-baselines3': '2.8.0', 'pybullet': '3.2.7', 'torch': '2.15.0', 'numpy': '2.2.6', 'gymnasium': '1.2.3'}
+CPU(s):                                  20
+Model name:                              Intel(R) Core(TM) i9-10900K CPU @ 3.70GHz
+66be66c8b871c13dcac5011e98a0ec5489b7a68b9de39dd0928eb307e156dc58  src/rl_framework/configs/experiments/walker_reward_v22_teacher_obstacle_third.yaml
+c0ca4f78ac7db56d5033ecf6b9f49deb07bbcd933d80fedeac08fd1894e02b98  scripts/walker_train_v24.py
+e10b4506f04bc5523ec1fdb7e177f3d06d6261ce3ec6939278a629ff30fd113d  scripts/walker_train_v23.py
+572c32891adb22ed3ddcef45ffbaf3d654dfa189a0587a8d0ce04b15734d84bc  scripts/walker_train_v22.py
+8f50bdcee423abdd612d9a958df2bfaff1e75df89c06ec9fcfda45fb154577ef  scripts/walker_train_obstacle_teacher.py
+c3b749f80c25045643d2d98def6fd1b96ebbd52543acd9eaad318a59fb742fac  docs/experiments/v23_weak_teacher/checkpoints.json
+Resume (v23) and teacher (v18) hashes: docs/experiments/v23_weak_teacher/checkpoints.json, checked by the launcher
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONUNBUFFERED=1 PYTHONPATH=scripts nice -n 10
+python scripts/walker_train_v24.py --seed 21
+python scripts/walker_train_v24.py --seed 22
+python scripts/walker_train_v24.py --seed 23
+python scripts/walker_train_v24.py --seed 24
+python scripts/walker_train_v24.py --seed 25
+
+Two launches were killed by systemd-oomd (memory pressure) while starting or
+early in seed 21: the one above, about 137k steps in, and one at
+2026-12-24T03:57:38Z during worker start-up. Neither had saved a checkpoint;
+their output was set aside. Seed 21 restarted from v23, same commit and
+commands, in its own systemd unit with a memory-pressure watchdog:
+2026-12-24T03:59:52Z
+43faf250113b015edbdc5e61350e82b2d70f4ebc
+
+Seeds 21 and 22 finished from the main checkout. The launcher then refused
+seed 23 because another session had added an uncommitted file under scripts/
+(phase3_robustness.py). Seeds 23-25 ran the same commands from a clean detached
+worktree of the same commit, with PYTHONPATH=src:scripts of that worktree and
+outputs/ linked to the main checkout:
+2026-12-24T05:21:10Z
+43faf250113b015edbdc5e61350e82b2d70f4ebc
