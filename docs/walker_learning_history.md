@@ -6957,3 +6957,21 @@ a clean detached worktree of the same commit. Details are in
 The evaluation manifest is `checkpoints.json` in the same directory (sha256
 027f8e27…). Final models are backed up with SHA256SUMS under
 `~/checkpoint_backups/MLenvironment/walker_reward_v24_weak_teacher_continuation/`.
+
+## Phase 3 robustness benchmark
+
+The [fixed evaluation protocol](experiments/phase3_robustness/README.md)
+started with the v18 checkpoint trained on seed 21. Across evaluation seeds
+31001–31008 it passed the walking screen on flat and lateral-push terrain
+(8/8 each) and on six uneven episodes. All eight randomized 2.5 cm obstacle
+courses ended in falls, at a mean of 162 steps. Zero actions and synchronized
+joint pulses passed none of the flat episodes.
+
+All eight push rollouts survived the recovery window and cleared the forward
+speed threshold at the first possible sample. This refuted the expectation
+that forward recovery time would distinguish v18's responses at 180 N.
+The added same-seed flat comparison measured 9.7 cm median peak lateral
+offset. A repeat baseline run matched every shared episode metric exactly.
+These are evaluation results for one trained checkpoint. The
+[per-episode report](experiments/phase3_robustness/v18_seed21.json) records
+the checkpoint and normalizer hashes for later comparisons.
