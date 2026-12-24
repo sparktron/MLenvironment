@@ -6927,3 +6927,33 @@ episodes per condition at base + 500 in both blocks for all three policies,
 with v24 pointed at the smoke checkpoint. All seven conditions ran and course
 layouts matched. No result was scored. Gate: 812 passed, 86% coverage; ruff,
 policy check and mypy clean.
+
+### 2026-12-24 — v24: training complete (addendum)
+
+All five seeds trained at 43faf25 (frozen tools, 9862ce6). Each ran from
+35,008,512 to 40,009,728 steps in one run with 813 teacher updates. Weights and
+normalizers are finite, and the v18 and v23 sources match v23's manifest.
+Nothing has been evaluated.
+
+| Seed | Teacher KL, last | Teacher KL, mean of last 20 | v23, mean of last 20 | Push transitions | Push pulses |
+|---|---|---|---|---|---|
+| 21 | 2.25 | 2.48 | 2.40 | 1,667,072 | 12,462 |
+| 22 | 3.47 | 3.26 | 2.81 | 1,667,072 | 12,471 |
+| 23 | 3.13 | 2.96 | 2.41 | 1,667,072 | 12,479 |
+| 24 | 3.56 | 3.40 | 2.63 | 1,667,072 | 12,479 |
+| 25 | 2.69 | 2.82 | 2.25 | 1,667,072 | 12,491 |
+
+Over the last 20 updates every seed sits further from v18 than v23 did. One
+update per rollout did not hold the KL level over a second 5M steps. This does
+not say whether behaviour improved or regressed.
+
+**Interruptions.** Two launches of seed 21 were killed by systemd-oomd under
+memory pressure, before any checkpoint was saved, and seed 21 restarted from
+v23. 24 workers use about 10.5 GB. After seed 22 the launcher refused seed 23
+because of an unrelated uncommitted file under `scripts/`. Seeds 23–25 ran from
+a clean detached worktree of the same commit. Details are in
+`docs/experiments/v24_weak_teacher_continuation/training_launch.txt`.
+
+The evaluation manifest is `checkpoints.json` in the same directory (sha256
+027f8e27…). Final models are backed up with SHA256SUMS under
+`~/checkpoint_backups/MLenvironment/walker_reward_v24_weak_teacher_continuation/`.
