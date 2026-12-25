@@ -218,12 +218,16 @@ as an exception. Evidence is in
 `docs/experiments/v23_push_strong_replication/` and
 `docs/experiments/v23_seed23_push_diagnostic_2026-12-22/`.
 
-**Next: v24, pre-registered 2026-12-22, trained
-2026-12-24, not evaluated yet.** Another
-5M steps per seed from v23 with the same settings and v18 still the teacher.
-The primary is boxes cleared on the 3 cm course against v23, with push, uneven,
-forced-lift, course-fall and flat retention, over two fresh episode blocks.
-Commands are in the ledger's freeze addendum.
+**v24 result (2026-12-24): not adopted; v23 stays the base.** Another 5M steps
+from v23 cleared +0.26 [+0.11, +0.41] more boxes on the 3 cm course, but only
+1/5 seeds won and the pooled gain is under the registered +0.3 floor, so the
+course gate is refuted. Every retention check passed. v24 also fell less than
+v23 under pushes, on uneven ground and in forced lift; those are reported
+comparisons, not replicated findings. Evidence is in
+`docs/experiments/v24_weak_teacher_continuation/`.
+
+**Next:** as registered, change the training mix or the box height, not the
+number of steps. Neither is designed yet.
 
 Research decisions the 2026-11-14 review raised and left to the owner: whether
 lateral push recovery is in scope (the robot has no hip roll; v14 assumes yes

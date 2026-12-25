@@ -6958,6 +6958,68 @@ The evaluation manifest is `checkpoints.json` in the same directory (sha256
 027f8e27…). Final models are backed up with SHA256SUMS under
 `~/checkpoint_backups/MLenvironment/walker_reward_v24_weak_teacher_continuation/`.
 
+### 2026-12-24 — v24: result (addendum)
+
+**Course gate refuted; v24 not adopted. v23 stays the base.** All 30 outputs
+ran at 43faf25 from the clean worktree and passed the scorer's provenance,
+episode-seed and layout checks. 400 episodes per policy, seed and condition.
+
+**Primary, boxes cleared on the 3 cm course (v24 − v23).**
+
+| Seed | v23 | v24 | Difference [95%] | Win |
+|---|---|---|---|---|
+| 21 | 2.73 | 3.01 | +0.28 [−0.04, +0.62] | no |
+| 22 | 5.79 | 6.02 | +0.24 [−0.26, +0.73] | no |
+| 23 | 3.56 | 3.86 | +0.29 [−0.11, +0.70] | no |
+| 24 | 1.02 | 1.14 | +0.12 [−0.09, +0.32] | no |
+| 25 | 1.65 | 2.01 | +0.36 [+0.12, +0.60] | yes |
+| Pooled | 2.95 | 3.21 | +0.26 [+0.11, +0.41] | |
+
+One seed wins and none loses. One win is refuted under the registered rule.
+The pooled difference is also under the +0.3 floor. By block it is +0.37
+[+0.15, +0.60] and +0.15 [−0.09, +0.37].
+
+"Refuted" here means the gain is too small and too uneven to change the base.
+It does not mean no gain: all five seeds point up and the pooled interval is
+above 0. The second 5M steps bought about a fifth of what the first did on
+the same episodes (v23 − v18: +1.25 [+1.12, +1.38]).
+
+**Retention: every check passes.** Fall differences in points, both blocks:
+
+| Condition | v24 − v23 | v24 − v18 | v23 − v18 |
+|---|---|---|---|
+| flat | −0.4 [−0.8, 0.0] | −1.7 [−2.3, −1.1] | −1.3 [−2.0, −0.6] |
+| uneven | −1.5 [−2.4, −0.4] | −4.2 [−5.4, −3.0] | −2.7 [−4.1, −1.5] |
+| push_180 | −0.7 [−1.8, +0.4] | −5.0 [−6.4, −3.7] | −4.3 [−5.7, −3.0] |
+| push_strong | −3.6 [−6.0, −1.2] | −11.9 [−14.4, −9.5] | −8.3 [−10.9, −5.8] |
+| push_timing | −2.4 [−3.7, −1.2] | −6.1 [−7.6, −4.6] | −3.7 [−5.3, −2.1] |
+| forced lift | −2.5 [−3.7, −1.4] | −7.2 [−8.7, −5.7] | −4.7 [−6.3, −3.1] |
+| course falls | −1.6 [−3.4, +0.2] | −8.2 [−9.7, −6.8] | −6.6 [−8.1, −5.2] |
+
+Flat passes in 5/5 seeds. No seed clearly regressed anywhere. The largest
+single-seed rise is seed 22 on push_180 (10 → 19 falls of 400).
+
+v24 falls less than v23 on push_strong, push_timing, uneven and forced lift.
+The registered rules only tested these for harm, so the gains are reported
+comparisons, not findings. They need their own pre-registered replication
+before they are cited or used to argue for v24. push_strong's per-block
+interval crosses 0 in the 14M block (−2.6 [−5.9, +0.8]).
+
+**Per box.** First-box clearance barely moved: v24 clears it in
+1,642 of 1,996 arrivals (82%), v23 in 1,615 of 1,990 (81%). Mean course
+displacement is 5.27 m, against 4.96 m for v23 and 3.48 m for v18. 234 of
+2,000 v24 episodes reach the time limit, against 202 for v23.
+
+**Priors.** Course gate refuted (~25%): happened. All push retention (~60%)
+and all other retention (~70%): passed. Adopted (~30%): no. Final KL above
+v23's in ≥ 3/5 seeds (~65%): yes, 4/5. Moving further from v18 did not cost
+push recovery here.
+
+**What follows, as registered.** This mix has plateaued by v23 for the course.
+The next change is the training mix or the box height, not more steps. No
+seeds or episodes are added to v24. Evidence is in
+`docs/experiments/v24_weak_teacher_continuation/` (`scores.json`).
+
 ## Phase 3 robustness benchmark
 
 The [fixed evaluation protocol](experiments/phase3_robustness/README.md)
