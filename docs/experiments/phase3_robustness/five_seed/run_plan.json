@@ -1,0 +1,601 @@
+{
+  "recorded_utc": "2026-12-24T23:42:45.243091+00:00",
+  "hypothesis": "Compared with v23, v24 will have a lower median peak lateral offset in at least four of the five matched training seeds, with at least as many surviving push episodes in every training seed.",
+  "refutation": "Fewer than four matched training seeds show a strict reduction, or any training seed has fewer v24 push episodes surviving the horizon than v23. Compute both medians on the same evaluation episodes with complete lateral windows for both checkpoints. An empty intersection and a tie do not count as reductions.",
+  "analysis": "Descriptive totals for 40 rollouts per policy and terrain. Report per-training-seed paired comparisons, with v18 as the reference checkpoint family. Inference is limited by five training seeds. Results are separate from the v24 registered study.",
+  "code_commit": "608891b4cf414e644b0c89adf7190c0841db9dcf",
+  "branch": "master",
+  "repository_status": "",
+  "benchmark_protocol": 1,
+  "training_seeds": [
+    21,
+    22,
+    23,
+    24,
+    25
+  ],
+  "evaluation_seeds": [
+    31001,
+    31002,
+    31003,
+    31004,
+    31005,
+    31006,
+    31007,
+    31008
+  ],
+  "terrain_cases": {
+    "flat": {
+      "preset": "flat"
+    },
+    "uneven": {
+      "preset": "uneven",
+      "height": 0.035,
+      "wavelength": 0.8
+    },
+    "obstacles": {
+      "preset": "obstacles",
+      "obstacle_height": 0.025,
+      "obstacle_height_jitter": 0.15,
+      "obstacle_spacing": 1.05,
+      "obstacle_spacing_jitter": 0.2
+    },
+    "push": {
+      "preset": "push_recovery",
+      "push_recovery": {
+        "force": 180.0,
+        "duration_s": 0.1,
+        "start_step": 400,
+        "interval_steps": 400
+      }
+    }
+  },
+  "max_episode_steps": 800,
+  "checkpoint_manifest": "docs/experiments/v24_weak_teacher_continuation/checkpoints.json",
+  "checkpoint_manifest_sha256": "027f8e272e9e49d5ff3181f265dbd1d073151e8c071e1ece0aebc4ff58a2b35c",
+  "environment": {
+    "python": "3.11.16",
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+    "machine": "x86_64",
+    "available_cpus": 20,
+    "device": "cpu",
+    "parallel_checkpoint_processes": 5,
+    "walker_workers_per_process": 1,
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "packages": {
+      "numpy": "2.2.6",
+      "pybullet": "3.2.7",
+      "stable-baselines3": "2.8.0",
+      "torch": "2.15.0",
+      "gymnasium": "1.2.3",
+      "pettingzoo": "1.25.0"
+    }
+  },
+  "configs": {
+    "v18": {
+      "config_name": "walker_reward_v18_swing_perturbation_continuation",
+      "config_path": "/home/mythos/repos/MLenvironment/src/rl_framework/configs/experiments/walker_reward_v18_swing_perturbation_continuation.yaml",
+      "config_sha256": "744849421bba837673ebeeb76a16fcbb57125a6a4cc6bc08911101fe4651860e",
+      "evaluation_environment_before_case_override": {
+        "type": "walker_bullet",
+        "seed": 21,
+        "observation": {
+          "version": "v2",
+          "coordinate_free": true,
+          "include_gait_phase": true
+        },
+        "gait": {
+          "cycle_period_s": 0.31,
+          "stance_duty": 0.6
+        },
+        "sim": {
+          "gravity": -9.81,
+          "mass": 28.0,
+          "friction": 0.9,
+          "max_force": 35.0,
+          "timestep": 0.004166667,
+          "frame_skip": 4,
+          "settle_steps": 30,
+          "action_scale": 0.5,
+          "control": {
+            "mode": "pd",
+            "position_gain": 0.1,
+            "velocity_gain": 1.0
+          }
+        },
+        "reward": {
+          "alive_bonus": 0.1,
+          "forward_velocity_weight": 1.0,
+          "target_velocity": 1.0,
+          "velocity_mode": "clipped_linear",
+          "orientation_penalty_weight": 1.0,
+          "torque_penalty_weight": 0.02,
+          "fall_penalty": 2.0,
+          "action_rate_penalty_weight": 0.1,
+          "swing_clearance_weight": 0.0,
+          "bilateral_clearance_weight": 8.0,
+          "bilateral_clearance_target": 0.05,
+          "touchdown_rate_penalty_weight": 1.0,
+          "max_cycle_frequency_hz": 4.5,
+          "flight_penalty_weight": 1.0,
+          "gait_symmetry_penalty_weight": 0.5,
+          "double_support_reward_weight": 0.0,
+          "phase_contact_weight": 1.0,
+          "phase_double_support_reward_weight": 0.5,
+          "stance_slip_penalty_weight": 0.35,
+          "stance_slip_penalty_clip": 1.5
+        },
+        "termination": {
+          "min_height": 0.18,
+          "max_height": 1.5,
+          "max_steps": 800
+        },
+        "reset_randomization": {
+          "position_xy_noise": 0.02,
+          "yaw_noise": 0.08
+        },
+        "domain_randomization": {
+          "mass_scale_range": [
+            0.95,
+            1.05
+          ],
+          "friction_range": [
+            0.9,
+            1.1
+          ]
+        }
+      }
+    },
+    "v23": {
+      "config_name": "walker_reward_v22_teacher_obstacle_third",
+      "config_path": "/home/mythos/repos/MLenvironment/src/rl_framework/configs/experiments/walker_reward_v22_teacher_obstacle_third.yaml",
+      "config_sha256": "66be66c8b871c13dcac5011e98a0ec5489b7a68b9de39dd0928eb307e156dc58",
+      "evaluation_environment_before_case_override": {
+        "type": "walker_bullet",
+        "seed": 21,
+        "observation": {
+          "version": "v2",
+          "coordinate_free": true,
+          "include_gait_phase": true
+        },
+        "gait": {
+          "cycle_period_s": 0.31,
+          "stance_duty": 0.6
+        },
+        "sim": {
+          "gravity": -9.81,
+          "mass": 28.0,
+          "friction": 0.9,
+          "max_force": 35.0,
+          "timestep": 0.004166667,
+          "frame_skip": 4,
+          "settle_steps": 30,
+          "action_scale": 0.5,
+          "control": {
+            "mode": "pd",
+            "position_gain": 0.1,
+            "velocity_gain": 1.0
+          }
+        },
+        "reward": {
+          "alive_bonus": 0.1,
+          "forward_velocity_weight": 1.0,
+          "target_velocity": 1.0,
+          "velocity_mode": "clipped_linear",
+          "orientation_penalty_weight": 1.0,
+          "torque_penalty_weight": 0.02,
+          "fall_penalty": 2.0,
+          "action_rate_penalty_weight": 0.1,
+          "swing_clearance_weight": 0.0,
+          "bilateral_clearance_weight": 8.0,
+          "bilateral_clearance_target": 0.05,
+          "touchdown_rate_penalty_weight": 1.0,
+          "max_cycle_frequency_hz": 4.5,
+          "flight_penalty_weight": 1.0,
+          "gait_symmetry_penalty_weight": 0.5,
+          "double_support_reward_weight": 0.0,
+          "phase_contact_weight": 1.0,
+          "phase_double_support_reward_weight": 0.5,
+          "stance_slip_penalty_weight": 0.35,
+          "stance_slip_penalty_clip": 1.5
+        },
+        "termination": {
+          "min_height": 0.18,
+          "max_height": 1.5,
+          "max_steps": 800
+        },
+        "reset_randomization": {
+          "position_xy_noise": 0.02,
+          "yaw_noise": 0.08
+        },
+        "domain_randomization": {
+          "mass_scale_range": [
+            0.95,
+            1.05
+          ],
+          "friction_range": [
+            0.9,
+            1.1
+          ]
+        }
+      }
+    },
+    "v24": {
+      "config_name": "walker_reward_v22_teacher_obstacle_third",
+      "config_path": "/home/mythos/repos/MLenvironment/src/rl_framework/configs/experiments/walker_reward_v22_teacher_obstacle_third.yaml",
+      "config_sha256": "66be66c8b871c13dcac5011e98a0ec5489b7a68b9de39dd0928eb307e156dc58",
+      "evaluation_environment_before_case_override": {
+        "type": "walker_bullet",
+        "seed": 21,
+        "observation": {
+          "version": "v2",
+          "coordinate_free": true,
+          "include_gait_phase": true
+        },
+        "gait": {
+          "cycle_period_s": 0.31,
+          "stance_duty": 0.6
+        },
+        "sim": {
+          "gravity": -9.81,
+          "mass": 28.0,
+          "friction": 0.9,
+          "max_force": 35.0,
+          "timestep": 0.004166667,
+          "frame_skip": 4,
+          "settle_steps": 30,
+          "action_scale": 0.5,
+          "control": {
+            "mode": "pd",
+            "position_gain": 0.1,
+            "velocity_gain": 1.0
+          }
+        },
+        "reward": {
+          "alive_bonus": 0.1,
+          "forward_velocity_weight": 1.0,
+          "target_velocity": 1.0,
+          "velocity_mode": "clipped_linear",
+          "orientation_penalty_weight": 1.0,
+          "torque_penalty_weight": 0.02,
+          "fall_penalty": 2.0,
+          "action_rate_penalty_weight": 0.1,
+          "swing_clearance_weight": 0.0,
+          "bilateral_clearance_weight": 8.0,
+          "bilateral_clearance_target": 0.05,
+          "touchdown_rate_penalty_weight": 1.0,
+          "max_cycle_frequency_hz": 4.5,
+          "flight_penalty_weight": 1.0,
+          "gait_symmetry_penalty_weight": 0.5,
+          "double_support_reward_weight": 0.0,
+          "phase_contact_weight": 1.0,
+          "phase_double_support_reward_weight": 0.5,
+          "stance_slip_penalty_weight": 0.35,
+          "stance_slip_penalty_clip": 1.5
+        },
+        "termination": {
+          "min_height": 0.18,
+          "max_height": 1.5,
+          "max_steps": 800
+        },
+        "reset_randomization": {
+          "position_xy_noise": 0.02,
+          "yaw_noise": 0.08
+        },
+        "domain_randomization": {
+          "mass_scale_range": [
+            0.95,
+            1.05
+          ],
+          "friction_range": [
+            0.9,
+            1.1
+          ]
+        }
+      }
+    }
+  },
+  "runs": [
+    {
+      "policy": "v18",
+      "training_seed": 21,
+      "registered_hashes": {
+        "checkpoint_sha256": "89a96c67c4d44c6c1d142da520131ae25b0fbbba7f1e6d1c80dbc6ad8d7775e2",
+        "normalizer_sha256": "13f57261ee343ab2b5e3338e3c6f5f9cf07bf121082451c515cc8819ce564a6d"
+      },
+      "argv": [
+        "python",
+        "scripts/phase3_robustness.py",
+        "--config-name",
+        "walker_reward_v18_swing_perturbation_continuation",
+        "--checkpoint",
+        "outputs/walker_reward_v18_swing_perturbation_continuation/seed_21/checkpoints/final_model.zip",
+        "--output",
+        "outputs/phase3_robustness/five_seed_608891b/v18_seed21.json"
+      ],
+      "report": "outputs/phase3_robustness/five_seed_608891b/v18_seed21.json",
+      "log": "outputs/phase3_robustness/five_seed_608891b/v18_seed21.log"
+    },
+    {
+      "policy": "v18",
+      "training_seed": 22,
+      "registered_hashes": {
+        "checkpoint_sha256": "f8a44ae7b8e749d97e24a61f14587a832fd63347a89ec0caafdd813a28f93748",
+        "normalizer_sha256": "36768c42a849b91ff7e97c652b2d81272afcaa02b944cf13d1d4b9aa9ae1b7ab"
+      },
+      "argv": [
+        "python",
+        "scripts/phase3_robustness.py",
+        "--config-name",
+        "walker_reward_v18_swing_perturbation_continuation",
+        "--checkpoint",
+        "outputs/walker_reward_v18_swing_perturbation_continuation/seed_22/checkpoints/final_model.zip",
+        "--output",
+        "outputs/phase3_robustness/five_seed_608891b/v18_seed22.json"
+      ],
+      "report": "outputs/phase3_robustness/five_seed_608891b/v18_seed22.json",
+      "log": "outputs/phase3_robustness/five_seed_608891b/v18_seed22.log"
+    },
+    {
+      "policy": "v18",
+      "training_seed": 23,
+      "registered_hashes": {
+        "checkpoint_sha256": "e35880d939ae35e5c33a2716229089e006b767dd49c1215f03eba8fc1c80077a",
+        "normalizer_sha256": "f23c021d737533f1b3fa51dc3183ef604a5ad0ba79059d140a3fa36e02eb231f"
+      },
+      "argv": [
+        "python",
+        "scripts/phase3_robustness.py",
+        "--config-name",
+        "walker_reward_v18_swing_perturbation_continuation",
+        "--checkpoint",
+        "outputs/walker_reward_v18_swing_perturbation_continuation/seed_23/checkpoints/final_model.zip",
+        "--output",
+        "outputs/phase3_robustness/five_seed_608891b/v18_seed23.json"
+      ],
+      "report": "outputs/phase3_robustness/five_seed_608891b/v18_seed23.json",
+      "log": "outputs/phase3_robustness/five_seed_608891b/v18_seed23.log"
+    },
+    {
+      "policy": "v18",
+      "training_seed": 24,
+      "registered_hashes": {
+        "checkpoint_sha256": "ba9e4c8c821ccbb8df039f68e56c17ef9fdac89e80976e65c3267f2dc4b6cb0b",
+        "normalizer_sha256": "99b137f5828cb04a4be29f93cf7e33f03b7cc1f5fb9faa2ad968dbe55996d7be"
+      },
+      "argv": [
+        "python",
+        "scripts/phase3_robustness.py",
+        "--config-name",
+        "walker_reward_v18_swing_perturbation_continuation",
+        "--checkpoint",
+        "outputs/walker_reward_v18_swing_perturbation_continuation/seed_24/checkpoints/final_model.zip",
+        "--output",
+        "outputs/phase3_robustness/five_seed_608891b/v18_seed24.json"
+      ],
+      "report": "outputs/phase3_robustness/five_seed_608891b/v18_seed24.json",
+      "log": "outputs/phase3_robustness/five_seed_608891b/v18_seed24.log"
+    },
+    {
+      "policy": "v18",
+      "training_seed": 25,
+      "registered_hashes": {
+        "checkpoint_sha256": "84c5b0b0b2091dd553ab5b6059cce7eccf3835ac653467a02d353eef664a7b61",
+        "normalizer_sha256": "2fb5d7162d880d9f496a76e9e2987373d25b47a67feadbf038f32ea4954acd09"
+      },
+      "argv": [
+        "python",
+        "scripts/phase3_robustness.py",
+        "--config-name",
+        "walker_reward_v18_swing_perturbation_continuation",
+        "--checkpoint",
+        "outputs/walker_reward_v18_swing_perturbation_continuation/seed_25/checkpoints/final_model.zip",
+        "--output",
+        "outputs/phase3_robustness/five_seed_608891b/v18_seed25.json"
+      ],
+      "report": "outputs/phase3_robustness/five_seed_608891b/v18_seed25.json",
+      "log": "outputs/phase3_robustness/five_seed_608891b/v18_seed25.log"
+    },
+    {
+      "policy": "v23",
+      "training_seed": 21,
+      "registered_hashes": {
+        "checkpoint_sha256": "10443ba87f8ba6d6b89b6fbee7fa76061b404bcc8cd21cdd86c3511271e894e9",
+        "normalizer_sha256": "1d2cb2fd79d4888b1ad7b42115db965c1248fd4044cf85c03da875273ae83dfd"
+      },
+      "argv": [
+        "python",
+        "scripts/phase3_robustness.py",
+        "--config-name",
+        "walker_reward_v22_teacher_obstacle_third",
+        "--checkpoint",
+        "outputs/walker_reward_v22_teacher_obstacle_third_weak_teacher/seed_21/checkpoints/final_model.zip",
+        "--output",
+        "outputs/phase3_robustness/five_seed_608891b/v23_seed21.json"
+      ],
+      "report": "outputs/phase3_robustness/five_seed_608891b/v23_seed21.json",
+      "log": "outputs/phase3_robustness/five_seed_608891b/v23_seed21.log"
+    },
+    {
+      "policy": "v23",
+      "training_seed": 22,
+      "registered_hashes": {
+        "checkpoint_sha256": "aa0535aee631f288a96bc0800b19f1eb1f49d1a9a5da5279d27fa07ea8fc5132",
+        "normalizer_sha256": "becc1e7849b0577babf62b27ced9b1f9a21cfa0f4fbbe58ba2ed0c8bef071acd"
+      },
+      "argv": [
+        "python",
+        "scripts/phase3_robustness.py",
+        "--config-name",
+        "walker_reward_v22_teacher_obstacle_third",
+        "--checkpoint",
+        "outputs/walker_reward_v22_teacher_obstacle_third_weak_teacher/seed_22/checkpoints/final_model.zip",
+        "--output",
+        "outputs/phase3_robustness/five_seed_608891b/v23_seed22.json"
+      ],
+      "report": "outputs/phase3_robustness/five_seed_608891b/v23_seed22.json",
+      "log": "outputs/phase3_robustness/five_seed_608891b/v23_seed22.log"
+    },
+    {
+      "policy": "v23",
+      "training_seed": 23,
+      "registered_hashes": {
+        "checkpoint_sha256": "3f796244f4a21b8f5a5b32efbff77e349fa23c0260f5267cd9da95bc5db5891e",
+        "normalizer_sha256": "1a337ddd3dbde6732e4897a3bc1f32681c061905bf8c1da0f3f0dd7e671ec05a"
+      },
+      "argv": [
+        "python",
+        "scripts/phase3_robustness.py",
+        "--config-name",
+        "walker_reward_v22_teacher_obstacle_third",
+        "--checkpoint",
+        "outputs/walker_reward_v22_teacher_obstacle_third_weak_teacher/seed_23/checkpoints/final_model.zip",
+        "--output",
+        "outputs/phase3_robustness/five_seed_608891b/v23_seed23.json"
+      ],
+      "report": "outputs/phase3_robustness/five_seed_608891b/v23_seed23.json",
+      "log": "outputs/phase3_robustness/five_seed_608891b/v23_seed23.log"
+    },
+    {
+      "policy": "v23",
+      "training_seed": 24,
+      "registered_hashes": {
+        "checkpoint_sha256": "7309093557cbe2f47c6ea3105c3e6637a425e1a2c58de88d39e51745ec53a270",
+        "normalizer_sha256": "b75a0473e854e824d7a9192145ece0f2c3ed265b9ba7a2795ccf23124a824b93"
+      },
+      "argv": [
+        "python",
+        "scripts/phase3_robustness.py",
+        "--config-name",
+        "walker_reward_v22_teacher_obstacle_third",
+        "--checkpoint",
+        "outputs/walker_reward_v22_teacher_obstacle_third_weak_teacher/seed_24/checkpoints/final_model.zip",
+        "--output",
+        "outputs/phase3_robustness/five_seed_608891b/v23_seed24.json"
+      ],
+      "report": "outputs/phase3_robustness/five_seed_608891b/v23_seed24.json",
+      "log": "outputs/phase3_robustness/five_seed_608891b/v23_seed24.log"
+    },
+    {
+      "policy": "v23",
+      "training_seed": 25,
+      "registered_hashes": {
+        "checkpoint_sha256": "fb56f697d69b08167870d1572012538c3d8a87f22163e377a013e2695f4cbd7f",
+        "normalizer_sha256": "cbb758a3412a5935b64a218221e858a39c95904e7c81f58de0440a434ae81108"
+      },
+      "argv": [
+        "python",
+        "scripts/phase3_robustness.py",
+        "--config-name",
+        "walker_reward_v22_teacher_obstacle_third",
+        "--checkpoint",
+        "outputs/walker_reward_v22_teacher_obstacle_third_weak_teacher/seed_25/checkpoints/final_model.zip",
+        "--output",
+        "outputs/phase3_robustness/five_seed_608891b/v23_seed25.json"
+      ],
+      "report": "outputs/phase3_robustness/five_seed_608891b/v23_seed25.json",
+      "log": "outputs/phase3_robustness/five_seed_608891b/v23_seed25.log"
+    },
+    {
+      "policy": "v24",
+      "training_seed": 21,
+      "registered_hashes": {
+        "checkpoint_sha256": "b43f85e0e1e98a155096fb41e26e2450dc6e92f520bc771cec25305d49b33c40",
+        "normalizer_sha256": "d8ec7c8f73b277fe9c9e1c7d3502ca179eef21aa5a0400ca40bc5f86e62968cf"
+      },
+      "argv": [
+        "python",
+        "scripts/phase3_robustness.py",
+        "--config-name",
+        "walker_reward_v22_teacher_obstacle_third",
+        "--checkpoint",
+        "outputs/walker_reward_v24_weak_teacher_continuation/seed_21/checkpoints/final_model.zip",
+        "--output",
+        "outputs/phase3_robustness/five_seed_608891b/v24_seed21.json"
+      ],
+      "report": "outputs/phase3_robustness/five_seed_608891b/v24_seed21.json",
+      "log": "outputs/phase3_robustness/five_seed_608891b/v24_seed21.log"
+    },
+    {
+      "policy": "v24",
+      "training_seed": 22,
+      "registered_hashes": {
+        "checkpoint_sha256": "cbcc319e22f88fd41f71191929693853c132ee05363d3cfeec7b7848db838fb0",
+        "normalizer_sha256": "b5ae0e67f814237406323769a2f061a4f0cf8949ed879c4460b45d96dbfeb64c"
+      },
+      "argv": [
+        "python",
+        "scripts/phase3_robustness.py",
+        "--config-name",
+        "walker_reward_v22_teacher_obstacle_third",
+        "--checkpoint",
+        "outputs/walker_reward_v24_weak_teacher_continuation/seed_22/checkpoints/final_model.zip",
+        "--output",
+        "outputs/phase3_robustness/five_seed_608891b/v24_seed22.json"
+      ],
+      "report": "outputs/phase3_robustness/five_seed_608891b/v24_seed22.json",
+      "log": "outputs/phase3_robustness/five_seed_608891b/v24_seed22.log"
+    },
+    {
+      "policy": "v24",
+      "training_seed": 23,
+      "registered_hashes": {
+        "checkpoint_sha256": "ebad60d5fcaa0c0a4347e5e54e7433f963eb556e041a401b84a2a7b57993a1c6",
+        "normalizer_sha256": "51e73bce40263bd8d363b406055a265b508148daca22cb5e36ae15bd08035b76"
+      },
+      "argv": [
+        "python",
+        "scripts/phase3_robustness.py",
+        "--config-name",
+        "walker_reward_v22_teacher_obstacle_third",
+        "--checkpoint",
+        "outputs/walker_reward_v24_weak_teacher_continuation/seed_23/checkpoints/final_model.zip",
+        "--output",
+        "outputs/phase3_robustness/five_seed_608891b/v24_seed23.json"
+      ],
+      "report": "outputs/phase3_robustness/five_seed_608891b/v24_seed23.json",
+      "log": "outputs/phase3_robustness/five_seed_608891b/v24_seed23.log"
+    },
+    {
+      "policy": "v24",
+      "training_seed": 24,
+      "registered_hashes": {
+        "checkpoint_sha256": "ae825b8501b77601a2dda4ca8611d46e4d143c56bd0edd9184cbc674d43fcef5",
+        "normalizer_sha256": "4d315167e0dcd48ffcecf9a538f9808b586c6146f91b18e482b8a11ed473d4b8"
+      },
+      "argv": [
+        "python",
+        "scripts/phase3_robustness.py",
+        "--config-name",
+        "walker_reward_v22_teacher_obstacle_third",
+        "--checkpoint",
+        "outputs/walker_reward_v24_weak_teacher_continuation/seed_24/checkpoints/final_model.zip",
+        "--output",
+        "outputs/phase3_robustness/five_seed_608891b/v24_seed24.json"
+      ],
+      "report": "outputs/phase3_robustness/five_seed_608891b/v24_seed24.json",
+      "log": "outputs/phase3_robustness/five_seed_608891b/v24_seed24.log"
+    },
+    {
+      "policy": "v24",
+      "training_seed": 25,
+      "registered_hashes": {
+        "checkpoint_sha256": "715aefb2b8c5ecf54c8f64ec5e11d4f44bbdd3d3b606e06db31c16db547ae1c9",
+        "normalizer_sha256": "e3e71e02b61c1edf4876c6557d479010ae5f66d92a9f37330ba2061adec302ef"
+      },
+      "argv": [
+        "python",
+        "scripts/phase3_robustness.py",
+        "--config-name",
+        "walker_reward_v22_teacher_obstacle_third",
+        "--checkpoint",
+        "outputs/walker_reward_v24_weak_teacher_continuation/seed_25/checkpoints/final_model.zip",
+        "--output",
+        "outputs/phase3_robustness/five_seed_608891b/v24_seed25.json"
+      ],
+      "report": "outputs/phase3_robustness/five_seed_608891b/v24_seed25.json",
+      "log": "outputs/phase3_robustness/five_seed_608891b/v24_seed25.log"
+    }
+  ]
+}
