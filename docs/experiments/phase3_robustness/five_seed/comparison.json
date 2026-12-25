@@ -1,0 +1,1505 @@
+{
+  "validation": {
+    "reports": 15,
+    "checkpoint_rollouts": 480,
+    "walker_scripted_rollouts": 240,
+    "arena_scripted_rollouts": 30,
+    "all_hashes_match_manifest": true,
+    "pilot_v18_seed21_matches": true,
+    "scripted_controls_match_across_reports": true,
+    "resolved_evaluation_environment_matches_across_policies": true
+  },
+  "hypothesis_supported_in_this_benchmark": false,
+  "policies": {
+    "v18": {
+      "terrains": {
+        "flat": {
+          "episodes": 40,
+          "walking_screen_passes": 40,
+          "falls": 0,
+          "mean_steps": 800,
+          "mean_forward_distance_m": 14.552427800607862
+        },
+        "uneven": {
+          "episodes": 40,
+          "walking_screen_passes": 31,
+          "falls": 9,
+          "mean_steps": 729.225,
+          "mean_forward_distance_m": 11.628587479915504
+        },
+        "obstacles": {
+          "episodes": 40,
+          "walking_screen_passes": 4,
+          "falls": 36,
+          "mean_steps": 320.6,
+          "mean_forward_distance_m": 4.719095296471264
+        },
+        "push": {
+          "episodes": 40,
+          "walking_screen_passes": 40,
+          "falls": 0,
+          "mean_steps": 800,
+          "mean_forward_distance_m": 14.516075377137508
+        }
+      },
+      "push": {
+        "exposed": 40,
+        "eligible_for_speed_recovery": 40,
+        "survived_window": 40,
+        "survival_censored": 0,
+        "recovered_forward_speed": 40,
+        "recovered_at_first_measurable_step": 40,
+        "median_forward_recovery_seconds": 0.16666667999999998,
+        "complete_lateral_pairs": 40,
+        "median_peak_lateral_offset_m": 0.07762203665512109,
+        "min_peak_lateral_offset_m": 0.03981049214385032,
+        "max_peak_lateral_offset_m": 0.23826922928698496
+      },
+      "by_training_seed": {
+        "21": {
+          "terrains": {
+            "flat": {
+              "episodes": 8,
+              "walking_screen_passes": 8,
+              "falls": 0,
+              "mean_steps": 800,
+              "mean_forward_distance_m": 14.808404793015576
+            },
+            "uneven": {
+              "episodes": 8,
+              "walking_screen_passes": 6,
+              "falls": 2,
+              "mean_steps": 709.375,
+              "mean_forward_distance_m": 11.462844860290819
+            },
+            "obstacles": {
+              "episodes": 8,
+              "walking_screen_passes": 0,
+              "falls": 8,
+              "mean_steps": 162.375,
+              "mean_forward_distance_m": 2.551261316820964
+            },
+            "push": {
+              "episodes": 8,
+              "walking_screen_passes": 8,
+              "falls": 0,
+              "mean_steps": 800,
+              "mean_forward_distance_m": 14.802036891738025
+            }
+          },
+          "push": {
+            "exposed": 8,
+            "eligible_for_speed_recovery": 8,
+            "survived_window": 8,
+            "survival_censored": 0,
+            "recovered_forward_speed": 8,
+            "recovered_at_first_measurable_step": 8,
+            "median_forward_recovery_seconds": 0.16666667999999998,
+            "complete_lateral_pairs": 8,
+            "median_peak_lateral_offset_m": 0.09701492885646389,
+            "min_peak_lateral_offset_m": 0.04999905852047298,
+            "max_peak_lateral_offset_m": 0.23826922928698496
+          }
+        },
+        "22": {
+          "terrains": {
+            "flat": {
+              "episodes": 8,
+              "walking_screen_passes": 8,
+              "falls": 0,
+              "mean_steps": 800,
+              "mean_forward_distance_m": 15.046785658257429
+            },
+            "uneven": {
+              "episodes": 8,
+              "walking_screen_passes": 6,
+              "falls": 2,
+              "mean_steps": 759.25,
+              "mean_forward_distance_m": 12.42638820491139
+            },
+            "obstacles": {
+              "episodes": 8,
+              "walking_screen_passes": 3,
+              "falls": 5,
+              "mean_steps": 565.5,
+              "mean_forward_distance_m": 8.753611754595461
+            },
+            "push": {
+              "episodes": 8,
+              "walking_screen_passes": 8,
+              "falls": 0,
+              "mean_steps": 800,
+              "mean_forward_distance_m": 14.97783644169363
+            }
+          },
+          "push": {
+            "exposed": 8,
+            "eligible_for_speed_recovery": 8,
+            "survived_window": 8,
+            "survival_censored": 0,
+            "recovered_forward_speed": 8,
+            "recovered_at_first_measurable_step": 8,
+            "median_forward_recovery_seconds": 0.16666667999999998,
+            "complete_lateral_pairs": 8,
+            "median_peak_lateral_offset_m": 0.0883603227068914,
+            "min_peak_lateral_offset_m": 0.050544051022626185,
+            "max_peak_lateral_offset_m": 0.22545423460382652
+          }
+        },
+        "23": {
+          "terrains": {
+            "flat": {
+              "episodes": 8,
+              "walking_screen_passes": 8,
+              "falls": 0,
+              "mean_steps": 800,
+              "mean_forward_distance_m": 14.048341761584096
+            },
+            "uneven": {
+              "episodes": 8,
+              "walking_screen_passes": 8,
+              "falls": 0,
+              "mean_steps": 800,
+              "mean_forward_distance_m": 11.99522950794576
+            },
+            "obstacles": {
+              "episodes": 8,
+              "walking_screen_passes": 1,
+              "falls": 7,
+              "mean_steps": 420.625,
+              "mean_forward_distance_m": 6.41569944255472
+            },
+            "push": {
+              "episodes": 8,
+              "walking_screen_passes": 8,
+              "falls": 0,
+              "mean_steps": 800,
+              "mean_forward_distance_m": 14.020886045135313
+            }
+          },
+          "push": {
+            "exposed": 8,
+            "eligible_for_speed_recovery": 8,
+            "survived_window": 8,
+            "survival_censored": 0,
+            "recovered_forward_speed": 8,
+            "recovered_at_first_measurable_step": 8,
+            "median_forward_recovery_seconds": 0.16666667999999998,
+            "complete_lateral_pairs": 8,
+            "median_peak_lateral_offset_m": 0.04463633909896144,
+            "min_peak_lateral_offset_m": 0.03981049214385032,
+            "max_peak_lateral_offset_m": 0.07710678607167004
+          }
+        },
+        "24": {
+          "terrains": {
+            "flat": {
+              "episodes": 8,
+              "walking_screen_passes": 8,
+              "falls": 0,
+              "mean_steps": 800,
+              "mean_forward_distance_m": 15.02332567322254
+            },
+            "uneven": {
+              "episodes": 8,
+              "walking_screen_passes": 4,
+              "falls": 4,
+              "mean_steps": 614.5,
+              "mean_forward_distance_m": 10.354579765588664
+            },
+            "obstacles": {
+              "episodes": 8,
+              "walking_screen_passes": 0,
+              "falls": 8,
+              "mean_steps": 183.5,
+              "mean_forward_distance_m": 2.210135677975591
+            },
+            "push": {
+              "episodes": 8,
+              "walking_screen_passes": 8,
+              "falls": 0,
+              "mean_steps": 800,
+              "mean_forward_distance_m": 14.967885905469393
+            }
+          },
+          "push": {
+            "exposed": 8,
+            "eligible_for_speed_recovery": 8,
+            "survived_window": 8,
+            "survival_censored": 0,
+            "recovered_forward_speed": 8,
+            "recovered_at_first_measurable_step": 8,
+            "median_forward_recovery_seconds": 0.16666667999999998,
+            "complete_lateral_pairs": 8,
+            "median_peak_lateral_offset_m": 0.12382193501486238,
+            "min_peak_lateral_offset_m": 0.09355417277904476,
+            "max_peak_lateral_offset_m": 0.2152194721056897
+          }
+        },
+        "25": {
+          "terrains": {
+            "flat": {
+              "episodes": 8,
+              "walking_screen_passes": 8,
+              "falls": 0,
+              "mean_steps": 800,
+              "mean_forward_distance_m": 13.835281116959676
+            },
+            "uneven": {
+              "episodes": 8,
+              "walking_screen_passes": 7,
+              "falls": 1,
+              "mean_steps": 763,
+              "mean_forward_distance_m": 11.903895060840886
+            },
+            "obstacles": {
+              "episodes": 8,
+              "walking_screen_passes": 0,
+              "falls": 8,
+              "mean_steps": 271,
+              "mean_forward_distance_m": 3.664768290409583
+            },
+            "push": {
+              "episodes": 8,
+              "walking_screen_passes": 8,
+              "falls": 0,
+              "mean_steps": 800,
+              "mean_forward_distance_m": 13.811731601651179
+            }
+          },
+          "push": {
+            "exposed": 8,
+            "eligible_for_speed_recovery": 8,
+            "survived_window": 8,
+            "survival_censored": 0,
+            "recovered_forward_speed": 8,
+            "recovered_at_first_measurable_step": 8,
+            "median_forward_recovery_seconds": 0.16666667999999998,
+            "complete_lateral_pairs": 8,
+            "median_peak_lateral_offset_m": 0.07146165271791607,
+            "min_peak_lateral_offset_m": 0.055460756184726595,
+            "max_peak_lateral_offset_m": 0.12146533245984431
+          }
+        }
+      }
+    },
+    "v23": {
+      "terrains": {
+        "flat": {
+          "episodes": 40,
+          "walking_screen_passes": 40,
+          "falls": 0,
+          "mean_steps": 800,
+          "mean_forward_distance_m": 15.023412717917267
+        },
+        "uneven": {
+          "episodes": 40,
+          "walking_screen_passes": 37,
+          "falls": 3,
+          "mean_steps": 788.95,
+          "mean_forward_distance_m": 13.03716874313443
+        },
+        "obstacles": {
+          "episodes": 40,
+          "walking_screen_passes": 6,
+          "falls": 34,
+          "mean_steps": 434.25,
+          "mean_forward_distance_m": 6.757710890193643
+        },
+        "push": {
+          "episodes": 40,
+          "walking_screen_passes": 40,
+          "falls": 0,
+          "mean_steps": 800,
+          "mean_forward_distance_m": 15.020989160963119
+        }
+      },
+      "push": {
+        "exposed": 40,
+        "eligible_for_speed_recovery": 40,
+        "survived_window": 40,
+        "survival_censored": 0,
+        "recovered_forward_speed": 40,
+        "recovered_at_first_measurable_step": 40,
+        "median_forward_recovery_seconds": 0.16666667999999998,
+        "complete_lateral_pairs": 40,
+        "median_peak_lateral_offset_m": 0.08327780749555072,
+        "min_peak_lateral_offset_m": 0.03517975572369164,
+        "max_peak_lateral_offset_m": 0.2868361106605998
+      },
+      "by_training_seed": {
+        "21": {
+          "terrains": {
+            "flat": {
+              "episodes": 8,
+              "walking_screen_passes": 8,
+              "falls": 0,
+              "mean_steps": 800,
+              "mean_forward_distance_m": 15.097497620658059
+            },
+            "uneven": {
+              "episodes": 8,
+              "walking_screen_passes": 7,
+              "falls": 1,
+              "mean_steps": 796.5,
+              "mean_forward_distance_m": 13.07217799197612
+            },
+            "obstacles": {
+              "episodes": 8,
+              "walking_screen_passes": 3,
+              "falls": 5,
+              "mean_steps": 536.375,
+              "mean_forward_distance_m": 8.712667069946319
+            },
+            "push": {
+              "episodes": 8,
+              "walking_screen_passes": 8,
+              "falls": 0,
+              "mean_steps": 800,
+              "mean_forward_distance_m": 15.19360064099804
+            }
+          },
+          "push": {
+            "exposed": 8,
+            "eligible_for_speed_recovery": 8,
+            "survived_window": 8,
+            "survival_censored": 0,
+            "recovered_forward_speed": 8,
+            "recovered_at_first_measurable_step": 8,
+            "median_forward_recovery_seconds": 0.16666667999999998,
+            "complete_lateral_pairs": 8,
+            "median_peak_lateral_offset_m": 0.1092414604890214,
+            "min_peak_lateral_offset_m": 0.04676580074150846,
+            "max_peak_lateral_offset_m": 0.2868361106605998
+          }
+        },
+        "22": {
+          "terrains": {
+            "flat": {
+              "episodes": 8,
+              "walking_screen_passes": 8,
+              "falls": 0,
+              "mean_steps": 800,
+              "mean_forward_distance_m": 15.474922131691455
+            },
+            "uneven": {
+              "episodes": 8,
+              "walking_screen_passes": 7,
+              "falls": 1,
+              "mean_steps": 789.5,
+              "mean_forward_distance_m": 13.54407701935653
+            },
+            "obstacles": {
+              "episodes": 8,
+              "walking_screen_passes": 2,
+              "falls": 6,
+              "mean_steps": 599,
+              "mean_forward_distance_m": 9.744287141947668
+            },
+            "push": {
+              "episodes": 8,
+              "walking_screen_passes": 8,
+              "falls": 0,
+              "mean_steps": 800,
+              "mean_forward_distance_m": 15.457244414109443
+            }
+          },
+          "push": {
+            "exposed": 8,
+            "eligible_for_speed_recovery": 8,
+            "survived_window": 8,
+            "survival_censored": 0,
+            "recovered_forward_speed": 8,
+            "recovered_at_first_measurable_step": 8,
+            "median_forward_recovery_seconds": 0.16666667999999998,
+            "complete_lateral_pairs": 8,
+            "median_peak_lateral_offset_m": 0.18515115780875097,
+            "min_peak_lateral_offset_m": 0.05324669978365243,
+            "max_peak_lateral_offset_m": 0.24185187838527517
+          }
+        },
+        "23": {
+          "terrains": {
+            "flat": {
+              "episodes": 8,
+              "walking_screen_passes": 8,
+              "falls": 0,
+              "mean_steps": 800,
+              "mean_forward_distance_m": 14.122550791749024
+            },
+            "uneven": {
+              "episodes": 8,
+              "walking_screen_passes": 8,
+              "falls": 0,
+              "mean_steps": 800,
+              "mean_forward_distance_m": 12.243936000899918
+            },
+            "obstacles": {
+              "episodes": 8,
+              "walking_screen_passes": 1,
+              "falls": 7,
+              "mean_steps": 468.25,
+              "mean_forward_distance_m": 6.992265865205521
+            },
+            "push": {
+              "episodes": 8,
+              "walking_screen_passes": 8,
+              "falls": 0,
+              "mean_steps": 800,
+              "mean_forward_distance_m": 14.109343106120342
+            }
+          },
+          "push": {
+            "exposed": 8,
+            "eligible_for_speed_recovery": 8,
+            "survived_window": 8,
+            "survival_censored": 0,
+            "recovered_forward_speed": 8,
+            "recovered_at_first_measurable_step": 8,
+            "median_forward_recovery_seconds": 0.16666667999999998,
+            "complete_lateral_pairs": 8,
+            "median_peak_lateral_offset_m": 0.05618983875947081,
+            "min_peak_lateral_offset_m": 0.03517975572369164,
+            "max_peak_lateral_offset_m": 0.08300763456102472
+          }
+        },
+        "24": {
+          "terrains": {
+            "flat": {
+              "episodes": 8,
+              "walking_screen_passes": 8,
+              "falls": 0,
+              "mean_steps": 800,
+              "mean_forward_distance_m": 15.823515923561796
+            },
+            "uneven": {
+              "episodes": 8,
+              "walking_screen_passes": 7,
+              "falls": 1,
+              "mean_steps": 758.75,
+              "mean_forward_distance_m": 13.307558525951908
+            },
+            "obstacles": {
+              "episodes": 8,
+              "walking_screen_passes": 0,
+              "falls": 8,
+              "mean_steps": 277.375,
+              "mean_forward_distance_m": 4.095021697071496
+            },
+            "push": {
+              "episodes": 8,
+              "walking_screen_passes": 8,
+              "falls": 0,
+              "mean_steps": 800,
+              "mean_forward_distance_m": 15.788812379027547
+            }
+          },
+          "push": {
+            "exposed": 8,
+            "eligible_for_speed_recovery": 8,
+            "survived_window": 8,
+            "survival_censored": 0,
+            "recovered_forward_speed": 8,
+            "recovered_at_first_measurable_step": 8,
+            "median_forward_recovery_seconds": 0.16666667999999998,
+            "complete_lateral_pairs": 8,
+            "median_peak_lateral_offset_m": 0.08138106160791714,
+            "min_peak_lateral_offset_m": 0.04066999566569918,
+            "max_peak_lateral_offset_m": 0.14871378907182742
+          }
+        },
+        "25": {
+          "terrains": {
+            "flat": {
+              "episodes": 8,
+              "walking_screen_passes": 8,
+              "falls": 0,
+              "mean_steps": 800,
+              "mean_forward_distance_m": 14.598577121926
+            },
+            "uneven": {
+              "episodes": 8,
+              "walking_screen_passes": 8,
+              "falls": 0,
+              "mean_steps": 800,
+              "mean_forward_distance_m": 13.018094177487669
+            },
+            "obstacles": {
+              "episodes": 8,
+              "walking_screen_passes": 0,
+              "falls": 8,
+              "mean_steps": 290.25,
+              "mean_forward_distance_m": 4.244312676797213
+            },
+            "push": {
+              "episodes": 8,
+              "walking_screen_passes": 8,
+              "falls": 0,
+              "mean_steps": 800,
+              "mean_forward_distance_m": 14.55594526456022
+            }
+          },
+          "push": {
+            "exposed": 8,
+            "eligible_for_speed_recovery": 8,
+            "survived_window": 8,
+            "survival_censored": 0,
+            "recovered_forward_speed": 8,
+            "recovered_at_first_measurable_step": 8,
+            "median_forward_recovery_seconds": 0.16666667999999998,
+            "complete_lateral_pairs": 8,
+            "median_peak_lateral_offset_m": 0.07067430709800025,
+            "min_peak_lateral_offset_m": 0.043760297313645,
+            "max_peak_lateral_offset_m": 0.12691805981071483
+          }
+        }
+      }
+    },
+    "v24": {
+      "terrains": {
+        "flat": {
+          "episodes": 40,
+          "walking_screen_passes": 40,
+          "falls": 0,
+          "mean_steps": 800,
+          "mean_forward_distance_m": 15.068061176958174
+        },
+        "uneven": {
+          "episodes": 40,
+          "walking_screen_passes": 38,
+          "falls": 2,
+          "mean_steps": 784.5,
+          "mean_forward_distance_m": 12.885326001908465
+        },
+        "obstacles": {
+          "episodes": 40,
+          "walking_screen_passes": 15,
+          "falls": 25,
+          "mean_steps": 499.3,
+          "mean_forward_distance_m": 7.869846836382955
+        },
+        "push": {
+          "episodes": 40,
+          "walking_screen_passes": 40,
+          "falls": 0,
+          "mean_steps": 800,
+          "mean_forward_distance_m": 15.028855909120104
+        }
+      },
+      "push": {
+        "exposed": 40,
+        "eligible_for_speed_recovery": 40,
+        "survived_window": 40,
+        "survival_censored": 0,
+        "recovered_forward_speed": 40,
+        "recovered_at_first_measurable_step": 40,
+        "median_forward_recovery_seconds": 0.16666667999999998,
+        "complete_lateral_pairs": 40,
+        "median_peak_lateral_offset_m": 0.08479358946789153,
+        "min_peak_lateral_offset_m": 0.030666889429349822,
+        "max_peak_lateral_offset_m": 0.2098158058016626
+      },
+      "by_training_seed": {
+        "21": {
+          "terrains": {
+            "flat": {
+              "episodes": 8,
+              "walking_screen_passes": 8,
+              "falls": 0,
+              "mean_steps": 800,
+              "mean_forward_distance_m": 15.08018073996927
+            },
+            "uneven": {
+              "episodes": 8,
+              "walking_screen_passes": 8,
+              "falls": 0,
+              "mean_steps": 800,
+              "mean_forward_distance_m": 12.701308541114415
+            },
+            "obstacles": {
+              "episodes": 8,
+              "walking_screen_passes": 4,
+              "falls": 4,
+              "mean_steps": 603.625,
+              "mean_forward_distance_m": 10.023296032344357
+            },
+            "push": {
+              "episodes": 8,
+              "walking_screen_passes": 8,
+              "falls": 0,
+              "mean_steps": 800,
+              "mean_forward_distance_m": 15.087945549563342
+            }
+          },
+          "push": {
+            "exposed": 8,
+            "eligible_for_speed_recovery": 8,
+            "survived_window": 8,
+            "survival_censored": 0,
+            "recovered_forward_speed": 8,
+            "recovered_at_first_measurable_step": 8,
+            "median_forward_recovery_seconds": 0.16666667999999998,
+            "complete_lateral_pairs": 8,
+            "median_peak_lateral_offset_m": 0.0806293946539072,
+            "min_peak_lateral_offset_m": 0.05342690846325346,
+            "max_peak_lateral_offset_m": 0.2098158058016626
+          }
+        },
+        "22": {
+          "terrains": {
+            "flat": {
+              "episodes": 8,
+              "walking_screen_passes": 8,
+              "falls": 0,
+              "mean_steps": 800,
+              "mean_forward_distance_m": 15.465630425870337
+            },
+            "uneven": {
+              "episodes": 8,
+              "walking_screen_passes": 8,
+              "falls": 0,
+              "mean_steps": 800,
+              "mean_forward_distance_m": 13.648739167320828
+            },
+            "obstacles": {
+              "episodes": 8,
+              "walking_screen_passes": 7,
+              "falls": 1,
+              "mean_steps": 713.875,
+              "mean_forward_distance_m": 11.404255111555122
+            },
+            "push": {
+              "episodes": 8,
+              "walking_screen_passes": 8,
+              "falls": 0,
+              "mean_steps": 800,
+              "mean_forward_distance_m": 15.41012407807899
+            }
+          },
+          "push": {
+            "exposed": 8,
+            "eligible_for_speed_recovery": 8,
+            "survived_window": 8,
+            "survival_censored": 0,
+            "recovered_forward_speed": 8,
+            "recovered_at_first_measurable_step": 8,
+            "median_forward_recovery_seconds": 0.16666667999999998,
+            "complete_lateral_pairs": 8,
+            "median_peak_lateral_offset_m": 0.10941849374390095,
+            "min_peak_lateral_offset_m": 0.059898589308502226,
+            "max_peak_lateral_offset_m": 0.16580357989768435
+          }
+        },
+        "23": {
+          "terrains": {
+            "flat": {
+              "episodes": 8,
+              "walking_screen_passes": 8,
+              "falls": 0,
+              "mean_steps": 800,
+              "mean_forward_distance_m": 14.565510759554982
+            },
+            "uneven": {
+              "episodes": 8,
+              "walking_screen_passes": 8,
+              "falls": 0,
+              "mean_steps": 800,
+              "mean_forward_distance_m": 12.172202091263856
+            },
+            "obstacles": {
+              "episodes": 8,
+              "walking_screen_passes": 4,
+              "falls": 4,
+              "mean_steps": 602.75,
+              "mean_forward_distance_m": 9.209440814871954
+            },
+            "push": {
+              "episodes": 8,
+              "walking_screen_passes": 8,
+              "falls": 0,
+              "mean_steps": 800,
+              "mean_forward_distance_m": 14.512592195461433
+            }
+          },
+          "push": {
+            "exposed": 8,
+            "eligible_for_speed_recovery": 8,
+            "survived_window": 8,
+            "survival_censored": 0,
+            "recovered_forward_speed": 8,
+            "recovered_at_first_measurable_step": 8,
+            "median_forward_recovery_seconds": 0.16666667999999998,
+            "complete_lateral_pairs": 8,
+            "median_peak_lateral_offset_m": 0.05464850220185519,
+            "min_peak_lateral_offset_m": 0.030666889429349822,
+            "max_peak_lateral_offset_m": 0.09639291434867711
+          }
+        },
+        "24": {
+          "terrains": {
+            "flat": {
+              "episodes": 8,
+              "walking_screen_passes": 8,
+              "falls": 0,
+              "mean_steps": 800,
+              "mean_forward_distance_m": 15.70694104636338
+            },
+            "uneven": {
+              "episodes": 8,
+              "walking_screen_passes": 6,
+              "falls": 2,
+              "mean_steps": 722.5,
+              "mean_forward_distance_m": 13.059520296048433
+            },
+            "obstacles": {
+              "episodes": 8,
+              "walking_screen_passes": 0,
+              "falls": 8,
+              "mean_steps": 270.375,
+              "mean_forward_distance_m": 4.1420582033632645
+            },
+            "push": {
+              "episodes": 8,
+              "walking_screen_passes": 8,
+              "falls": 0,
+              "mean_steps": 800,
+              "mean_forward_distance_m": 15.6038886792401
+            }
+          },
+          "push": {
+            "exposed": 8,
+            "eligible_for_speed_recovery": 8,
+            "survived_window": 8,
+            "survival_censored": 0,
+            "recovered_forward_speed": 8,
+            "recovered_at_first_measurable_step": 8,
+            "median_forward_recovery_seconds": 0.16666667999999998,
+            "complete_lateral_pairs": 8,
+            "median_peak_lateral_offset_m": 0.10294889777628363,
+            "min_peak_lateral_offset_m": 0.07025793050970042,
+            "max_peak_lateral_offset_m": 0.1755680101046464
+          }
+        },
+        "25": {
+          "terrains": {
+            "flat": {
+              "episodes": 8,
+              "walking_screen_passes": 8,
+              "falls": 0,
+              "mean_steps": 800,
+              "mean_forward_distance_m": 14.522042913032902
+            },
+            "uneven": {
+              "episodes": 8,
+              "walking_screen_passes": 8,
+              "falls": 0,
+              "mean_steps": 800,
+              "mean_forward_distance_m": 12.844859913794794
+            },
+            "obstacles": {
+              "episodes": 8,
+              "walking_screen_passes": 0,
+              "falls": 8,
+              "mean_steps": 305.875,
+              "mean_forward_distance_m": 4.570184019780077
+            },
+            "push": {
+              "episodes": 8,
+              "walking_screen_passes": 8,
+              "falls": 0,
+              "mean_steps": 800,
+              "mean_forward_distance_m": 14.52972904325665
+            }
+          },
+          "push": {
+            "exposed": 8,
+            "eligible_for_speed_recovery": 8,
+            "survived_window": 8,
+            "survival_censored": 0,
+            "recovered_forward_speed": 8,
+            "recovered_at_first_measurable_step": 8,
+            "median_forward_recovery_seconds": 0.16666667999999998,
+            "complete_lateral_pairs": 8,
+            "median_peak_lateral_offset_m": 0.08544901712729619,
+            "min_peak_lateral_offset_m": 0.034250701785628224,
+            "max_peak_lateral_offset_m": 0.16271658235404646
+          }
+        }
+      }
+    }
+  },
+  "paired_comparisons": {
+    "v23_minus_v18": {
+      "training_seeds_with_lower_median_offset": 2,
+      "training_seeds_with_higher_median_offset": 3,
+      "training_seeds_with_equal_median_offset": 0,
+      "training_seeds_without_common_lateral_windows": 0,
+      "median_paired_training_seed_delta_offset_m": 0.011553499660509371,
+      "by_training_seed": [
+        {
+          "training_seed": 21,
+          "common_complete_evaluation_seeds": [
+            31001,
+            31002,
+            31003,
+            31004,
+            31005,
+            31006,
+            31007,
+            31008
+          ],
+          "reference_median_offset_m": 0.09701492885646389,
+          "policy_median_offset_m": 0.1092414604890214,
+          "delta_median_offset_m": 0.012226531632557519,
+          "delta_push_survived_window": 0,
+          "terrain_deltas": {
+            "flat": {
+              "walking_screen_passes": 0,
+              "falls": 0,
+              "mean_steps": 0,
+              "mean_forward_distance_m": 0.2890928276424827
+            },
+            "uneven": {
+              "walking_screen_passes": 1,
+              "falls": -1,
+              "mean_steps": 87.125,
+              "mean_forward_distance_m": 1.6093331316853021
+            },
+            "obstacles": {
+              "walking_screen_passes": 3,
+              "falls": -3,
+              "mean_steps": 374.0,
+              "mean_forward_distance_m": 6.161405753125354
+            },
+            "push": {
+              "walking_screen_passes": 0,
+              "falls": 0,
+              "mean_steps": 0,
+              "mean_forward_distance_m": 0.39156374926001547
+            }
+          }
+        },
+        {
+          "training_seed": 22,
+          "common_complete_evaluation_seeds": [
+            31001,
+            31002,
+            31003,
+            31004,
+            31005,
+            31006,
+            31007,
+            31008
+          ],
+          "reference_median_offset_m": 0.0883603227068914,
+          "policy_median_offset_m": 0.18515115780875097,
+          "delta_median_offset_m": 0.09679083510185957,
+          "delta_push_survived_window": 0,
+          "terrain_deltas": {
+            "flat": {
+              "walking_screen_passes": 0,
+              "falls": 0,
+              "mean_steps": 0,
+              "mean_forward_distance_m": 0.4281364734340265
+            },
+            "uneven": {
+              "walking_screen_passes": 1,
+              "falls": -1,
+              "mean_steps": 30.25,
+              "mean_forward_distance_m": 1.11768881444514
+            },
+            "obstacles": {
+              "walking_screen_passes": -1,
+              "falls": 1,
+              "mean_steps": 33.5,
+              "mean_forward_distance_m": 0.9906753873522067
+            },
+            "push": {
+              "walking_screen_passes": 0,
+              "falls": 0,
+              "mean_steps": 0,
+              "mean_forward_distance_m": 0.4794079724158138
+            }
+          }
+        },
+        {
+          "training_seed": 23,
+          "common_complete_evaluation_seeds": [
+            31001,
+            31002,
+            31003,
+            31004,
+            31005,
+            31006,
+            31007,
+            31008
+          ],
+          "reference_median_offset_m": 0.04463633909896144,
+          "policy_median_offset_m": 0.05618983875947081,
+          "delta_median_offset_m": 0.011553499660509371,
+          "delta_push_survived_window": 0,
+          "terrain_deltas": {
+            "flat": {
+              "walking_screen_passes": 0,
+              "falls": 0,
+              "mean_steps": 0,
+              "mean_forward_distance_m": 0.07420903016492808
+            },
+            "uneven": {
+              "walking_screen_passes": 0,
+              "falls": 0,
+              "mean_steps": 0,
+              "mean_forward_distance_m": 0.2487064929541578
+            },
+            "obstacles": {
+              "walking_screen_passes": 0,
+              "falls": 0,
+              "mean_steps": 47.625,
+              "mean_forward_distance_m": 0.5765664226508012
+            },
+            "push": {
+              "walking_screen_passes": 0,
+              "falls": 0,
+              "mean_steps": 0,
+              "mean_forward_distance_m": 0.08845706098502859
+            }
+          }
+        },
+        {
+          "training_seed": 24,
+          "common_complete_evaluation_seeds": [
+            31001,
+            31002,
+            31003,
+            31004,
+            31005,
+            31006,
+            31007,
+            31008
+          ],
+          "reference_median_offset_m": 0.12382193501486238,
+          "policy_median_offset_m": 0.08138106160791714,
+          "delta_median_offset_m": -0.042440873406945245,
+          "delta_push_survived_window": 0,
+          "terrain_deltas": {
+            "flat": {
+              "walking_screen_passes": 0,
+              "falls": 0,
+              "mean_steps": 0,
+              "mean_forward_distance_m": 0.8001902503392557
+            },
+            "uneven": {
+              "walking_screen_passes": 3,
+              "falls": -3,
+              "mean_steps": 144.25,
+              "mean_forward_distance_m": 2.9529787603632442
+            },
+            "obstacles": {
+              "walking_screen_passes": 0,
+              "falls": 0,
+              "mean_steps": 93.875,
+              "mean_forward_distance_m": 1.8848860190959047
+            },
+            "push": {
+              "walking_screen_passes": 0,
+              "falls": 0,
+              "mean_steps": 0,
+              "mean_forward_distance_m": 0.8209264735581545
+            }
+          }
+        },
+        {
+          "training_seed": 25,
+          "common_complete_evaluation_seeds": [
+            31001,
+            31002,
+            31003,
+            31004,
+            31005,
+            31006,
+            31007,
+            31008
+          ],
+          "reference_median_offset_m": 0.07146165271791607,
+          "policy_median_offset_m": 0.07067430709800025,
+          "delta_median_offset_m": -0.0007873456199158219,
+          "delta_push_survived_window": 0,
+          "terrain_deltas": {
+            "flat": {
+              "walking_screen_passes": 0,
+              "falls": 0,
+              "mean_steps": 0,
+              "mean_forward_distance_m": 0.7632960049663247
+            },
+            "uneven": {
+              "walking_screen_passes": 1,
+              "falls": -1,
+              "mean_steps": 37,
+              "mean_forward_distance_m": 1.1141991166467822
+            },
+            "obstacles": {
+              "walking_screen_passes": 0,
+              "falls": 0,
+              "mean_steps": 19.25,
+              "mean_forward_distance_m": 0.5795443863876297
+            },
+            "push": {
+              "walking_screen_passes": 0,
+              "falls": 0,
+              "mean_steps": 0,
+              "mean_forward_distance_m": 0.7442136629090417
+            }
+          }
+        }
+      ]
+    },
+    "v24_minus_v18": {
+      "training_seeds_with_lower_median_offset": 2,
+      "training_seeds_with_higher_median_offset": 3,
+      "training_seeds_with_equal_median_offset": 0,
+      "training_seeds_without_common_lateral_windows": 0,
+      "median_paired_training_seed_delta_offset_m": 0.010012163102893747,
+      "by_training_seed": [
+        {
+          "training_seed": 21,
+          "common_complete_evaluation_seeds": [
+            31001,
+            31002,
+            31003,
+            31004,
+            31005,
+            31006,
+            31007,
+            31008
+          ],
+          "reference_median_offset_m": 0.09701492885646389,
+          "policy_median_offset_m": 0.0806293946539072,
+          "delta_median_offset_m": -0.016385534202556687,
+          "delta_push_survived_window": 0,
+          "terrain_deltas": {
+            "flat": {
+              "walking_screen_passes": 0,
+              "falls": 0,
+              "mean_steps": 0,
+              "mean_forward_distance_m": 0.271775946953694
+            },
+            "uneven": {
+              "walking_screen_passes": 2,
+              "falls": -2,
+              "mean_steps": 90.625,
+              "mean_forward_distance_m": 1.238463680823596
+            },
+            "obstacles": {
+              "walking_screen_passes": 4,
+              "falls": -4,
+              "mean_steps": 441.25,
+              "mean_forward_distance_m": 7.472034715523392
+            },
+            "push": {
+              "walking_screen_passes": 0,
+              "falls": 0,
+              "mean_steps": 0,
+              "mean_forward_distance_m": 0.28590865782531694
+            }
+          }
+        },
+        {
+          "training_seed": 22,
+          "common_complete_evaluation_seeds": [
+            31001,
+            31002,
+            31003,
+            31004,
+            31005,
+            31006,
+            31007,
+            31008
+          ],
+          "reference_median_offset_m": 0.0883603227068914,
+          "policy_median_offset_m": 0.10941849374390095,
+          "delta_median_offset_m": 0.02105817103700955,
+          "delta_push_survived_window": 0,
+          "terrain_deltas": {
+            "flat": {
+              "walking_screen_passes": 0,
+              "falls": 0,
+              "mean_steps": 0,
+              "mean_forward_distance_m": 0.41884476761290834
+            },
+            "uneven": {
+              "walking_screen_passes": 2,
+              "falls": -2,
+              "mean_steps": 40.75,
+              "mean_forward_distance_m": 1.222350962409438
+            },
+            "obstacles": {
+              "walking_screen_passes": 4,
+              "falls": -4,
+              "mean_steps": 148.375,
+              "mean_forward_distance_m": 2.6506433569596606
+            },
+            "push": {
+              "walking_screen_passes": 0,
+              "falls": 0,
+              "mean_steps": 0,
+              "mean_forward_distance_m": 0.43228763638536094
+            }
+          }
+        },
+        {
+          "training_seed": 23,
+          "common_complete_evaluation_seeds": [
+            31001,
+            31002,
+            31003,
+            31004,
+            31005,
+            31006,
+            31007,
+            31008
+          ],
+          "reference_median_offset_m": 0.04463633909896144,
+          "policy_median_offset_m": 0.05464850220185519,
+          "delta_median_offset_m": 0.010012163102893747,
+          "delta_push_survived_window": 0,
+          "terrain_deltas": {
+            "flat": {
+              "walking_screen_passes": 0,
+              "falls": 0,
+              "mean_steps": 0,
+              "mean_forward_distance_m": 0.5171689979708862
+            },
+            "uneven": {
+              "walking_screen_passes": 0,
+              "falls": 0,
+              "mean_steps": 0,
+              "mean_forward_distance_m": 0.1769725833180953
+            },
+            "obstacles": {
+              "walking_screen_passes": 3,
+              "falls": -3,
+              "mean_steps": 182.125,
+              "mean_forward_distance_m": 2.7937413723172337
+            },
+            "push": {
+              "walking_screen_passes": 0,
+              "falls": 0,
+              "mean_steps": 0,
+              "mean_forward_distance_m": 0.4917061503261202
+            }
+          }
+        },
+        {
+          "training_seed": 24,
+          "common_complete_evaluation_seeds": [
+            31001,
+            31002,
+            31003,
+            31004,
+            31005,
+            31006,
+            31007,
+            31008
+          ],
+          "reference_median_offset_m": 0.12382193501486238,
+          "policy_median_offset_m": 0.10294889777628363,
+          "delta_median_offset_m": -0.02087303723857875,
+          "delta_push_survived_window": 0,
+          "terrain_deltas": {
+            "flat": {
+              "walking_screen_passes": 0,
+              "falls": 0,
+              "mean_steps": 0,
+              "mean_forward_distance_m": 0.6836153731408388
+            },
+            "uneven": {
+              "walking_screen_passes": 2,
+              "falls": -2,
+              "mean_steps": 108.0,
+              "mean_forward_distance_m": 2.704940530459769
+            },
+            "obstacles": {
+              "walking_screen_passes": 0,
+              "falls": 0,
+              "mean_steps": 86.875,
+              "mean_forward_distance_m": 1.9319225253876735
+            },
+            "push": {
+              "walking_screen_passes": 0,
+              "falls": 0,
+              "mean_steps": 0,
+              "mean_forward_distance_m": 0.6360027737707075
+            }
+          }
+        },
+        {
+          "training_seed": 25,
+          "common_complete_evaluation_seeds": [
+            31001,
+            31002,
+            31003,
+            31004,
+            31005,
+            31006,
+            31007,
+            31008
+          ],
+          "reference_median_offset_m": 0.07146165271791607,
+          "policy_median_offset_m": 0.08544901712729619,
+          "delta_median_offset_m": 0.013987364409380115,
+          "delta_push_survived_window": 0,
+          "terrain_deltas": {
+            "flat": {
+              "walking_screen_passes": 0,
+              "falls": 0,
+              "mean_steps": 0,
+              "mean_forward_distance_m": 0.6867617960732257
+            },
+            "uneven": {
+              "walking_screen_passes": 1,
+              "falls": -1,
+              "mean_steps": 37,
+              "mean_forward_distance_m": 0.9409648529539076
+            },
+            "obstacles": {
+              "walking_screen_passes": 0,
+              "falls": 0,
+              "mean_steps": 34.875,
+              "mean_forward_distance_m": 0.9054157293704943
+            },
+            "push": {
+              "walking_screen_passes": 0,
+              "falls": 0,
+              "mean_steps": 0,
+              "mean_forward_distance_m": 0.7179974416054709
+            }
+          }
+        }
+      ]
+    },
+    "v24_minus_v23": {
+      "training_seeds_with_lower_median_offset": 3,
+      "training_seeds_with_higher_median_offset": 2,
+      "training_seeds_with_equal_median_offset": 0,
+      "training_seeds_without_common_lateral_windows": 0,
+      "median_paired_training_seed_delta_offset_m": -0.0015413365576156246,
+      "by_training_seed": [
+        {
+          "training_seed": 21,
+          "common_complete_evaluation_seeds": [
+            31001,
+            31002,
+            31003,
+            31004,
+            31005,
+            31006,
+            31007,
+            31008
+          ],
+          "reference_median_offset_m": 0.1092414604890214,
+          "policy_median_offset_m": 0.0806293946539072,
+          "delta_median_offset_m": -0.028612065835114206,
+          "delta_push_survived_window": 0,
+          "terrain_deltas": {
+            "flat": {
+              "walking_screen_passes": 0,
+              "falls": 0,
+              "mean_steps": 0,
+              "mean_forward_distance_m": -0.01731688068878867
+            },
+            "uneven": {
+              "walking_screen_passes": 1,
+              "falls": -1,
+              "mean_steps": 3.5,
+              "mean_forward_distance_m": -0.3708694508617061
+            },
+            "obstacles": {
+              "walking_screen_passes": 1,
+              "falls": -1,
+              "mean_steps": 67.25,
+              "mean_forward_distance_m": 1.310628962398038
+            },
+            "push": {
+              "walking_screen_passes": 0,
+              "falls": 0,
+              "mean_steps": 0,
+              "mean_forward_distance_m": -0.10565509143469853
+            }
+          }
+        },
+        {
+          "training_seed": 22,
+          "common_complete_evaluation_seeds": [
+            31001,
+            31002,
+            31003,
+            31004,
+            31005,
+            31006,
+            31007,
+            31008
+          ],
+          "reference_median_offset_m": 0.18515115780875097,
+          "policy_median_offset_m": 0.10941849374390095,
+          "delta_median_offset_m": -0.07573266406485002,
+          "delta_push_survived_window": 0,
+          "terrain_deltas": {
+            "flat": {
+              "walking_screen_passes": 0,
+              "falls": 0,
+              "mean_steps": 0,
+              "mean_forward_distance_m": -0.009291705821118157
+            },
+            "uneven": {
+              "walking_screen_passes": 1,
+              "falls": -1,
+              "mean_steps": 10.5,
+              "mean_forward_distance_m": 0.10466214796429796
+            },
+            "obstacles": {
+              "walking_screen_passes": 5,
+              "falls": -5,
+              "mean_steps": 114.875,
+              "mean_forward_distance_m": 1.6599679696074539
+            },
+            "push": {
+              "walking_screen_passes": 0,
+              "falls": 0,
+              "mean_steps": 0,
+              "mean_forward_distance_m": -0.04712033603045285
+            }
+          }
+        },
+        {
+          "training_seed": 23,
+          "common_complete_evaluation_seeds": [
+            31001,
+            31002,
+            31003,
+            31004,
+            31005,
+            31006,
+            31007,
+            31008
+          ],
+          "reference_median_offset_m": 0.05618983875947081,
+          "policy_median_offset_m": 0.05464850220185519,
+          "delta_median_offset_m": -0.0015413365576156246,
+          "delta_push_survived_window": 0,
+          "terrain_deltas": {
+            "flat": {
+              "walking_screen_passes": 0,
+              "falls": 0,
+              "mean_steps": 0,
+              "mean_forward_distance_m": 0.44295996780595814
+            },
+            "uneven": {
+              "walking_screen_passes": 0,
+              "falls": 0,
+              "mean_steps": 0,
+              "mean_forward_distance_m": -0.07173390963606252
+            },
+            "obstacles": {
+              "walking_screen_passes": 3,
+              "falls": -3,
+              "mean_steps": 134.5,
+              "mean_forward_distance_m": 2.2171749496664326
+            },
+            "push": {
+              "walking_screen_passes": 0,
+              "falls": 0,
+              "mean_steps": 0,
+              "mean_forward_distance_m": 0.4032490893410916
+            }
+          }
+        },
+        {
+          "training_seed": 24,
+          "common_complete_evaluation_seeds": [
+            31001,
+            31002,
+            31003,
+            31004,
+            31005,
+            31006,
+            31007,
+            31008
+          ],
+          "reference_median_offset_m": 0.08138106160791714,
+          "policy_median_offset_m": 0.10294889777628363,
+          "delta_median_offset_m": 0.021567836168366494,
+          "delta_push_survived_window": 0,
+          "terrain_deltas": {
+            "flat": {
+              "walking_screen_passes": 0,
+              "falls": 0,
+              "mean_steps": 0,
+              "mean_forward_distance_m": -0.11657487719841697
+            },
+            "uneven": {
+              "walking_screen_passes": -1,
+              "falls": 1,
+              "mean_steps": -36.25,
+              "mean_forward_distance_m": -0.24803822990347513
+            },
+            "obstacles": {
+              "walking_screen_passes": 0,
+              "falls": 0,
+              "mean_steps": -7.0,
+              "mean_forward_distance_m": 0.04703650629176881
+            },
+            "push": {
+              "walking_screen_passes": 0,
+              "falls": 0,
+              "mean_steps": 0,
+              "mean_forward_distance_m": -0.18492369978744705
+            }
+          }
+        },
+        {
+          "training_seed": 25,
+          "common_complete_evaluation_seeds": [
+            31001,
+            31002,
+            31003,
+            31004,
+            31005,
+            31006,
+            31007,
+            31008
+          ],
+          "reference_median_offset_m": 0.07067430709800025,
+          "policy_median_offset_m": 0.08544901712729619,
+          "delta_median_offset_m": 0.014774710029295937,
+          "delta_push_survived_window": 0,
+          "terrain_deltas": {
+            "flat": {
+              "walking_screen_passes": 0,
+              "falls": 0,
+              "mean_steps": 0,
+              "mean_forward_distance_m": -0.07653420889309892
+            },
+            "uneven": {
+              "walking_screen_passes": 0,
+              "falls": 0,
+              "mean_steps": 0,
+              "mean_forward_distance_m": -0.17323426369287453
+            },
+            "obstacles": {
+              "walking_screen_passes": 0,
+              "falls": 0,
+              "mean_steps": 15.625,
+              "mean_forward_distance_m": 0.3258713429828646
+            },
+            "push": {
+              "walking_screen_passes": 0,
+              "falls": 0,
+              "mean_steps": 0,
+              "mean_forward_distance_m": -0.02621622130357082
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -7037,3 +7037,24 @@ offset. A repeat baseline run matched every shared episode metric exactly.
 These are evaluation results for one trained checkpoint. The
 [per-episode report](experiments/phase3_robustness/v18_seed21.json) records
 the checkpoint and normalizer hashes for later comparisons.
+
+### Five-seed v18, v23, and v24 comparison
+
+The [five-seed report](experiments/phase3_robustness/five_seed/README.md)
+reran protocol 1 for every checkpoint from training seeds 21–25 and
+evaluation seeds 31001–31008. All 15 checkpoint and normalizer hashes matched
+the registered manifest, and all three families resolved to the same
+evaluation environment.
+
+V24 passed 15 of 40 obstacle episodes, up from 6 for v23 and 4 for v18.
+Its mean obstacle distance exceeded v23 in all five matched training seeds,
+but seeds 24 and 25 still passed none of the obstacle episodes. Uneven passes
+were 31, 37, and 38 of 40 for v18, v23, and v24.
+
+The hypothesis that v24 would reduce median lateral offset in at least four
+of five matched training seeds without losing push survivors was refuted.
+Survival and forward recovery tied in all 120 push episodes, while v24
+reduced median lateral offset in three training seeds and increased it
+in two. A future push protocol needs a condition with room to distinguish
+forward recovery. A separate obstacle difficulty ladder could measure
+progress on the two training seeds that remain below the pass threshold.
