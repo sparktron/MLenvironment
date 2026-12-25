@@ -62,3 +62,9 @@ checkpoint's episodes at 180 N. The paired peak lateral offset had a median
 of 9.7 cm and ranged from 5.0 to 23.8 cm. Both scripted walkers failed all
 eight flat screen attempts. In the arena, the idle agents timed out without
 hits and the scripted attacker won with four hits.
+
+## Five-seed comparison
+
+The [v18, v23, and v24 comparison](five_seed/README.md) repeats protocol 1
+for all five training seeds of each checkpoint family. It includes the
+run plan, paired comparison, and all 15 per-episode reports.

@@ -27,8 +27,9 @@ experiment configs through one CLI, with a Flask GUI for experiment management.
 - PyBullet walkers own separate clients. An explicit seed rebuilds that
   client's world for replay. Unseeded episode resets reuse pooled bodies.
 - [Phase 3 robustness benchmarking](experiments/phase3_robustness/README.md)
-  has a fixed walker scenario set, scripted controls, and a first checkpoint
-  baseline. Push evaluation measures survival, forward speed and lateral offset.
+  compares v18, v23, and v24 across five training seeds each. V24 led on the
+  fixed obstacle case. All three families tied on 180 N push survival and
+  forward-speed recovery.
 - **Per-episode terrain sampling** via `terrain.mix` (added 2026-08-11); the
   drawn terrain is reported in `info["terrain_preset"]`.
 - **Terrain rebuilt 2026-11-14** after an audit found three defects (see the
