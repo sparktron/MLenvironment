@@ -7080,3 +7080,120 @@ speed criterion, but only 19 v18, 16 v23, and 18 v24 episodes survived the
 full recovery window. Keep survival as the primary measure for 450 N and
 forward recovery as a separate diagnostic. The reports retain lateral
 offsets and which windows were complete for paired comparisons.
+
+## 2026-12-25 — v25: half the workers on obstacles, taken from uneven ground (pre-registration)
+
+**Question.** v24's extra 5M steps under v23's mix cleared +0.26 boxes, below
+the +0.3 floor. Does moving workers from uneven ground to the obstacle course
+over the same 5M steps clear more, without losing uneven or push robustness?
+
+**Disclosure.** Designed after seeing every v24 result and the Phase 3 ladder.
+This is the second attempt to improve on v23.
+
+**Design.** One new arm, seeds 21–25, experiment name
+`walker_reward_v25_obstacle_half`. It is v24 with one change:
+
+| | Push | Uneven | Repeated 3 cm boxes |
+|---|---|---|---|
+| v22, v23, v24 workers | 8 | 8 | 8 |
+| v25 workers | 8 | 4 | 12 |
+| v25 transitions per seed | 1,667,072 | 833,536 | 2,500,608 |
+
+Everything else is v24's: start from the seed-matched v23 final model and
+normalizer, 5M requested steps (5,001,216 actual), v18 as push teacher with one
+Adam step per rollout on push workers only, and the same reward, PPO settings
+and terrain specs. Only the final checkpoint is a candidate. It starts from
+v23, not v24, because v23 is the base and v24 then serves as the matched
+comparison: same start, steps and teacher, different mix. `src/` is unchanged
+since v24 trained at 43faf25, and training must confirm that it still is.
+
+**Why this change.**
+
+- Push workers stay at 8. v19 thinned push exposure and lost push recovery,
+  and changing the count would also change the teacher's data.
+- Uneven has the most room: v23 fell in 1.0–3.8% of uneven episodes on four
+  seeds (seed 24: 11.5%) in v24's evaluation, and v24 fell 1.5 points less.
+- Box height stays at 3 cm. Seeds 24 and 25 clear only about 45–80% of the
+  boxes they reach (first six boxes, v23 and v24), so taller boxes are premature. Lower or mixed
+  heights are a separate change, and would confound this one.
+
+**Evidence against it.** Going from 6 to 8 obstacle workers under the
+full-strength teacher (v21 to v22) changed nothing measurable. v24 also added
+1.67M obstacle transitions to v23 for only +0.26 boxes. If exposure is not the
+limit, v25 will look like v24.
+
+**Evaluation.** Policies v23, v24 and v25, all from one commit with clean
+`src/` and `scripts/`. Conditions and protocol are v24's. Two fresh blocks,
+`15_000_000 + 1000 * seed` and `16_000_000 + 1000 * seed`, with **400**
+stochastic episodes per policy, seed, condition and block (800 in total;
+v24 used 400). v18 is dropped: v23 has now been compared with it on several
+blocks, and retention is judged against v23.
+
+The doubling is for power. Simulated from v24's per-seed spread, and treating
+that spread as fixed, a true gain of 0.4 boxes in every seed passes the gate
+80% of the time at 400 episodes and 96% at 800. A gain equal to v24's observed
+one passes about 20% of the time at either size.
+
+**Decision rules.** Intervals are 95% from 2,000 paired bootstrap draws within
+seed (RNG seed 0), over both blocks together.
+
+- **Primary: course gate, v25 − v23 in boxes cleared.** Unchanged from v24. A
+  seed wins when its interval is entirely above 0 and loses when entirely
+  below 0.
+  - *Holds:* at least 3/5 seeds win, no seed loses, the pooled difference is
+    at least +0.3 boxes, and it is above 0 in each block separately.
+  - *Refuted:* 0–1 seeds win, or the pooled difference is ≤ 0. Checked first.
+  - *Inconclusive:* anything else.
+- **Mix credit, v25 − v24 in boxes cleared.** Credited if the pooled interval
+  is entirely above 0 and at least 4/5 seeds have a positive difference.
+  Otherwise a course gain is not attributed to the mix. This does not affect
+  adoption.
+- **Retention, against v23.** Unchanged from v24. For push_180, push_strong,
+  push_timing, uneven, forced lift and course falls, the upper end of the
+  pooled paired fall difference must be at most +5 points, and no seed's v25
+  Wilson interval may lie entirely above v23's. For flat, at least 4/5 seeds
+  must have falls within +10 points and displacement at least 90% of v23's,
+  both in the same seed.
+- **Adoption.** v25 replaces v23 only if the course gate holds and every
+  retention check passes.
+
+**Reported, not scored.** v25 − v24 and v24 − v23 on every condition; every
+pooled difference per block; per-box reach and clearance; displacement; push
+transitions, pulses and final teacher KL. The v24 − v23 fall differences are a
+fresh look at v24's unregistered push, uneven and lift gains. They stay
+reported comparisons and cannot lead to v24 being adopted.
+
+**Confounds, stated in advance.**
+
+- Two exposures change together. A result is about the trade (4 uneven workers
+  for 4 obstacle workers), not about obstacle exposure alone.
+- v24 is one training run per seed. Mix credit covers episode noise, not how
+  much a rerun of either arm would vary.
+- PPO shuffles all workers into shared minibatches, so the push share is held
+  but the gradient mix around it is not.
+- The worker index sets each reset stream, so v25's obstacle workers do not
+  all see the same course sequence as v24's.
+
+**Priors, stated before any v25 checkpoint exists:**
+
+| Prediction | Prior |
+|---|---|
+| Course gate holds | ~35% |
+| Course gate refuted | ~30% |
+| Mix credited over v24 | ~30% |
+| All three push retention checks pass | ~80% |
+| Uneven retention passes | ~70% |
+| Forced lift, course falls and flat retention all pass | ~80% |
+| v25 adopted | ~25% |
+
+**What follows each outcome.** *Adopted and credited:* v25 becomes the base.
+*Adopted, not credited:* v25 becomes the base, and the gain is put down to
+training steps or run variation. *Gate holds but uneven retention fails:* v23
+stays, and the next question is how to add obstacle workers without cutting
+uneven. *Refuted:* obstacle exposure is not the limit at this teacher strength,
+and the next change is box height variety or the teacher, not worker counts.
+*Inconclusive:* v23 stays, with no seeds or episodes added to rescue v25.
+
+**Next.** Build the config, launcher, evaluator and scorer with tests and a
+smoke run, then freeze them in one commit and record it here. No v25 training
+starts before that. Nothing has been built or trained yet.
