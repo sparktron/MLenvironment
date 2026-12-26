@@ -7058,3 +7058,25 @@ reduced median lateral offset in three training seeds and increased it
 in two. A future push protocol needs a condition with room to distinguish
 forward recovery. A separate obstacle difficulty ladder could measure
 progress on the two training seeds that remain below the pass threshold.
+
+### Stronger push and obstacle ladder
+
+[Protocol 2](experiments/phase3_robustness/followup/README.md) ran all
+15 checkpoints on the 15, 20, 25, 30, and 40 mm obstacle ladder and at 450 N,
+alongside flat, 180 N and 25 mm reference cases. All 360 reference checkpoint
+episodes reproduced protocol 1 exactly.
+
+The obstacle hypothesis held. V24 exceeded v23 in mean forward distance
+across the ladder for all five matched training seeds, against a four-seed
+threshold. Walking-screen passes across the five heights were 41/200 for v18,
+62/200 for v23, and 76/200 for v24. V23 had more passes at 20 mm, while
+no checkpoint passed at 40 mm. The 15 mm case exposed progress in v24
+seeds 24 and 25, which passed 7/8 and 6/8 at that height.
+
+The stronger-push hypothesis was refuted. At 450 N, the earliest forward
+recovery count fell by two, one, and four for v18, v23, and v24, below the
+five-episode threshold for any family. All 120 eventually reached the
+speed criterion, but only 19 v18, 16 v23, and 18 v24 episodes survived the
+full recovery window. Keep survival as the primary measure for 450 N and
+forward recovery as a separate diagnostic. The reports retain lateral
+offsets and which windows were complete for paired comparisons.
