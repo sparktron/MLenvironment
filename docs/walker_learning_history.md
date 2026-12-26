@@ -7197,3 +7197,15 @@ and the next change is box height variety or the teacher, not worker counts.
 **Next.** Build the config, launcher, evaluator and scorer with tests and a
 smoke run, then freeze them in one commit and record it here. No v25 training
 starts before that. Nothing has been built or trained yet.
+
+**Tools frozen, 2026-12-25, at `d7a1cd8`.** `scripts/walker_train_v25.py`,
+`walker_v25_evaluation.py`, `walker_v25_score.py` and
+`walker_reward_v25_obstacle_half.yaml`, with 24 tests. The config differs from
+v24's only in the experiment name and worker counts. The launcher refuses to
+start if `src/` (other than that config) or the teacher callback differs from
+43faf25. v25 uses v24's evaluation and rule functions, so v24's evaluator and
+scorer gained optional arguments; rescoring v24 reproduces its committed
+`scores.json` byte for byte. Smoke checks passed: two real training rollouts
+with 24 workers on seed 21 (4,096 push transitions, teacher KL 2.27), and two
+off-block episodes per condition for all three policies with matching course
+layouts. No registered v25 run has started.

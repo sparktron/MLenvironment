@@ -227,7 +227,8 @@ v23 under pushes, on uneven ground and in forced lift; those are reported
 comparisons, not replicated findings. Evidence is in
 `docs/experiments/v24_weak_teacher_continuation/`.
 
-**Next: v25, pre-registered 2026-12-25, not built or trained yet.** v24's design
+**Next: v25, pre-registered 2026-12-25, tools frozen at `d7a1cd8`, not trained
+yet.** v24's design
 with 4 of the 8 uneven workers moved to the 3 cm course (8 push / 4 uneven /
 12 obstacle), again from v23 with v18 as teacher. The primary is boxes cleared
 against v23, with v24 as the matched comparison for the mix. Rules are in the
