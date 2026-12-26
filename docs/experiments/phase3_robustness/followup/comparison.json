@@ -1,0 +1,1636 @@
+{
+  "protocol_version": 2,
+  "validation": {
+    "reports": 15,
+    "checkpoint_episodes": 960,
+    "matching_protocol_1_checkpoint_episodes": 360,
+    "all_report_hashes_match_registered_manifest": true,
+    "all_flat_push_180_and_obstacles_25_results_match_protocol_1": true
+  },
+  "hypotheses": {
+    "first_window_recovery_drop_450_vs_180": {
+      "v18": 2,
+      "v23": 1,
+      "v24": 4
+    },
+    "strong_push_supported": false,
+    "obstacle_ladder_supported": true
+  },
+  "policies": {
+    "v18": {
+      "ladder": {
+        "obstacles_15mm": {
+          "episodes": 40,
+          "passes": 22,
+          "falls": 18,
+          "mean_forward_distance_m": 10.205854236765074,
+          "mean_steps": 620.9
+        },
+        "obstacles_20mm": {
+          "episodes": 40,
+          "passes": 15,
+          "falls": 25,
+          "mean_forward_distance_m": 8.160494436949394,
+          "mean_steps": 517.2
+        },
+        "obstacles": {
+          "episodes": 40,
+          "passes": 4,
+          "falls": 36,
+          "mean_forward_distance_m": 4.719095296471264,
+          "mean_steps": 320.6
+        },
+        "obstacles_30mm": {
+          "episodes": 40,
+          "passes": 0,
+          "falls": 40,
+          "mean_forward_distance_m": 3.461849316182323,
+          "mean_steps": 240.725
+        },
+        "obstacles_40mm": {
+          "episodes": 40,
+          "passes": 0,
+          "falls": 40,
+          "mean_forward_distance_m": 2.188449265314904,
+          "mean_steps": 162.375
+        }
+      },
+      "ladder_overall": {
+        "episodes": 200,
+        "passes": 41,
+        "falls": 159,
+        "mean_forward_distance_m": 5.747148510336592,
+        "mean_steps": 372.36
+      },
+      "pushes": {
+        "push": {
+          "episodes": 40,
+          "passes": 40,
+          "falls": 0,
+          "mean_forward_distance_m": 14.516075377137508,
+          "mean_steps": 800,
+          "exposed": 40,
+          "eligible_for_speed_recovery": 40,
+          "survived_window": 40,
+          "recovered_forward_speed": 40,
+          "recovered_at_first_window": 40,
+          "median_recovery_s": 0.16666667999999998,
+          "complete_lateral_windows": 40,
+          "median_peak_lateral_offset_m": 0.07762203665512109
+        },
+        "push_strong": {
+          "episodes": 40,
+          "passes": 13,
+          "falls": 27,
+          "mean_forward_distance_m": 9.941902152379162,
+          "mean_steps": 566.675,
+          "exposed": 40,
+          "eligible_for_speed_recovery": 40,
+          "survived_window": 19,
+          "recovered_forward_speed": 40,
+          "recovered_at_first_window": 38,
+          "median_recovery_s": 0.16666667999999998,
+          "complete_lateral_windows": 19,
+          "median_peak_lateral_offset_m": 0.4100627021356103
+        }
+      },
+      "by_training_seed": {
+        "21": {
+          "ladder": {
+            "obstacles_15mm": {
+              "episodes": 8,
+              "passes": 5,
+              "falls": 3,
+              "mean_forward_distance_m": 10.404633165070226,
+              "mean_steps": 596.25
+            },
+            "obstacles_20mm": {
+              "episodes": 8,
+              "passes": 1,
+              "falls": 7,
+              "mean_forward_distance_m": 7.7842393808091135,
+              "mean_steps": 463.5
+            },
+            "obstacles": {
+              "episodes": 8,
+              "passes": 0,
+              "falls": 8,
+              "mean_forward_distance_m": 2.551261316820964,
+              "mean_steps": 162.375
+            },
+            "obstacles_30mm": {
+              "episodes": 8,
+              "passes": 0,
+              "falls": 8,
+              "mean_forward_distance_m": 2.900025449077857,
+              "mean_steps": 190
+            },
+            "obstacles_40mm": {
+              "episodes": 8,
+              "passes": 0,
+              "falls": 8,
+              "mean_forward_distance_m": 1.9983660022942886,
+              "mean_steps": 141
+            }
+          },
+          "ladder_overall": {
+            "episodes": 40,
+            "passes": 6,
+            "falls": 34,
+            "mean_forward_distance_m": 5.12770506281449,
+            "mean_steps": 310.625
+          },
+          "pushes": {
+            "push": {
+              "episodes": 8,
+              "passes": 8,
+              "falls": 0,
+              "mean_forward_distance_m": 14.802036891738025,
+              "mean_steps": 800,
+              "exposed": 8,
+              "eligible_for_speed_recovery": 8,
+              "survived_window": 8,
+              "recovered_forward_speed": 8,
+              "recovered_at_first_window": 8,
+              "median_recovery_s": 0.16666667999999998,
+              "complete_lateral_windows": 8,
+              "median_peak_lateral_offset_m": 0.09701492885646389
+            },
+            "push_strong": {
+              "episodes": 8,
+              "passes": 2,
+              "falls": 6,
+              "mean_forward_distance_m": 9.709615646001264,
+              "mean_steps": 535.5,
+              "exposed": 8,
+              "eligible_for_speed_recovery": 8,
+              "survived_window": 2,
+              "recovered_forward_speed": 8,
+              "recovered_at_first_window": 8,
+              "median_recovery_s": 0.16666667999999998,
+              "complete_lateral_windows": 2,
+              "median_peak_lateral_offset_m": 0.4298692391213277
+            }
+          }
+        },
+        "22": {
+          "ladder": {
+            "obstacles_15mm": {
+              "episodes": 8,
+              "passes": 6,
+              "falls": 2,
+              "mean_forward_distance_m": 12.95696171880423,
+              "mean_steps": 757.75
+            },
+            "obstacles_20mm": {
+              "episodes": 8,
+              "passes": 7,
+              "falls": 1,
+              "mean_forward_distance_m": 11.839411400094265,
+              "mean_steps": 716.5
+            },
+            "obstacles": {
+              "episodes": 8,
+              "passes": 3,
+              "falls": 5,
+              "mean_forward_distance_m": 8.753611754595461,
+              "mean_steps": 565.5
+            },
+            "obstacles_30mm": {
+              "episodes": 8,
+              "passes": 0,
+              "falls": 8,
+              "mean_forward_distance_m": 5.15505112328505,
+              "mean_steps": 353.375
+            },
+            "obstacles_40mm": {
+              "episodes": 8,
+              "passes": 0,
+              "falls": 8,
+              "mean_forward_distance_m": 2.6831795578260653,
+              "mean_steps": 189.5
+            }
+          },
+          "ladder_overall": {
+            "episodes": 40,
+            "passes": 16,
+            "falls": 24,
+            "mean_forward_distance_m": 8.277643110921014,
+            "mean_steps": 516.525
+          },
+          "pushes": {
+            "push": {
+              "episodes": 8,
+              "passes": 8,
+              "falls": 0,
+              "mean_forward_distance_m": 14.97783644169363,
+              "mean_steps": 800,
+              "exposed": 8,
+              "eligible_for_speed_recovery": 8,
+              "survived_window": 8,
+              "recovered_forward_speed": 8,
+              "recovered_at_first_window": 8,
+              "median_recovery_s": 0.16666667999999998,
+              "complete_lateral_windows": 8,
+              "median_peak_lateral_offset_m": 0.0883603227068914
+            },
+            "push_strong": {
+              "episodes": 8,
+              "passes": 1,
+              "falls": 7,
+              "mean_forward_distance_m": 8.976528672668346,
+              "mean_steps": 502,
+              "exposed": 8,
+              "eligible_for_speed_recovery": 8,
+              "survived_window": 4,
+              "recovered_forward_speed": 8,
+              "recovered_at_first_window": 6,
+              "median_recovery_s": 0.16666667999999998,
+              "complete_lateral_windows": 4,
+              "median_peak_lateral_offset_m": 0.6735064422372274
+            }
+          }
+        },
+        "23": {
+          "ladder": {
+            "obstacles_15mm": {
+              "episodes": 8,
+              "passes": 7,
+              "falls": 1,
+              "mean_forward_distance_m": 12.631777362815974,
+              "mean_steps": 776.25
+            },
+            "obstacles_20mm": {
+              "episodes": 8,
+              "passes": 5,
+              "falls": 3,
+              "mean_forward_distance_m": 10.494595891650725,
+              "mean_steps": 674.5
+            },
+            "obstacles": {
+              "episodes": 8,
+              "passes": 1,
+              "falls": 7,
+              "mean_forward_distance_m": 6.41569944255472,
+              "mean_steps": 420.625
+            },
+            "obstacles_30mm": {
+              "episodes": 8,
+              "passes": 0,
+              "falls": 8,
+              "mean_forward_distance_m": 4.029651008162586,
+              "mean_steps": 266.625
+            },
+            "obstacles_40mm": {
+              "episodes": 8,
+              "passes": 0,
+              "falls": 8,
+              "mean_forward_distance_m": 2.235523768656385,
+              "mean_steps": 153.75
+            }
+          },
+          "ladder_overall": {
+            "episodes": 40,
+            "passes": 13,
+            "falls": 27,
+            "mean_forward_distance_m": 7.161449494768078,
+            "mean_steps": 458.35
+          },
+          "pushes": {
+            "push": {
+              "episodes": 8,
+              "passes": 8,
+              "falls": 0,
+              "mean_forward_distance_m": 14.020886045135313,
+              "mean_steps": 800,
+              "exposed": 8,
+              "eligible_for_speed_recovery": 8,
+              "survived_window": 8,
+              "recovered_forward_speed": 8,
+              "recovered_at_first_window": 8,
+              "median_recovery_s": 0.16666667999999998,
+              "complete_lateral_windows": 8,
+              "median_peak_lateral_offset_m": 0.04463633909896144
+            },
+            "push_strong": {
+              "episodes": 8,
+              "passes": 1,
+              "falls": 7,
+              "mean_forward_distance_m": 8.394339242184003,
+              "mean_steps": 488.375,
+              "exposed": 8,
+              "eligible_for_speed_recovery": 8,
+              "survived_window": 1,
+              "recovered_forward_speed": 8,
+              "recovered_at_first_window": 8,
+              "median_recovery_s": 0.16666667999999998,
+              "complete_lateral_windows": 1,
+              "median_peak_lateral_offset_m": 0.3097589589957801
+            }
+          }
+        },
+        "24": {
+          "ladder": {
+            "obstacles_15mm": {
+              "episodes": 8,
+              "passes": 2,
+              "falls": 6,
+              "mean_forward_distance_m": 8.29726529852408,
+              "mean_steps": 533.125
+            },
+            "obstacles_20mm": {
+              "episodes": 8,
+              "passes": 1,
+              "falls": 7,
+              "mean_forward_distance_m": 4.87190047628319,
+              "mean_steps": 335.75
+            },
+            "obstacles": {
+              "episodes": 8,
+              "passes": 0,
+              "falls": 8,
+              "mean_forward_distance_m": 2.210135677975591,
+              "mean_steps": 183.5
+            },
+            "obstacles_30mm": {
+              "episodes": 8,
+              "passes": 0,
+              "falls": 8,
+              "mean_forward_distance_m": 1.986514536028111,
+              "mean_steps": 150.625
+            },
+            "obstacles_40mm": {
+              "episodes": 8,
+              "passes": 0,
+              "falls": 8,
+              "mean_forward_distance_m": 1.8088485443081765,
+              "mean_steps": 143.75
+            }
+          },
+          "ladder_overall": {
+            "episodes": 40,
+            "passes": 3,
+            "falls": 37,
+            "mean_forward_distance_m": 3.8349329066238296,
+            "mean_steps": 269.35
+          },
+          "pushes": {
+            "push": {
+              "episodes": 8,
+              "passes": 8,
+              "falls": 0,
+              "mean_forward_distance_m": 14.967885905469393,
+              "mean_steps": 800,
+              "exposed": 8,
+              "eligible_for_speed_recovery": 8,
+              "survived_window": 8,
+              "recovered_forward_speed": 8,
+              "recovered_at_first_window": 8,
+              "median_recovery_s": 0.16666667999999998,
+              "complete_lateral_windows": 8,
+              "median_peak_lateral_offset_m": 0.12382193501486238
+            },
+            "push_strong": {
+              "episodes": 8,
+              "passes": 2,
+              "falls": 6,
+              "mean_forward_distance_m": 9.814636018114252,
+              "mean_steps": 552.75,
+              "exposed": 8,
+              "eligible_for_speed_recovery": 8,
+              "survived_window": 5,
+              "recovered_forward_speed": 8,
+              "recovered_at_first_window": 8,
+              "median_recovery_s": 0.16666667999999998,
+              "complete_lateral_windows": 5,
+              "median_peak_lateral_offset_m": 0.40458463429247304
+            }
+          }
+        },
+        "25": {
+          "ladder": {
+            "obstacles_15mm": {
+              "episodes": 8,
+              "passes": 2,
+              "falls": 6,
+              "mean_forward_distance_m": 6.738633638610852,
+              "mean_steps": 441.125
+            },
+            "obstacles_20mm": {
+              "episodes": 8,
+              "passes": 1,
+              "falls": 7,
+              "mean_forward_distance_m": 5.812325035909678,
+              "mean_steps": 395.75
+            },
+            "obstacles": {
+              "episodes": 8,
+              "passes": 0,
+              "falls": 8,
+              "mean_forward_distance_m": 3.664768290409583,
+              "mean_steps": 271
+            },
+            "obstacles_30mm": {
+              "episodes": 8,
+              "passes": 0,
+              "falls": 8,
+              "mean_forward_distance_m": 3.238004464358011,
+              "mean_steps": 243
+            },
+            "obstacles_40mm": {
+              "episodes": 8,
+              "passes": 0,
+              "falls": 8,
+              "mean_forward_distance_m": 2.2163284534896053,
+              "mean_steps": 183.875
+            }
+          },
+          "ladder_overall": {
+            "episodes": 40,
+            "passes": 3,
+            "falls": 37,
+            "mean_forward_distance_m": 4.334011976555546,
+            "mean_steps": 306.95
+          },
+          "pushes": {
+            "push": {
+              "episodes": 8,
+              "passes": 8,
+              "falls": 0,
+              "mean_forward_distance_m": 13.811731601651179,
+              "mean_steps": 800,
+              "exposed": 8,
+              "eligible_for_speed_recovery": 8,
+              "survived_window": 8,
+              "recovered_forward_speed": 8,
+              "recovered_at_first_window": 8,
+              "median_recovery_s": 0.16666667999999998,
+              "complete_lateral_windows": 8,
+              "median_peak_lateral_offset_m": 0.07146165271791607
+            },
+            "push_strong": {
+              "episodes": 8,
+              "passes": 7,
+              "falls": 1,
+              "mean_forward_distance_m": 12.814391182927947,
+              "mean_steps": 754.75,
+              "exposed": 8,
+              "eligible_for_speed_recovery": 8,
+              "survived_window": 7,
+              "recovered_forward_speed": 8,
+              "recovered_at_first_window": 8,
+              "median_recovery_s": 0.16666667999999998,
+              "complete_lateral_windows": 7,
+              "median_peak_lateral_offset_m": 0.262998453416848
+            }
+          }
+        }
+      }
+    },
+    "v23": {
+      "ladder": {
+        "obstacles_15mm": {
+          "episodes": 40,
+          "passes": 31,
+          "falls": 9,
+          "mean_forward_distance_m": 12.59635661445766,
+          "mean_steps": 736.625
+        },
+        "obstacles_20mm": {
+          "episodes": 40,
+          "passes": 23,
+          "falls": 17,
+          "mean_forward_distance_m": 9.939773750251838,
+          "mean_steps": 610.975
+        },
+        "obstacles": {
+          "episodes": 40,
+          "passes": 6,
+          "falls": 34,
+          "mean_forward_distance_m": 6.757710890193643,
+          "mean_steps": 434.25
+        },
+        "obstacles_30mm": {
+          "episodes": 40,
+          "passes": 2,
+          "falls": 38,
+          "mean_forward_distance_m": 4.438841508698737,
+          "mean_steps": 297.225
+        },
+        "obstacles_40mm": {
+          "episodes": 40,
+          "passes": 0,
+          "falls": 40,
+          "mean_forward_distance_m": 2.381823776491123,
+          "mean_steps": 166.825
+        }
+      },
+      "ladder_overall": {
+        "episodes": 200,
+        "passes": 62,
+        "falls": 138,
+        "mean_forward_distance_m": 7.2229013080186,
+        "mean_steps": 449.18
+      },
+      "pushes": {
+        "push": {
+          "episodes": 40,
+          "passes": 40,
+          "falls": 0,
+          "mean_forward_distance_m": 15.020989160963119,
+          "mean_steps": 800,
+          "exposed": 40,
+          "eligible_for_speed_recovery": 40,
+          "survived_window": 40,
+          "recovered_forward_speed": 40,
+          "recovered_at_first_window": 40,
+          "median_recovery_s": 0.16666667999999998,
+          "complete_lateral_windows": 40,
+          "median_peak_lateral_offset_m": 0.08327780749555072
+        },
+        "push_strong": {
+          "episodes": 40,
+          "passes": 9,
+          "falls": 31,
+          "mean_forward_distance_m": 9.663598501058264,
+          "mean_steps": 531.725,
+          "exposed": 40,
+          "eligible_for_speed_recovery": 40,
+          "survived_window": 16,
+          "recovered_forward_speed": 40,
+          "recovered_at_first_window": 39,
+          "median_recovery_s": 0.16666667999999998,
+          "complete_lateral_windows": 16,
+          "median_peak_lateral_offset_m": 0.35638064258369057
+        }
+      },
+      "by_training_seed": {
+        "21": {
+          "ladder": {
+            "obstacles_15mm": {
+              "episodes": 8,
+              "passes": 7,
+              "falls": 1,
+              "mean_forward_distance_m": 13.880810891805464,
+              "mean_steps": 782.5
+            },
+            "obstacles_20mm": {
+              "episodes": 8,
+              "passes": 5,
+              "falls": 3,
+              "mean_forward_distance_m": 11.35409544227608,
+              "mean_steps": 674.5
+            },
+            "obstacles": {
+              "episodes": 8,
+              "passes": 3,
+              "falls": 5,
+              "mean_forward_distance_m": 8.712667069946319,
+              "mean_steps": 536.375
+            },
+            "obstacles_30mm": {
+              "episodes": 8,
+              "passes": 0,
+              "falls": 8,
+              "mean_forward_distance_m": 5.152171947524126,
+              "mean_steps": 326.625
+            },
+            "obstacles_40mm": {
+              "episodes": 8,
+              "passes": 0,
+              "falls": 8,
+              "mean_forward_distance_m": 1.8930081785300579,
+              "mean_steps": 130.875
+            }
+          },
+          "ladder_overall": {
+            "episodes": 40,
+            "passes": 15,
+            "falls": 25,
+            "mean_forward_distance_m": 8.198550706016409,
+            "mean_steps": 490.175
+          },
+          "pushes": {
+            "push": {
+              "episodes": 8,
+              "passes": 8,
+              "falls": 0,
+              "mean_forward_distance_m": 15.19360064099804,
+              "mean_steps": 800,
+              "exposed": 8,
+              "eligible_for_speed_recovery": 8,
+              "survived_window": 8,
+              "recovered_forward_speed": 8,
+              "recovered_at_first_window": 8,
+              "median_recovery_s": 0.16666667999999998,
+              "complete_lateral_windows": 8,
+              "median_peak_lateral_offset_m": 0.1092414604890214
+            },
+            "push_strong": {
+              "episodes": 8,
+              "passes": 0,
+              "falls": 8,
+              "mean_forward_distance_m": 8.433531397872223,
+              "mean_steps": 453.625,
+              "exposed": 8,
+              "eligible_for_speed_recovery": 8,
+              "survived_window": 1,
+              "recovered_forward_speed": 8,
+              "recovered_at_first_window": 8,
+              "median_recovery_s": 0.16666667999999998,
+              "complete_lateral_windows": 1,
+              "median_peak_lateral_offset_m": 0.2819944887220332
+            }
+          }
+        },
+        "22": {
+          "ladder": {
+            "obstacles_15mm": {
+              "episodes": 8,
+              "passes": 8,
+              "falls": 0,
+              "mean_forward_distance_m": 14.12958647927184,
+              "mean_steps": 800
+            },
+            "obstacles_20mm": {
+              "episodes": 8,
+              "passes": 7,
+              "falls": 1,
+              "mean_forward_distance_m": 12.719722880864097,
+              "mean_steps": 770
+            },
+            "obstacles": {
+              "episodes": 8,
+              "passes": 2,
+              "falls": 6,
+              "mean_forward_distance_m": 9.744287141947668,
+              "mean_steps": 599
+            },
+            "obstacles_30mm": {
+              "episodes": 8,
+              "passes": 2,
+              "falls": 6,
+              "mean_forward_distance_m": 6.594041657842306,
+              "mean_steps": 444.125
+            },
+            "obstacles_40mm": {
+              "episodes": 8,
+              "passes": 0,
+              "falls": 8,
+              "mean_forward_distance_m": 2.8230987892932857,
+              "mean_steps": 190.25
+            }
+          },
+          "ladder_overall": {
+            "episodes": 40,
+            "passes": 19,
+            "falls": 21,
+            "mean_forward_distance_m": 9.202147389843839,
+            "mean_steps": 560.675
+          },
+          "pushes": {
+            "push": {
+              "episodes": 8,
+              "passes": 8,
+              "falls": 0,
+              "mean_forward_distance_m": 15.457244414109443,
+              "mean_steps": 800,
+              "exposed": 8,
+              "eligible_for_speed_recovery": 8,
+              "survived_window": 8,
+              "recovered_forward_speed": 8,
+              "recovered_at_first_window": 8,
+              "median_recovery_s": 0.16666667999999998,
+              "complete_lateral_windows": 8,
+              "median_peak_lateral_offset_m": 0.18515115780875097
+            },
+            "push_strong": {
+              "episodes": 8,
+              "passes": 1,
+              "falls": 7,
+              "mean_forward_distance_m": 9.206798024265844,
+              "mean_steps": 496.375,
+              "exposed": 8,
+              "eligible_for_speed_recovery": 8,
+              "survived_window": 2,
+              "recovered_forward_speed": 8,
+              "recovered_at_first_window": 7,
+              "median_recovery_s": 0.16666667999999998,
+              "complete_lateral_windows": 2,
+              "median_peak_lateral_offset_m": 0.6533107242357794
+            }
+          }
+        },
+        "23": {
+          "ladder": {
+            "obstacles_15mm": {
+              "episodes": 8,
+              "passes": 8,
+              "falls": 0,
+              "mean_forward_distance_m": 13.03314748790447,
+              "mean_steps": 800
+            },
+            "obstacles_20mm": {
+              "episodes": 8,
+              "passes": 7,
+              "falls": 1,
+              "mean_forward_distance_m": 12.192784638581783,
+              "mean_steps": 771.25
+            },
+            "obstacles": {
+              "episodes": 8,
+              "passes": 1,
+              "falls": 7,
+              "mean_forward_distance_m": 6.992265865205521,
+              "mean_steps": 468.25
+            },
+            "obstacles_30mm": {
+              "episodes": 8,
+              "passes": 0,
+              "falls": 8,
+              "mean_forward_distance_m": 4.814257735532738,
+              "mean_steps": 318.75
+            },
+            "obstacles_40mm": {
+              "episodes": 8,
+              "passes": 0,
+              "falls": 8,
+              "mean_forward_distance_m": 3.533672583839847,
+              "mean_steps": 243.625
+            }
+          },
+          "ladder_overall": {
+            "episodes": 40,
+            "passes": 16,
+            "falls": 24,
+            "mean_forward_distance_m": 8.113225662212871,
+            "mean_steps": 520.375
+          },
+          "pushes": {
+            "push": {
+              "episodes": 8,
+              "passes": 8,
+              "falls": 0,
+              "mean_forward_distance_m": 14.109343106120342,
+              "mean_steps": 800,
+              "exposed": 8,
+              "eligible_for_speed_recovery": 8,
+              "survived_window": 8,
+              "recovered_forward_speed": 8,
+              "recovered_at_first_window": 8,
+              "median_recovery_s": 0.16666667999999998,
+              "complete_lateral_windows": 8,
+              "median_peak_lateral_offset_m": 0.05618983875947081
+            },
+            "push_strong": {
+              "episodes": 8,
+              "passes": 0,
+              "falls": 8,
+              "mean_forward_distance_m": 7.733436445508421,
+              "mean_steps": 441.75,
+              "exposed": 8,
+              "eligible_for_speed_recovery": 8,
+              "survived_window": 0,
+              "recovered_forward_speed": 8,
+              "recovered_at_first_window": 8,
+              "median_recovery_s": 0.16666667999999998,
+              "complete_lateral_windows": 0,
+              "median_peak_lateral_offset_m": null
+            }
+          }
+        },
+        "24": {
+          "ladder": {
+            "obstacles_15mm": {
+              "episodes": 8,
+              "passes": 4,
+              "falls": 4,
+              "mean_forward_distance_m": 10.787912403350342,
+              "mean_steps": 609.125
+            },
+            "obstacles_20mm": {
+              "episodes": 8,
+              "passes": 3,
+              "falls": 5,
+              "mean_forward_distance_m": 7.550883641803615,
+              "mean_steps": 454.5
+            },
+            "obstacles": {
+              "episodes": 8,
+              "passes": 0,
+              "falls": 8,
+              "mean_forward_distance_m": 4.095021697071496,
+              "mean_steps": 277.375
+            },
+            "obstacles_30mm": {
+              "episodes": 8,
+              "passes": 0,
+              "falls": 8,
+              "mean_forward_distance_m": 2.088461278985379,
+              "mean_steps": 154.25
+            },
+            "obstacles_40mm": {
+              "episodes": 8,
+              "passes": 0,
+              "falls": 8,
+              "mean_forward_distance_m": 1.7395152876367304,
+              "mean_steps": 127.25
+            }
+          },
+          "ladder_overall": {
+            "episodes": 40,
+            "passes": 7,
+            "falls": 33,
+            "mean_forward_distance_m": 5.252358861769513,
+            "mean_steps": 324.5
+          },
+          "pushes": {
+            "push": {
+              "episodes": 8,
+              "passes": 8,
+              "falls": 0,
+              "mean_forward_distance_m": 15.788812379027547,
+              "mean_steps": 800,
+              "exposed": 8,
+              "eligible_for_speed_recovery": 8,
+              "survived_window": 8,
+              "recovered_forward_speed": 8,
+              "recovered_at_first_window": 8,
+              "median_recovery_s": 0.16666667999999998,
+              "complete_lateral_windows": 8,
+              "median_peak_lateral_offset_m": 0.08138106160791714
+            },
+            "push_strong": {
+              "episodes": 8,
+              "passes": 2,
+              "falls": 6,
+              "mean_forward_distance_m": 10.325913820599382,
+              "mean_steps": 549.625,
+              "exposed": 8,
+              "eligible_for_speed_recovery": 8,
+              "survived_window": 6,
+              "recovered_forward_speed": 8,
+              "recovered_at_first_window": 8,
+              "median_recovery_s": 0.16666667999999998,
+              "complete_lateral_windows": 6,
+              "median_peak_lateral_offset_m": 0.44428202875386835
+            }
+          }
+        },
+        "25": {
+          "ladder": {
+            "obstacles_15mm": {
+              "episodes": 8,
+              "passes": 4,
+              "falls": 4,
+              "mean_forward_distance_m": 11.15032580995618,
+              "mean_steps": 691.5
+            },
+            "obstacles_20mm": {
+              "episodes": 8,
+              "passes": 1,
+              "falls": 7,
+              "mean_forward_distance_m": 5.881382147733612,
+              "mean_steps": 384.625
+            },
+            "obstacles": {
+              "episodes": 8,
+              "passes": 0,
+              "falls": 8,
+              "mean_forward_distance_m": 4.244312676797213,
+              "mean_steps": 290.25
+            },
+            "obstacles_30mm": {
+              "episodes": 8,
+              "passes": 0,
+              "falls": 8,
+              "mean_forward_distance_m": 3.54527492360914,
+              "mean_steps": 242.375
+            },
+            "obstacles_40mm": {
+              "episodes": 8,
+              "passes": 0,
+              "falls": 8,
+              "mean_forward_distance_m": 1.9198240431556957,
+              "mean_steps": 142.125
+            }
+          },
+          "ladder_overall": {
+            "episodes": 40,
+            "passes": 5,
+            "falls": 35,
+            "mean_forward_distance_m": 5.348223920250368,
+            "mean_steps": 350.175
+          },
+          "pushes": {
+            "push": {
+              "episodes": 8,
+              "passes": 8,
+              "falls": 0,
+              "mean_forward_distance_m": 14.55594526456022,
+              "mean_steps": 800,
+              "exposed": 8,
+              "eligible_for_speed_recovery": 8,
+              "survived_window": 8,
+              "recovered_forward_speed": 8,
+              "recovered_at_first_window": 8,
+              "median_recovery_s": 0.16666667999999998,
+              "complete_lateral_windows": 8,
+              "median_peak_lateral_offset_m": 0.07067430709800025
+            },
+            "push_strong": {
+              "episodes": 8,
+              "passes": 6,
+              "falls": 2,
+              "mean_forward_distance_m": 12.618312817045448,
+              "mean_steps": 717.25,
+              "exposed": 8,
+              "eligible_for_speed_recovery": 8,
+              "survived_window": 7,
+              "recovered_forward_speed": 8,
+              "recovered_at_first_window": 8,
+              "median_recovery_s": 0.16666667999999998,
+              "complete_lateral_windows": 7,
+              "median_peak_lateral_offset_m": 0.292944209422105
+            }
+          }
+        }
+      }
+    },
+    "v24": {
+      "ladder": {
+        "obstacles_15mm": {
+          "episodes": 40,
+          "passes": 37,
+          "falls": 3,
+          "mean_forward_distance_m": 13.310873521963517,
+          "mean_steps": 772.15
+        },
+        "obstacles_20mm": {
+          "episodes": 40,
+          "passes": 20,
+          "falls": 20,
+          "mean_forward_distance_m": 9.3616852221764,
+          "mean_steps": 577.325
+        },
+        "obstacles": {
+          "episodes": 40,
+          "passes": 15,
+          "falls": 25,
+          "mean_forward_distance_m": 7.869846836382955,
+          "mean_steps": 499.3
+        },
+        "obstacles_30mm": {
+          "episodes": 40,
+          "passes": 4,
+          "falls": 36,
+          "mean_forward_distance_m": 5.128332252096355,
+          "mean_steps": 338.95
+        },
+        "obstacles_40mm": {
+          "episodes": 40,
+          "passes": 0,
+          "falls": 40,
+          "mean_forward_distance_m": 2.8871557664274867,
+          "mean_steps": 204.225
+        }
+      },
+      "ladder_overall": {
+        "episodes": 200,
+        "passes": 76,
+        "falls": 124,
+        "mean_forward_distance_m": 7.711578719809343,
+        "mean_steps": 478.39
+      },
+      "pushes": {
+        "push": {
+          "episodes": 40,
+          "passes": 40,
+          "falls": 0,
+          "mean_forward_distance_m": 15.028855909120104,
+          "mean_steps": 800,
+          "exposed": 40,
+          "eligible_for_speed_recovery": 40,
+          "survived_window": 40,
+          "recovered_forward_speed": 40,
+          "recovered_at_first_window": 40,
+          "median_recovery_s": 0.16666667999999998,
+          "complete_lateral_windows": 40,
+          "median_peak_lateral_offset_m": 0.08479358946789153
+        },
+        "push_strong": {
+          "episodes": 40,
+          "passes": 10,
+          "falls": 30,
+          "mean_forward_distance_m": 9.822532877553003,
+          "mean_steps": 542.95,
+          "exposed": 40,
+          "eligible_for_speed_recovery": 40,
+          "survived_window": 18,
+          "recovered_forward_speed": 40,
+          "recovered_at_first_window": 36,
+          "median_recovery_s": 0.16666667999999998,
+          "complete_lateral_windows": 18,
+          "median_peak_lateral_offset_m": 0.3993929678997412
+        }
+      },
+      "by_training_seed": {
+        "21": {
+          "ladder": {
+            "obstacles_15mm": {
+              "episodes": 8,
+              "passes": 8,
+              "falls": 0,
+              "mean_forward_distance_m": 14.105901207605994,
+              "mean_steps": 800
+            },
+            "obstacles_20mm": {
+              "episodes": 8,
+              "passes": 5,
+              "falls": 3,
+              "mean_forward_distance_m": 11.194136502128988,
+              "mean_steps": 655.25
+            },
+            "obstacles": {
+              "episodes": 8,
+              "passes": 4,
+              "falls": 4,
+              "mean_forward_distance_m": 10.023296032344357,
+              "mean_steps": 603.625
+            },
+            "obstacles_30mm": {
+              "episodes": 8,
+              "passes": 0,
+              "falls": 8,
+              "mean_forward_distance_m": 4.515124312652314,
+              "mean_steps": 282.625
+            },
+            "obstacles_40mm": {
+              "episodes": 8,
+              "passes": 0,
+              "falls": 8,
+              "mean_forward_distance_m": 3.4068976197967134,
+              "mean_steps": 221.25
+            }
+          },
+          "ladder_overall": {
+            "episodes": 40,
+            "passes": 17,
+            "falls": 23,
+            "mean_forward_distance_m": 8.649071134905673,
+            "mean_steps": 512.55
+          },
+          "pushes": {
+            "push": {
+              "episodes": 8,
+              "passes": 8,
+              "falls": 0,
+              "mean_forward_distance_m": 15.087945549563342,
+              "mean_steps": 800,
+              "exposed": 8,
+              "eligible_for_speed_recovery": 8,
+              "survived_window": 8,
+              "recovered_forward_speed": 8,
+              "recovered_at_first_window": 8,
+              "median_recovery_s": 0.16666667999999998,
+              "complete_lateral_windows": 8,
+              "median_peak_lateral_offset_m": 0.0806293946539072
+            },
+            "push_strong": {
+              "episodes": 8,
+              "passes": 1,
+              "falls": 7,
+              "mean_forward_distance_m": 9.2386011667576,
+              "mean_steps": 502.375,
+              "exposed": 8,
+              "eligible_for_speed_recovery": 8,
+              "survived_window": 3,
+              "recovered_forward_speed": 8,
+              "recovered_at_first_window": 8,
+              "median_recovery_s": 0.16666667999999998,
+              "complete_lateral_windows": 3,
+              "median_peak_lateral_offset_m": 0.44060932283104803
+            }
+          }
+        },
+        "22": {
+          "ladder": {
+            "obstacles_15mm": {
+              "episodes": 8,
+              "passes": 8,
+              "falls": 0,
+              "mean_forward_distance_m": 14.157601764093146,
+              "mean_steps": 800
+            },
+            "obstacles_20mm": {
+              "episodes": 8,
+              "passes": 7,
+              "falls": 1,
+              "mean_forward_distance_m": 12.229571701446309,
+              "mean_steps": 731.875
+            },
+            "obstacles": {
+              "episodes": 8,
+              "passes": 7,
+              "falls": 1,
+              "mean_forward_distance_m": 11.404255111555122,
+              "mean_steps": 713.875
+            },
+            "obstacles_30mm": {
+              "episodes": 8,
+              "passes": 3,
+              "falls": 5,
+              "mean_forward_distance_m": 8.30903786053759,
+              "mean_steps": 542.5
+            },
+            "obstacles_40mm": {
+              "episodes": 8,
+              "passes": 0,
+              "falls": 8,
+              "mean_forward_distance_m": 3.5030348454095925,
+              "mean_steps": 233
+            }
+          },
+          "ladder_overall": {
+            "episodes": 40,
+            "passes": 25,
+            "falls": 15,
+            "mean_forward_distance_m": 9.92070025660835,
+            "mean_steps": 604.25
+          },
+          "pushes": {
+            "push": {
+              "episodes": 8,
+              "passes": 8,
+              "falls": 0,
+              "mean_forward_distance_m": 15.41012407807899,
+              "mean_steps": 800,
+              "exposed": 8,
+              "eligible_for_speed_recovery": 8,
+              "survived_window": 8,
+              "recovered_forward_speed": 8,
+              "recovered_at_first_window": 8,
+              "median_recovery_s": 0.16666667999999998,
+              "complete_lateral_windows": 8,
+              "median_peak_lateral_offset_m": 0.10941849374390095
+            },
+            "push_strong": {
+              "episodes": 8,
+              "passes": 2,
+              "falls": 6,
+              "mean_forward_distance_m": 9.881422039019421,
+              "mean_steps": 543.375,
+              "exposed": 8,
+              "eligible_for_speed_recovery": 8,
+              "survived_window": 3,
+              "recovered_forward_speed": 8,
+              "recovered_at_first_window": 4,
+              "median_recovery_s": 0.17500001399999998,
+              "complete_lateral_windows": 3,
+              "median_peak_lateral_offset_m": 0.7326032027847461
+            }
+          }
+        },
+        "23": {
+          "ladder": {
+            "obstacles_15mm": {
+              "episodes": 8,
+              "passes": 8,
+              "falls": 0,
+              "mean_forward_distance_m": 13.325562060252622,
+              "mean_steps": 800
+            },
+            "obstacles_20mm": {
+              "episodes": 8,
+              "passes": 6,
+              "falls": 2,
+              "mean_forward_distance_m": 11.562685980417752,
+              "mean_steps": 726.25
+            },
+            "obstacles": {
+              "episodes": 8,
+              "passes": 4,
+              "falls": 4,
+              "mean_forward_distance_m": 9.209440814871954,
+              "mean_steps": 602.75
+            },
+            "obstacles_30mm": {
+              "episodes": 8,
+              "passes": 0,
+              "falls": 8,
+              "mean_forward_distance_m": 4.8244772291086155,
+              "mean_steps": 319.5
+            },
+            "obstacles_40mm": {
+              "episodes": 8,
+              "passes": 0,
+              "falls": 8,
+              "mean_forward_distance_m": 3.075284512166801,
+              "mean_steps": 223.375
+            }
+          },
+          "ladder_overall": {
+            "episodes": 40,
+            "passes": 18,
+            "falls": 22,
+            "mean_forward_distance_m": 8.399490119363549,
+            "mean_steps": 534.375
+          },
+          "pushes": {
+            "push": {
+              "episodes": 8,
+              "passes": 8,
+              "falls": 0,
+              "mean_forward_distance_m": 14.512592195461433,
+              "mean_steps": 800,
+              "exposed": 8,
+              "eligible_for_speed_recovery": 8,
+              "survived_window": 8,
+              "recovered_forward_speed": 8,
+              "recovered_at_first_window": 8,
+              "median_recovery_s": 0.16666667999999998,
+              "complete_lateral_windows": 8,
+              "median_peak_lateral_offset_m": 0.05464850220185519
+            },
+            "push_strong": {
+              "episodes": 8,
+              "passes": 0,
+              "falls": 8,
+              "mean_forward_distance_m": 7.974702921142672,
+              "mean_steps": 442.625,
+              "exposed": 8,
+              "eligible_for_speed_recovery": 8,
+              "survived_window": 0,
+              "recovered_forward_speed": 8,
+              "recovered_at_first_window": 8,
+              "median_recovery_s": 0.16666667999999998,
+              "complete_lateral_windows": 0,
+              "median_peak_lateral_offset_m": null
+            }
+          }
+        },
+        "24": {
+          "ladder": {
+            "obstacles_15mm": {
+              "episodes": 8,
+              "passes": 7,
+              "falls": 1,
+              "mean_forward_distance_m": 13.559269817123045,
+              "mean_steps": 755.125
+            },
+            "obstacles_20mm": {
+              "episodes": 8,
+              "passes": 1,
+              "falls": 7,
+              "mean_forward_distance_m": 4.733570135539693,
+              "mean_steps": 307.5
+            },
+            "obstacles": {
+              "episodes": 8,
+              "passes": 0,
+              "falls": 8,
+              "mean_forward_distance_m": 4.1420582033632645,
+              "mean_steps": 270.375
+            },
+            "obstacles_30mm": {
+              "episodes": 8,
+              "passes": 1,
+              "falls": 7,
+              "mean_forward_distance_m": 4.3172442901089,
+              "mean_steps": 272.5
+            },
+            "obstacles_40mm": {
+              "episodes": 8,
+              "passes": 0,
+              "falls": 8,
+              "mean_forward_distance_m": 2.019625354247406,
+              "mean_steps": 147.125
+            }
+          },
+          "ladder_overall": {
+            "episodes": 40,
+            "passes": 9,
+            "falls": 31,
+            "mean_forward_distance_m": 5.754353560076462,
+            "mean_steps": 350.525
+          },
+          "pushes": {
+            "push": {
+              "episodes": 8,
+              "passes": 8,
+              "falls": 0,
+              "mean_forward_distance_m": 15.6038886792401,
+              "mean_steps": 800,
+              "exposed": 8,
+              "eligible_for_speed_recovery": 8,
+              "survived_window": 8,
+              "recovered_forward_speed": 8,
+              "recovered_at_first_window": 8,
+              "median_recovery_s": 0.16666667999999998,
+              "complete_lateral_windows": 8,
+              "median_peak_lateral_offset_m": 0.10294889777628363
+            },
+            "push_strong": {
+              "episodes": 8,
+              "passes": 2,
+              "falls": 6,
+              "mean_forward_distance_m": 10.340533434435045,
+              "mean_steps": 554.5,
+              "exposed": 8,
+              "eligible_for_speed_recovery": 8,
+              "survived_window": 6,
+              "recovered_forward_speed": 8,
+              "recovered_at_first_window": 8,
+              "median_recovery_s": 0.16666667999999998,
+              "complete_lateral_windows": 6,
+              "median_peak_lateral_offset_m": 0.385157242104719
+            }
+          }
+        },
+        "25": {
+          "ladder": {
+            "obstacles_15mm": {
+              "episodes": 8,
+              "passes": 6,
+              "falls": 2,
+              "mean_forward_distance_m": 11.406032760742777,
+              "mean_steps": 705.625
+            },
+            "obstacles_20mm": {
+              "episodes": 8,
+              "passes": 1,
+              "falls": 7,
+              "mean_forward_distance_m": 7.088461791349256,
+              "mean_steps": 465.75
+            },
+            "obstacles": {
+              "episodes": 8,
+              "passes": 0,
+              "falls": 8,
+              "mean_forward_distance_m": 4.570184019780077,
+              "mean_steps": 305.875
+            },
+            "obstacles_30mm": {
+              "episodes": 8,
+              "passes": 0,
+              "falls": 8,
+              "mean_forward_distance_m": 3.675777568074356,
+              "mean_steps": 277.625
+            },
+            "obstacles_40mm": {
+              "episodes": 8,
+              "passes": 0,
+              "falls": 8,
+              "mean_forward_distance_m": 2.430936500516919,
+              "mean_steps": 196.375
+            }
+          },
+          "ladder_overall": {
+            "episodes": 40,
+            "passes": 7,
+            "falls": 33,
+            "mean_forward_distance_m": 5.834278528092677,
+            "mean_steps": 390.25
+          },
+          "pushes": {
+            "push": {
+              "episodes": 8,
+              "passes": 8,
+              "falls": 0,
+              "mean_forward_distance_m": 14.52972904325665,
+              "mean_steps": 800,
+              "exposed": 8,
+              "eligible_for_speed_recovery": 8,
+              "survived_window": 8,
+              "recovered_forward_speed": 8,
+              "recovered_at_first_window": 8,
+              "median_recovery_s": 0.16666667999999998,
+              "complete_lateral_windows": 8,
+              "median_peak_lateral_offset_m": 0.08544901712729619
+            },
+            "push_strong": {
+              "episodes": 8,
+              "passes": 5,
+              "falls": 3,
+              "mean_forward_distance_m": 11.677404826410278,
+              "mean_steps": 671.875,
+              "exposed": 8,
+              "eligible_for_speed_recovery": 8,
+              "survived_window": 6,
+              "recovered_forward_speed": 8,
+              "recovered_at_first_window": 8,
+              "median_recovery_s": 0.16666667999999998,
+              "complete_lateral_windows": 6,
+              "median_peak_lateral_offset_m": 0.3429323459601488
+            }
+          }
+        }
+      }
+    }
+  },
+  "ladder_comparisons": {
+    "v23_minus_v18": {
+      "training_seed_distance_delta_m": {
+        "21": 3.0708456432019187,
+        "22": 0.924504278922825,
+        "23": 0.9517761674447929,
+        "24": 1.4174259551456831,
+        "25": 1.0142119436948223
+      },
+      "training_seeds_with_greater_distance": 5,
+      "median_training_seed_delta_m": 1.0142119436948223
+    },
+    "v24_minus_v18": {
+      "training_seed_distance_delta_m": {
+        "21": 3.5213660720911832,
+        "22": 1.6430571456873366,
+        "23": 1.2380406245954703,
+        "24": 1.9194206534526321,
+        "25": 1.5002665515371314
+      },
+      "training_seeds_with_greater_distance": 5,
+      "median_training_seed_delta_m": 1.6430571456873366
+    },
+    "v24_minus_v23": {
+      "training_seed_distance_delta_m": {
+        "21": 0.4505204288892646,
+        "22": 0.7185528667645116,
+        "23": 0.2862644571506774,
+        "24": 0.501994698306949,
+        "25": 0.48605460784230914
+      },
+      "training_seeds_with_greater_distance": 5,
+      "median_training_seed_delta_m": 0.48605460784230914
+    }
+  },
+  "push_comparisons": {
+    "v23_minus_v18": {
+      "push": {
+        "21": {
+          "complete_evaluation_pairs": 8,
+          "median_lateral_offset_delta_m": 0.012226531632557519,
+          "push_window_survivor_delta": 0
+        },
+        "22": {
+          "complete_evaluation_pairs": 8,
+          "median_lateral_offset_delta_m": 0.09679083510185957,
+          "push_window_survivor_delta": 0
+        },
+        "23": {
+          "complete_evaluation_pairs": 8,
+          "median_lateral_offset_delta_m": 0.011553499660509371,
+          "push_window_survivor_delta": 0
+        },
+        "24": {
+          "complete_evaluation_pairs": 8,
+          "median_lateral_offset_delta_m": -0.042440873406945245,
+          "push_window_survivor_delta": 0
+        },
+        "25": {
+          "complete_evaluation_pairs": 8,
+          "median_lateral_offset_delta_m": -0.0007873456199158219,
+          "push_window_survivor_delta": 0
+        }
+      },
+      "push_strong": {
+        "21": {
+          "complete_evaluation_pairs": 0,
+          "median_lateral_offset_delta_m": null,
+          "push_window_survivor_delta": -1
+        },
+        "22": {
+          "complete_evaluation_pairs": 1,
+          "median_lateral_offset_delta_m": 0.025379787200613402,
+          "push_window_survivor_delta": -2
+        },
+        "23": {
+          "complete_evaluation_pairs": 0,
+          "median_lateral_offset_delta_m": null,
+          "push_window_survivor_delta": -1
+        },
+        "24": {
+          "complete_evaluation_pairs": 4,
+          "median_lateral_offset_delta_m": -0.04154899493717562,
+          "push_window_survivor_delta": 1
+        },
+        "25": {
+          "complete_evaluation_pairs": 7,
+          "median_lateral_offset_delta_m": 0.02994575600525695,
+          "push_window_survivor_delta": 0
+        }
+      }
+    },
+    "v24_minus_v18": {
+      "push": {
+        "21": {
+          "complete_evaluation_pairs": 8,
+          "median_lateral_offset_delta_m": -0.016385534202556687,
+          "push_window_survivor_delta": 0
+        },
+        "22": {
+          "complete_evaluation_pairs": 8,
+          "median_lateral_offset_delta_m": 0.02105817103700955,
+          "push_window_survivor_delta": 0
+        },
+        "23": {
+          "complete_evaluation_pairs": 8,
+          "median_lateral_offset_delta_m": 0.010012163102893747,
+          "push_window_survivor_delta": 0
+        },
+        "24": {
+          "complete_evaluation_pairs": 8,
+          "median_lateral_offset_delta_m": -0.02087303723857875,
+          "push_window_survivor_delta": 0
+        },
+        "25": {
+          "complete_evaluation_pairs": 8,
+          "median_lateral_offset_delta_m": 0.013987364409380115,
+          "push_window_survivor_delta": 0
+        }
+      },
+      "push_strong": {
+        "21": {
+          "complete_evaluation_pairs": 1,
+          "median_lateral_offset_delta_m": -0.009066453275996977,
+          "push_window_survivor_delta": 1
+        },
+        "22": {
+          "complete_evaluation_pairs": 2,
+          "median_lateral_offset_delta_m": 0.08981721759480188,
+          "push_window_survivor_delta": -1
+        },
+        "23": {
+          "complete_evaluation_pairs": 0,
+          "median_lateral_offset_delta_m": null,
+          "push_window_survivor_delta": -1
+        },
+        "24": {
+          "complete_evaluation_pairs": 4,
+          "median_lateral_offset_delta_m": -0.06149726929072308,
+          "push_window_survivor_delta": 1
+        },
+        "25": {
+          "complete_evaluation_pairs": 6,
+          "median_lateral_offset_delta_m": 0.08352034980709538,
+          "push_window_survivor_delta": -1
+        }
+      }
+    },
+    "v24_minus_v23": {
+      "push": {
+        "21": {
+          "complete_evaluation_pairs": 8,
+          "median_lateral_offset_delta_m": -0.028612065835114206,
+          "push_window_survivor_delta": 0
+        },
+        "22": {
+          "complete_evaluation_pairs": 8,
+          "median_lateral_offset_delta_m": -0.07573266406485002,
+          "push_window_survivor_delta": 0
+        },
+        "23": {
+          "complete_evaluation_pairs": 8,
+          "median_lateral_offset_delta_m": -0.0015413365576156246,
+          "push_window_survivor_delta": 0
+        },
+        "24": {
+          "complete_evaluation_pairs": 8,
+          "median_lateral_offset_delta_m": 0.021567836168366494,
+          "push_window_survivor_delta": 0
+        },
+        "25": {
+          "complete_evaluation_pairs": 8,
+          "median_lateral_offset_delta_m": 0.014774710029295937,
+          "push_window_survivor_delta": 0
+        }
+      },
+      "push_strong": {
+        "21": {
+          "complete_evaluation_pairs": 0,
+          "median_lateral_offset_delta_m": null,
+          "push_window_survivor_delta": 2
+        },
+        "22": {
+          "complete_evaluation_pairs": 1,
+          "median_lateral_offset_delta_m": 0.1418148255344981,
+          "push_window_survivor_delta": 1
+        },
+        "23": {
+          "complete_evaluation_pairs": 0,
+          "median_lateral_offset_delta_m": null,
+          "push_window_survivor_delta": 0
+        },
+        "24": {
+          "complete_evaluation_pairs": 5,
+          "median_lateral_offset_delta_m": 0.06313433783732225,
+          "push_window_survivor_delta": 0
+        },
+        "25": {
+          "complete_evaluation_pairs": 6,
+          "median_lateral_offset_delta_m": 0.05489671278300645,
+          "push_window_survivor_delta": -1
+        }
+      }
+    }
+  }
+}
