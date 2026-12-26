@@ -30,6 +30,10 @@ experiment configs through one CLI, with a Flask GUI for experiment management.
   compares v18, v23, and v24 across five training seeds each. V24 led across
   the obstacle ladder. At 450 N, only 53 of 120 push episodes survived the
   recovery window even though all regained forward speed.
+- [Phase 4 promotion gates](experiments/phase4_promotion/README.md) require
+  obstacle gains and per-seed 450 N survival. V24 passed the obstacle gate
+  on the archived panel. No family cleared the push gate, so v23 remains
+  the incumbent.
 - **Per-episode terrain sampling** via `terrain.mix` (added 2026-08-11); the
   drawn terrain is reported in `info["terrain_preset"]`.
 - **Terrain rebuilt 2026-11-14** after an audit found three defects (see the

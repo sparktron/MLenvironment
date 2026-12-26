@@ -7209,3 +7209,22 @@ scorer gained optional arguments; rescoring v24 reproduces its committed
 with 24 workers on seed 21 (4,096 push transitions, teacher KL 2.27), and two
 off-block episodes per condition for all three policies with matching course
 layouts. No registered v25 run has started.
+
+## Phase 4 checkpoint promotion gates
+
+The [version 1 gates](experiments/phase4_promotion/README.md) use v23 as
+the incumbent. Obstacle promotion requires greater mean distance in at
+least four matched training seeds and retention of the incumbent's pooled
+ladder passes. The 450 N gate requires at least four of eight recovery-window
+survivors in every training seed and no loss of survivors against the
+incumbent in any seed.
+
+On the archived Phase 3 panel, v24 cleared the obstacle gate with five of
+five distance wins and 76 of 200 passes against v23's 62. It missed the
+450 N floor in seeds 21–23 and lost one survivor against v23 in seed 25.
+V18 passed neither gate. V23 also missed the push floor in seeds 21–23.
+No checkpoint family qualified for promotion, so v23 remains the incumbent.
+The [gate report](experiments/phase4_promotion/gate_report.json) preserves
+all per-seed decisions and source report hashes. This application used
+previously observed episodes. A future promotion should use a fresh reserved
+evaluation seed panel with the frozen thresholds.
