@@ -19,6 +19,7 @@ from pathlib import Path
 
 import numpy as np
 
+import walker_v24_evaluation as v24_protocol
 from walker_v19_score import paired_difference
 from walker_v21_score import difference, summarize_course
 from walker_v22_score import per_seed_scores
@@ -27,12 +28,9 @@ from walker_v24_evaluation import (
     BLOCKS,
     CONDITIONS,
     COURSE,
-    EPISODES,
     POLICIES,
     PUSHES,
     SEEDS,
-    episode_base,
-    output_name,
 )
 
 CANDIDATE = "v24"
@@ -61,22 +59,27 @@ def load_records(directory, registered=None):
     """Return {block: {seed: {policy: {condition: rows}}}} and the commit."""
     manifest = json.loads((directory / "checkpoints.json").read_text())
     check_manifest(manifest, registered_hashes() if registered is None else registered)
+    return read_blocks(directory, manifest, v24_protocol)
+
+
+def read_blocks(directory, manifest, protocol):
+    """Load and check every record of `protocol`, an evaluator module."""
     blocks, commits = {}, set()
-    for block in BLOCKS:
+    for block in protocol.BLOCKS:
         blocks[block] = {}
         for seed in SEEDS:
             blocks[block][seed] = {}
             layouts = None
-            first = episode_base(seed, block)
-            expected_seeds = list(range(first, first + EPISODES))
-            for policy in POLICIES:
-                name = output_name(seed, policy, block)
+            first = protocol.episode_base(seed, block)
+            expected_seeds = list(range(first, first + protocol.EPISODES))
+            for policy in protocol.POLICIES:
+                name = protocol.output_name(seed, policy, block)
                 with gzip.open(directory / name, "rt") as stream:
                     entry = json.load(stream)
                 if (
                     entry["seed"] != seed
                     or entry["policy"] != policy
-                    or entry["episodes_per_condition"] != EPISODES
+                    or entry["episodes_per_condition"] != protocol.EPISODES
                     or entry["episode_seed_base"] != first
                     or entry["provenance"] != manifest[str(seed)][policy]
                     or set(entry["conditions"]) != set(CONDITIONS)
@@ -102,10 +105,10 @@ def merge(blocks):
     return {
         seed: {
             policy: {
-                cond: [r for block in BLOCKS for r in blocks[block][seed][policy][cond]]
+                cond: [r for block in blocks.values() for r in block[seed][policy][cond]]
                 for cond in CONDITIONS
             }
-            for policy in POLICIES
+            for policy in next(iter(blocks.values()))[seed]
         }
         for seed in SEEDS
     }
@@ -147,12 +150,12 @@ def gate_verdict(wins, losses, pooled, by_block):
     return "inconclusive"
 
 
-def course_gate(blocks, records):
-    seeds = {s: box_difference(records, CANDIDATE, REFERENCE, [s]) for s in SEEDS}
+def course_gate(blocks, records, candidate=CANDIDATE):
+    seeds = {s: box_difference(records, candidate, REFERENCE, [s]) for s in SEEDS}
     wins = [seed for seed, d in seeds.items() if d["ci95"][0] > 0]
     losses = [seed for seed, d in seeds.items() if d["ci95"][1] < 0]
-    pooled = box_difference(records, CANDIDATE, REFERENCE)
-    by_block = {b: box_difference(blocks[b], CANDIDATE, REFERENCE) for b in BLOCKS}
+    pooled = box_difference(records, candidate, REFERENCE)
+    by_block = {b: box_difference(blocks[b], candidate, REFERENCE) for b in blocks}
     return {
         "verdict": gate_verdict(
             wins, losses, pooled["boxes"], [d["boxes"] for d in by_block.values()]
@@ -165,11 +168,11 @@ def course_gate(blocks, records):
     }
 
 
-def retention_checks(records, per_seed):
+def retention_checks(records, per_seed, candidate=CANDIDATE):
     flat_passes = []
     for seed, scores in per_seed.items():
-        flat, ref = scores[CANDIDATE]["flat"], scores[REFERENCE]["flat"]
-        episodes = len(records[seed][CANDIDATE]["flat"])
+        flat, ref = scores[candidate]["flat"], scores[REFERENCE]["flat"]
+        episodes = len(records[seed][candidate]["flat"])
         if (
             100 * (flat["falls"] - ref["falls"]) / episodes <= 10
             and flat["displacement"] >= 0.9 * ref["displacement"]
@@ -177,11 +180,11 @@ def retention_checks(records, per_seed):
             flat_passes.append(seed)
     checks = {"flat": {"passes": len(flat_passes) >= 4, "passing_seeds": flat_passes}}
     for condition in RETENTION:
-        pooled = difference(records, condition, CANDIDATE, REFERENCE)
+        pooled = difference(records, condition, candidate, REFERENCE)
         regressed = [
             seed
             for seed, scores in per_seed.items()
-            if scores[CANDIDATE][condition]["ci95"][0]
+            if scores[candidate][condition]["ci95"][0]
             > scores[REFERENCE][condition]["ci95"][1]
         ]
         checks[condition] = {

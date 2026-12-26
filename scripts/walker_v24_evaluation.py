@@ -57,8 +57,9 @@ def output_name(seed, policy, block):
     return f"seed_{seed}_{policy}_{block // 1_000_000}M.json.gz"
 
 
-def evaluate(policy, seed, episodes, first, path=None):
-    cfg = to_container(load_config(SOURCES[policy][0], str(DEFAULT_CONFIG_DIR)))
+def evaluate(policy, seed, episodes, first, path=None, config=None):
+    config = SOURCES[policy][0] if config is None else config
+    cfg = to_container(load_config(config, str(DEFAULT_CONFIG_DIR)))
     cfg["seed"] = cfg["environment"]["seed"] = seed
     cfg.setdefault("evaluation", {})["workers"] = 1
     path = checkpoint(policy, seed) if path is None else path
