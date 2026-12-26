@@ -68,3 +68,9 @@ hits and the scripted attacker won with four hits.
 The [v18, v23, and v24 comparison](five_seed/README.md) repeats protocol 1
 for all five training seeds of each checkpoint family. It includes the
 run plan, paired comparison, and all 15 per-episode reports.
+
+## Difficulty follow-up
+
+[Protocol 2](followup/README.md) adds a 450 N push and five obstacle heights
+from 15 to 40 mm, including the original 25 mm reference. Select it with
+`--protocol 2`; the default remains protocol 1.

@@ -52,6 +52,20 @@ WALKER_TERRAINS = {
         },
     },
 }
+FOLLOWUP_TERRAINS = {
+    "flat": WALKER_TERRAINS["flat"],
+    "obstacles_15mm": {**WALKER_TERRAINS["obstacles"], "obstacle_height": 0.015},
+    "obstacles_20mm": {**WALKER_TERRAINS["obstacles"], "obstacle_height": 0.020},
+    "obstacles": WALKER_TERRAINS["obstacles"],
+    "obstacles_30mm": {**WALKER_TERRAINS["obstacles"], "obstacle_height": 0.030},
+    "obstacles_40mm": {**WALKER_TERRAINS["obstacles"], "obstacle_height": 0.040},
+    "push": WALKER_TERRAINS["push"],
+    "push_strong": {
+        **WALKER_TERRAINS["push"],
+        "push_recovery": {**WALKER_TERRAINS["push"]["push_recovery"], "force": 450.0},
+    },
+}
+WALKER_PROTOCOLS = {PROTOCOL_VERSION: WALKER_TERRAINS, 2: FOLLOWUP_TERRAINS}
 PRE_PUSH_STEPS = 20
 RECOVERY_WINDOW = 60
 RECOVERY_AVERAGE = 10
@@ -273,10 +287,13 @@ def _checkpoint_hashes(path: Path) -> dict[str, str | None]:
     }
 
 
-def run_benchmark(cfg: dict[str, Any], checkpoint: Path) -> dict[str, Any]:
+def run_benchmark(
+    cfg: dict[str, Any], checkpoint: Path, *, protocol: int = PROTOCOL_VERSION
+) -> dict[str, Any]:
     """Run one policy alongside the fixed negative and positive controls."""
     if cfg["environment"]["type"] != "walker_bullet":
         raise ValueError("The Phase 3 checkpoint must use walker_bullet")
+    terrains = WALKER_PROTOCOLS[protocol]
     cfg = deepcopy(cfg)
     cfg.setdefault("evaluation", {})["workers"] = 1
     termination = cfg["environment"].get("termination") or {}
@@ -292,7 +309,7 @@ def run_benchmark(cfg: dict[str, Any], checkpoint: Path) -> dict[str, Any]:
 
     results = {}
     flat_positions: dict[int, list[float]] = {}
-    for scenario, terrain in WALKER_TERRAINS.items():
+    for scenario, terrain in terrains.items():
         cfg["environment"]["terrain"] = deepcopy(terrain)
         policies = {"checkpoint": predict}
         if scenario == "flat":
@@ -300,7 +317,7 @@ def run_benchmark(cfg: dict[str, Any], checkpoint: Path) -> dict[str, Any]:
                 zero_action=_zero_action, synchronous_pulse=_synchronous_pulse
             )
         force_steps = 0
-        if scenario == "push":
+        if terrain["preset"] == "push_recovery":
             ticks = max(1, round(terrain["push_recovery"]["duration_s"] / sim.timestep))
             force_steps = (ticks + max(1, sim.frame_skip) - 1) // max(1, sim.frame_skip)
         env = diagnostics._evaluation_env(cfg, path, 1)
@@ -311,7 +328,7 @@ def run_benchmark(cfg: dict[str, Any], checkpoint: Path) -> dict[str, Any]:
                 for seed in SEEDS:
                     lateral = (
                         []
-                        if name == "checkpoint" and scenario in ("flat", "push")
+                        if name == "checkpoint" and (scenario == "flat" or force_steps)
                         else None
                     )
                     row = _walker_episode(env, policy, seed, force_steps, lateral)
@@ -337,7 +354,7 @@ def run_benchmark(cfg: dict[str, Any], checkpoint: Path) -> dict[str, Any]:
     if hashes != _checkpoint_hashes(path):
         raise RuntimeError("Checkpoint or normalizer changed during evaluation")
     return {
-        "protocol_version": PROTOCOL_VERSION,
+        "protocol_version": protocol,
         "experiment_name": cfg["experiment_name"],
         "checkpoint": str(path),
         "provenance": hashes,
@@ -351,7 +368,7 @@ def run_benchmark(cfg: dict[str, Any], checkpoint: Path) -> dict[str, Any]:
             "rolling_average_steps": RECOVERY_AVERAGE,
             "fraction_of_pre_push_speed": RECOVERY_FRACTION,
         },
-        "walker_terrains": WALKER_TERRAINS,
+        "walker_terrains": terrains,
         "walker": results,
         "arena_controls": _arena_controls(),
     }
@@ -360,11 +377,14 @@ def run_benchmark(cfg: dict[str, Any], checkpoint: Path) -> dict[str, Any]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config-name", default=BASELINE_CONFIG)
+    parser.add_argument(
+        "--protocol", type=int, choices=WALKER_PROTOCOLS, default=PROTOCOL_VERSION
+    )
     parser.add_argument("--checkpoint", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
     cfg = to_container(load_config(args.config_name, str(DEFAULT_CONFIG_DIR)))
-    result = run_benchmark(cfg, args.checkpoint)
+    result = run_benchmark(cfg, args.checkpoint, protocol=args.protocol)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
     print(f"Wrote {args.output}")
