@@ -115,3 +115,72 @@ def test_arena_controls_exercise_a_real_timeout_and_knockout() -> None:
     assert result["engage"]["winner"] == "agent_0"
     assert result["engage"]["attack_hits"] > 0
     assert result["engage"]["damage_dealt"] > 0
+
+
+def test_followup_changes_only_obstacle_height_and_push_force() -> None:
+    original, followup = (benchmark.WALKER_PROTOCOLS[i] for i in (1, 2))
+    assert {name: followup[name] for name in ("flat", "push", "obstacles")} == {
+        name: original[name] for name in ("flat", "push", "obstacles")
+    }
+    obstacle_specs = [
+        spec for spec in followup.values() if spec["preset"] == "obstacles"
+    ]
+    assert [spec["obstacle_height"] for spec in obstacle_specs] == [
+        0.015,
+        0.020,
+        0.025,
+        0.030,
+        0.040,
+    ]
+    for spec in obstacle_specs:
+        assert {**spec, "obstacle_height": 0.025} == original["obstacles"]
+    push = followup["push_strong"]["push_recovery"]
+    assert push["force"] == 450
+    assert {**push, "force": 180.0} == original["push"]["push_recovery"]
+
+
+def test_followup_scores_both_pushes_against_same_seed_flat(
+    tmp_path, monkeypatch
+) -> None:
+    checkpoint = tmp_path / "model.zip"
+    checkpoint.write_bytes(b"checkpoint")
+    globals_ = benchmark.run_benchmark.__globals__
+    monkeypatch.setitem(globals_, "SEEDS", (31001,))
+    monkeypatch.setitem(globals_, "_arena_controls", dict)
+    monkeypatch.setattr(
+        benchmark.diagnostics,
+        "_model_class",
+        lambda cfg: SimpleNamespace(load=lambda *args, **kwargs: object()),
+    )
+    monkeypatch.setattr(
+        benchmark.diagnostics,
+        "_evaluation_env",
+        lambda cfg, *args: SimpleNamespace(
+            terrain=deepcopy(cfg["environment"]["terrain"]), close=lambda: None
+        ),
+    )
+
+    def episode(env, policy, seed, force_steps, lateral):
+        row = {
+            "fell": False,
+            "walking_screen_passed": True,
+            "forward_displacement_m": 4,
+        }
+        if env.terrain["preset"] == "push_recovery":
+            assert force_steps == 6
+            lateral.extend(
+                [0] * 401 + [env.terrain["push_recovery"]["force"] / 1000] * 66
+            )
+            row["push"] = benchmark._recovery([1.0] * 500, 400, force_steps, fell=False)
+        elif lateral is not None:
+            lateral.extend([0] * 467)
+        return row
+
+    monkeypatch.setitem(globals_, "_walker_episode", episode)
+    cfg = {"environment": {"type": "walker_bullet"}, "experiment_name": "test"}
+    result = benchmark.run_benchmark(cfg, checkpoint, protocol=2)
+    assert result["protocol_version"] == 2
+    for name, offset in (("push", 0.18), ("push_strong", 0.45)):
+        push = result["walker"][name]["checkpoint"]["summary"]["push"]
+        assert push["exposed"] == push["complete_lateral_pairs"] == 1
+        assert push["median_peak_lateral_offset_m"] == offset
