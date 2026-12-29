@@ -1,0 +1,40 @@
+2026-12-29T18:35:37Z
+d7a1cd86d737c6fec4511a8ea9e3b56938ead236
+Python 3.11.16
+{'stable-baselines3': '2.8.0', 'pybullet': '3.2.7', 'torch': '2.15.0', 'numpy': '2.2.6', 'gymnasium': '1.2.3'}
+CPU(s):                                  20
+Model name:                              Intel(R) Core(TM) i9-10900K CPU @ 3.70GHz
+6a6f184c6dfcec1527f71c5e9765dc227a9fd697ff00cb8ed0f92fb0d5ba91ba  src/rl_framework/configs/experiments/walker_reward_v25_obstacle_half.yaml
+a7a908853739805b8701900184ebf4939eba03b3cfbac46aaf3057f2b29d2136  scripts/walker_train_v25.py
+c0ca4f78ac7db56d5033ecf6b9f49deb07bbcd933d80fedeac08fd1894e02b98  scripts/walker_train_v24.py
+e10b4506f04bc5523ec1fdb7e177f3d06d6261ce3ec6939278a629ff30fd113d  scripts/walker_train_v23.py
+8f50bdcee423abdd612d9a958df2bfaff1e75df89c06ec9fcfda45fb154577ef  scripts/walker_train_obstacle_teacher.py
+c3b749f80c25045643d2d98def6fd1b96ebbd52543acd9eaad318a59fb742fac  docs/experiments/v23_weak_teacher/checkpoints.json
+Resume (v23) and teacher (v18) hashes: docs/experiments/v23_weak_teacher/checkpoints.json, checked by the launcher
+Clean detached worktree of the commit above, outputs/ linked to the main checkout, PYTHONPATH=src:scripts
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONUNBUFFERED=1 nice -n 10
+python scripts/walker_train_v25.py --seed 21
+python scripts/walker_train_v25.py --seed 22
+python scripts/walker_train_v25.py --seed 23
+python scripts/walker_train_v25.py --seed 24
+python scripts/walker_train_v25.py --seed 25
+
+The launch above was stopped by the memory-pressure watchdog at
+2026-12-29T18:36:00Z, early in seed 21, before any checkpoint was saved. Its
+output was set aside. Seed 21 restarted from v23, same commit, worktree and
+commands:
+2026-12-29T18:37:02Z
+d7a1cd86d737c6fec4511a8ea9e3b56938ead236
+
+Seed start and finish times (UTC):
+2026-12-29T18:37:02Z start 21
+2026-12-29T19:06:35Z done 21
+2026-12-29T19:06:35Z start 22
+2026-12-29T19:25:07Z done 22
+2026-12-29T19:25:07Z start 23
+2026-12-29T19:43:49Z done 23
+2026-12-29T19:43:49Z start 24
+2026-12-29T20:02:34Z done 24
+2026-12-29T20:02:34Z start 25
+2026-12-29T20:23:41Z done 25
+2026-12-29T20:23:41Z exit 0

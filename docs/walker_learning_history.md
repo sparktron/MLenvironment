@@ -7210,6 +7210,34 @@ with 24 workers on seed 21 (4,096 push transitions, teacher KL 2.27), and two
 off-block episodes per condition for all three policies with matching course
 layouts. No registered v25 run has started.
 
+### 2026-12-29 — v25: training complete (addendum)
+
+All five seeds trained at d7a1cd8 (the frozen tools). Each ran from 35,008,512
+to 40,009,728 steps in one run with 813 teacher updates. Weights and
+normalizers are finite, and the v23 and v24 checkpoints match v24's manifest.
+Nothing has been evaluated.
+
+| Seed | Teacher KL, last | Teacher KL, mean of last 20 | v24, mean of last 20 | v23, mean of last 20 | Push transitions | Push pulses |
+|---|---|---|---|---|---|---|
+| 21 | 2.67 | 2.86 | 2.48 | 2.40 | 1,667,072 | 12,466 |
+| 22 | 3.35 | 2.90 | 3.26 | 2.81 | 1,667,072 | 12,476 |
+| 23 | 2.64 | 2.76 | 2.96 | 2.41 | 1,667,072 | 12,479 |
+| 24 | 3.31 | 3.48 | 3.40 | 2.63 | 1,667,072 | 12,482 |
+| 25 | 2.89 | 2.87 | 2.82 | 2.25 | 1,667,072 | 12,491 |
+
+As with v24, every seed sits further from v18 than v23 did over the last 20
+updates. Against v24 the direction is mixed: three seeds higher, two lower.
+This does not say whether behaviour improved or regressed.
+
+**Interruption.** The memory-pressure watchdog stopped the first launch of seed
+21 about 20 seconds in, before any checkpoint was saved, and seed 21 restarted
+from v23. All seeds ran from a clean detached worktree of d7a1cd8. Details are
+in `docs/experiments/v25_obstacle_half/training_launch.txt`.
+
+The evaluation manifest is `checkpoints.json` in the same directory (sha256
+4707802e…). Final models are backed up with SHA256SUMS under
+`~/checkpoint_backups/MLenvironment/walker_reward_v25_obstacle_half/`.
+
 ## Phase 4 checkpoint promotion gates
 
 The [version 1 gates](experiments/phase4_promotion/README.md) use v23 as
