@@ -231,11 +231,15 @@ v23 under pushes, on uneven ground and in forced lift; those are reported
 comparisons, not replicated findings. Evidence is in
 `docs/experiments/v24_weak_teacher_continuation/`.
 
-**Next: evaluate v25.** Pre-registered 2026-12-25, trained 2026-12-29 at
-`d7a1cd8` (five seeds, final models backed up), not evaluated. v24's design with 4 of the 8 uneven workers moved to the 3 cm course (8 push / 4 uneven /
-12 obstacle), again from v23 with v18 as teacher. The primary is boxes cleared
-against v23, with v24 as the matched comparison for the mix. Rules are in the
-ledger.
+**v25 result (2026-12-29): adopted as the walker training base, replacing v23.**
+v24's design with 4 of the 8 uneven workers moved to the 3 cm course (8 push /
+4 uneven / 12 obstacle), from v23. It clears +0.35 [+0.24, +0.46] more boxes
+than v23, 3/5 seeds win, none loses, and every retention check passes. The new
+mix is **not** credited: v25 − v24 is +0.04 [−0.07, +0.15]. v24 meets the same
+numeric gate on these episodes and falls slightly less than v25 under pushes
+(reported, not scored). v25 has not been run on the Phase 4 gates, where v23
+remains the incumbent. No next experiment is registered. Evidence is in
+`docs/experiments/v25_obstacle_half/`.
 
 Research decisions the 2026-11-14 review raised and left to the owner: whether
 lateral push recovery is in scope (the robot has no hip roll; v14 assumes yes

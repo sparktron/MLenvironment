@@ -7238,6 +7238,76 @@ The evaluation manifest is `checkpoints.json` in the same directory (sha256
 4707802e…). Final models are backed up with SHA256SUMS under
 `~/checkpoint_backups/MLenvironment/walker_reward_v25_obstacle_half/`.
 
+### 2026-12-29 — v25: result (addendum)
+
+**Course gate holds and every retention check passes: v25 is adopted and
+replaces v23 as the training base. The mix is not credited.** All 30 outputs
+ran at d7a1cd8 from the clean worktree and passed the scorer's provenance,
+episode-seed and layout checks. 800 episodes per policy, seed and condition.
+A separate count of cleared boxes from the raw episodes matches the scorer's
+mean for each policy.
+
+**Primary, boxes cleared on the 3 cm course (v25 − v23).**
+
+| Seed | v23 | v24 | v25 | v25 − v23 [95%] | Win |
+|---|---|---|---|---|---|
+| 21 | 2.91 | 3.24 | 2.99 | +0.09 [−0.18, +0.35] | no |
+| 22 | 5.80 | 5.96 | 6.67 | +0.88 [+0.54, +1.21] | yes |
+| 23 | 3.26 | 3.99 | 3.60 | +0.34 [+0.05, +0.62] | yes |
+| 24 | 1.10 | 0.98 | 1.18 | +0.09 [−0.07, +0.23] | no |
+| 25 | 1.45 | 1.90 | 1.83 | +0.38 [+0.21, +0.54] | yes |
+| Pooled | 2.90 | 3.21 | 3.25 | +0.35 [+0.24, +0.46] | |
+
+Three seeds win and none loses. By block: +0.37 [+0.22, +0.52] and +0.34
+[+0.18, +0.49]. The margin is thin: exactly the required three wins, seed 23's
+lower bound is +0.05, and the pooled gain is just over the +0.3 floor.
+
+**Mix credit, v25 − v24: no.** Pooled +0.04 [−0.07, +0.15], with 2/5 seeds
+positive (22 and 24). Seeds differ in both directions: +0.71 [+0.35, +1.05] in
+seed 22, −0.39 [−0.66, −0.08] in seed 23. As registered, the gain is put down
+to training steps or run variation, not to the extra obstacle workers.
+
+**v24 would also have met this gate on these episodes.** v24 − v23 is +0.31
+[+0.20, +0.42], and +0.26 and +0.36 by block, with seeds 21, 23 and 25
+entirely above 0 and none entirely below. This is a post hoc look and cannot
+lead to v24 being adopted, but it matters for reading the result. On v24's own
+evaluation, with half the episodes, the gap was +0.26 with one win. v25
+passing where v24 failed is therefore not evidence that v25 is better.
+
+**Fall differences** (points, both blocks):
+
+| Condition | v25 − v23 (scored) | v25 − v24 | v24 − v23 |
+|---|---|---|---|
+| flat | +0.4 [−0.0, +0.8] | +0.3 [−0.1, +0.7] | +0.1 [−0.3, +0.4] |
+| uneven | −0.5 [−1.2, +0.3] | −0.4 [−1.2, +0.4] | −0.1 [−0.8, +0.7] |
+| push_180 | +0.2 [−0.7, +1.1] | +1.4 [+0.5, +2.3] | −1.2 [−2.0, −0.4] |
+| push_strong | −2.2 [−4.0, −0.5] | +1.7 [+0.2, +3.5] | −3.9 [−5.6, −2.2] |
+| push_timing | −0.6 [−1.6, +0.4] | +1.2 [+0.4, +2.2] | −1.8 [−2.8, −0.9] |
+| forced lift | −0.7 [−1.5, +0.1] | +0.5 [−0.2, +1.2] | −1.2 [−2.0, −0.4] |
+| course falls | −3.5 [−4.6, −2.2] | −1.4 [−2.6, −0.1] | −2.1 [−3.3, −0.9] |
+
+Flat passes in 5/5 seeds and no seed clearly regressed against v23. Halving the
+uneven workers did not measurably hurt uneven ground. v25 falls slightly more
+than v24 under all three pushes, but the difference is clear only in the 16M
+block. v24's push and lift gains over v23 appear again on fresh episodes; its
+uneven gain does not. Only the v25 − v23 column was scored.
+
+**Per box.** First-box clearance is about the same, 80–81%, for all three
+policies. Mean course displacement is 4.92 m (v23), 5.28 m (v24) and 5.34 m
+(v25), and 396, 479 and 535 of 4,000 episodes reach the time limit. v25 still
+falls in 87% of course episodes, and seed 24 clears about one box.
+
+**Priors.** Gate holds (~35%): happened. Mix credited (~30%): no. Push
+retention (~80%), uneven (~70%), other retention (~80%): all passed. Adopted
+(~25%): yes.
+
+**What follows, as registered.** v25 becomes the base for training. Extra
+obstacle workers have now shown no measurable benefit twice (v21 to v22, and
+v24 to v25), so the next change should be something else. This adoption is
+separate from the Phase 4 promotion gates below: v25 has not been run on them,
+and v23 remains their incumbent. Evidence is in
+`docs/experiments/v25_obstacle_half/` (`scores.json`).
+
 ## Phase 4 checkpoint promotion gates
 
 The [version 1 gates](experiments/phase4_promotion/README.md) use v23 as
