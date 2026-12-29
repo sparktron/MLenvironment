@@ -1,0 +1,3283 @@
+{
+  "primary": {
+    "verdict": "holds",
+    "seed_wins": [
+      22,
+      23,
+      25
+    ],
+    "seed_losses": [],
+    "pooled": {
+      "boxes": 0.35225,
+      "ci95": [
+        0.243,
+        0.46325000000000005
+      ]
+    },
+    "per_block": {
+      "15000000": {
+        "boxes": 0.3675,
+        "ci95": [
+          0.21747499999999997,
+          0.5155
+        ]
+      },
+      "16000000": {
+        "boxes": 0.337,
+        "ci95": [
+          0.18097499999999997,
+          0.48701249999999985
+        ]
+      }
+    },
+    "per_seed": {
+      "21": {
+        "boxes": 0.08625,
+        "ci95": [
+          -0.17753125,
+          0.3475
+        ]
+      },
+      "22": {
+        "boxes": 0.875,
+        "ci95": [
+          0.54375,
+          1.21
+        ]
+      },
+      "23": {
+        "boxes": 0.33625,
+        "ci95": [
+          0.046187500000000006,
+          0.62125
+        ]
+      },
+      "24": {
+        "boxes": 0.08625,
+        "ci95": [
+          -0.065,
+          0.22875
+        ]
+      },
+      "25": {
+        "boxes": 0.3775,
+        "ci95": [
+          0.21246874999999998,
+          0.5437812499999998
+        ]
+      }
+    }
+  },
+  "mix_credit": {
+    "credited": false,
+    "positive_seeds": [
+      22,
+      24
+    ],
+    "pooled": {
+      "boxes": 0.0405,
+      "ci95": [
+        -0.0725,
+        0.15076249999999994
+      ]
+    },
+    "per_seed": {
+      "21": {
+        "boxes": -0.2475,
+        "ci95": [
+          -0.5212812499999999,
+          0.025031249999999828
+        ]
+      },
+      "22": {
+        "boxes": 0.71,
+        "ci95": [
+          0.34996875000000005,
+          1.05
+        ]
+      },
+      "23": {
+        "boxes": -0.39375,
+        "ci95": [
+          -0.6638124999999999,
+          -0.08371875000000017
+        ]
+      },
+      "24": {
+        "boxes": 0.20125,
+        "ci95": [
+          0.04875,
+          0.3475
+        ]
+      },
+      "25": {
+        "boxes": -0.0675,
+        "ci95": [
+          -0.24128125,
+          0.105
+        ]
+      }
+    }
+  },
+  "retention": {
+    "flat": {
+      "passes": true,
+      "passing_seeds": [
+        21,
+        22,
+        23,
+        24,
+        25
+      ]
+    },
+    "push_180": {
+      "passes": true,
+      "difference": {
+        "points": 0.17500000000000002,
+        "ci95": [
+          -0.7250000000000001,
+          1.075
+        ]
+      },
+      "clearly_regressed": []
+    },
+    "push_strong": {
+      "passes": true,
+      "difference": {
+        "points": -2.1999999999999997,
+        "ci95": [
+          -3.975625,
+          -0.4743750000000034
+        ]
+      },
+      "clearly_regressed": []
+    },
+    "push_timing": {
+      "passes": true,
+      "difference": {
+        "points": -0.625,
+        "ci95": [
+          -1.625,
+          0.375
+        ]
+      },
+      "clearly_regressed": []
+    },
+    "uneven": {
+      "passes": true,
+      "difference": {
+        "points": -0.475,
+        "ci95": [
+          -1.2,
+          0.3
+        ]
+      },
+      "clearly_regressed": []
+    },
+    "forced_lift": {
+      "passes": true,
+      "difference": {
+        "points": -0.675,
+        "ci95": [
+          -1.4749999999999999,
+          0.125
+        ]
+      },
+      "clearly_regressed": []
+    },
+    "obstacles_3cm": {
+      "passes": true,
+      "difference": {
+        "points": -3.4750000000000005,
+        "ci95": [
+          -4.625,
+          -2.199375000000003
+        ]
+      },
+      "clearly_regressed": []
+    }
+  },
+  "adopt_v25": true,
+  "code_commit": "d7a1cd86d737c6fec4511a8ea9e3b56938ead236",
+  "reported": {
+    "v25_minus_v23": {
+      "both_blocks": {
+        "falls": {
+          "flat": {
+            "points": 0.35000000000000003,
+            "ci95": [
+              -0.025,
+              0.75
+            ]
+          },
+          "uneven": {
+            "points": -0.475,
+            "ci95": [
+              -1.2,
+              0.3
+            ]
+          },
+          "push_180": {
+            "points": 0.17500000000000002,
+            "ci95": [
+              -0.7250000000000001,
+              1.075
+            ]
+          },
+          "push_strong": {
+            "points": -2.1999999999999997,
+            "ci95": [
+              -3.975625,
+              -0.4743750000000034
+            ]
+          },
+          "push_timing": {
+            "points": -0.625,
+            "ci95": [
+              -1.625,
+              0.375
+            ]
+          },
+          "obstacles_3cm": {
+            "points": -3.4750000000000005,
+            "ci95": [
+              -4.625,
+              -2.199375000000003
+            ]
+          },
+          "forced_lift": {
+            "points": -0.675,
+            "ci95": [
+              -1.4749999999999999,
+              0.125
+            ]
+          }
+        },
+        "boxes_cleared": {
+          "boxes": 0.35225,
+          "ci95": [
+            0.243,
+            0.46325000000000005
+          ]
+        }
+      },
+      "per_block": {
+        "15000000": {
+          "falls": {
+            "flat": {
+              "points": 0.4,
+              "ci95": [
+                -0.2,
+                0.95
+              ]
+            },
+            "uneven": {
+              "points": -0.8500000000000001,
+              "ci95": [
+                -1.9,
+                0.15
+              ]
+            },
+            "push_180": {
+              "points": 0.3,
+              "ci95": [
+                -0.8500000000000001,
+                1.501249999999993
+              ]
+            },
+            "push_strong": {
+              "points": -2.9499999999999997,
+              "ci95": [
+                -5.45,
+                -0.6
+              ]
+            },
+            "push_timing": {
+              "points": -1.7000000000000002,
+              "ci95": [
+                -3.05,
+                -0.3
+              ]
+            },
+            "obstacles_3cm": {
+              "points": -3.65,
+              "ci95": [
+                -5.4,
+                -1.9487500000000069
+              ]
+            },
+            "forced_lift": {
+              "points": -0.5499999999999999,
+              "ci95": [
+                -1.7500000000000002,
+                0.5499999999999999
+              ]
+            }
+          },
+          "boxes_cleared": {
+            "boxes": 0.3675,
+            "ci95": [
+              0.21747499999999997,
+              0.5155
+            ]
+          }
+        },
+        "16000000": {
+          "falls": {
+            "flat": {
+              "points": 0.3,
+              "ci95": [
+                -0.2,
+                0.8
+              ]
+            },
+            "uneven": {
+              "points": -0.1,
+              "ci95": [
+                -1.2,
+                0.8999999999999999
+              ]
+            },
+            "push_180": {
+              "points": 0.05,
+              "ci95": [
+                -1.15,
+                1.35
+              ]
+            },
+            "push_strong": {
+              "points": -1.4500000000000002,
+              "ci95": [
+                -3.85,
+                1.0
+              ]
+            },
+            "push_timing": {
+              "points": 0.44999999999999996,
+              "ci95": [
+                -1.0999999999999999,
+                1.901249999999993
+              ]
+            },
+            "obstacles_3cm": {
+              "points": -3.3000000000000003,
+              "ci95": [
+                -4.95,
+                -1.55
+              ]
+            },
+            "forced_lift": {
+              "points": -0.8,
+              "ci95": [
+                -1.95,
+                0.35000000000000003
+              ]
+            }
+          },
+          "boxes_cleared": {
+            "boxes": 0.337,
+            "ci95": [
+              0.18097499999999997,
+              0.48701249999999985
+            ]
+          }
+        }
+      }
+    },
+    "v25_minus_v24": {
+      "both_blocks": {
+        "falls": {
+          "flat": {
+            "points": 0.3,
+            "ci95": [
+              -0.075,
+              0.7000000000000001
+            ]
+          },
+          "uneven": {
+            "points": -0.4,
+            "ci95": [
+              -1.1506249999999998,
+              0.35000000000000003
+            ]
+          },
+          "push_180": {
+            "points": 1.375,
+            "ci95": [
+              0.5499999999999999,
+              2.25
+            ]
+          },
+          "push_strong": {
+            "points": 1.725,
+            "ci95": [
+              0.17500000000000002,
+              3.450624999999997
+            ]
+          },
+          "push_timing": {
+            "points": 1.225,
+            "ci95": [
+              0.35000000000000003,
+              2.15
+            ]
+          },
+          "obstacles_3cm": {
+            "points": -1.4000000000000001,
+            "ci95": [
+              -2.625625,
+              -0.1
+            ]
+          },
+          "forced_lift": {
+            "points": 0.5,
+            "ci95": [
+              -0.25,
+              1.2
+            ]
+          }
+        },
+        "boxes_cleared": {
+          "boxes": 0.0405,
+          "ci95": [
+            -0.0725,
+            0.15076249999999994
+          ]
+        }
+      },
+      "per_block": {
+        "15000000": {
+          "falls": {
+            "flat": {
+              "points": 0.4,
+              "ci95": [
+                -0.15,
+                0.95
+              ]
+            },
+            "uneven": {
+              "points": -0.8,
+              "ci95": [
+                -1.7999999999999998,
+                0.15124999999999317
+              ]
+            },
+            "push_180": {
+              "points": 1.0,
+              "ci95": [
+                -0.15,
+                2.1
+              ]
+            },
+            "push_strong": {
+              "points": 0.5,
+              "ci95": [
+                -1.7012500000000002,
+                2.651249999999993
+              ]
+            },
+            "push_timing": {
+              "points": 0.3,
+              "ci95": [
+                -0.8999999999999999,
+                1.5
+              ]
+            },
+            "obstacles_3cm": {
+              "points": -1.9,
+              "ci95": [
+                -3.8,
+                -0.1
+              ]
+            },
+            "forced_lift": {
+              "points": 0.35000000000000003,
+              "ci95": [
+                -0.6,
+                1.35
+              ]
+            }
+          },
+          "boxes_cleared": {
+            "boxes": 0.105,
+            "ci95": [
+              -0.0525,
+              0.2610124999999999
+            ]
+          }
+        },
+        "16000000": {
+          "falls": {
+            "flat": {
+              "points": 0.2,
+              "ci95": [
+                -0.3,
+                0.75
+              ]
+            },
+            "uneven": {
+              "points": 0.0,
+              "ci95": [
+                -1.0999999999999999,
+                1.0999999999999999
+              ]
+            },
+            "push_180": {
+              "points": 1.7500000000000002,
+              "ci95": [
+                0.7000000000000001,
+                2.851249999999993
+              ]
+            },
+            "push_strong": {
+              "points": 2.9499999999999997,
+              "ci95": [
+                0.65,
+                5.3
+              ]
+            },
+            "push_timing": {
+              "points": 2.15,
+              "ci95": [
+                0.8,
+                3.5000000000000004
+              ]
+            },
+            "obstacles_3cm": {
+              "points": -0.8999999999999999,
+              "ci95": [
+                -2.65,
+                1.0
+              ]
+            },
+            "forced_lift": {
+              "points": 0.65,
+              "ci95": [
+                -0.4,
+                1.7500000000000002
+              ]
+            }
+          },
+          "boxes_cleared": {
+            "boxes": -0.024,
+            "ci95": [
+              -0.1850125,
+              0.12701249999999992
+            ]
+          }
+        }
+      }
+    },
+    "v24_minus_v23": {
+      "both_blocks": {
+        "falls": {
+          "flat": {
+            "points": 0.05,
+            "ci95": [
+              -0.3,
+              0.4
+            ]
+          },
+          "uneven": {
+            "points": -0.075,
+            "ci95": [
+              -0.775,
+              0.7000000000000001
+            ]
+          },
+          "push_180": {
+            "points": -1.2,
+            "ci95": [
+              -2.0,
+              -0.375
+            ]
+          },
+          "push_strong": {
+            "points": -3.925,
+            "ci95": [
+              -5.600625000000001,
+              -2.2243750000000033
+            ]
+          },
+          "push_timing": {
+            "points": -1.8499999999999999,
+            "ci95": [
+              -2.825,
+              -0.8750000000000001
+            ]
+          },
+          "obstacles_3cm": {
+            "points": -2.075,
+            "ci95": [
+              -3.3000000000000003,
+              -0.8750000000000001
+            ]
+          },
+          "forced_lift": {
+            "points": -1.175,
+            "ci95": [
+              -1.95,
+              -0.4
+            ]
+          }
+        },
+        "boxes_cleared": {
+          "boxes": 0.31175,
+          "ci95": [
+            0.20224375000000003,
+            0.42175625000000005
+          ]
+        }
+      },
+      "per_block": {
+        "15000000": {
+          "falls": {
+            "flat": {
+              "points": 0.0,
+              "ci95": [
+                -0.44999999999999996,
+                0.44999999999999996
+              ]
+            },
+            "uneven": {
+              "points": -0.05,
+              "ci95": [
+                -1.0999999999999999,
+                1.0
+              ]
+            },
+            "push_180": {
+              "points": -0.7000000000000001,
+              "ci95": [
+                -1.8499999999999999,
+                0.4012499999999932
+              ]
+            },
+            "push_strong": {
+              "points": -3.45,
+              "ci95": [
+                -5.800000000000001,
+                -1.0999999999999999
+              ]
+            },
+            "push_timing": {
+              "points": -2.0,
+              "ci95": [
+                -3.3000000000000003,
+                -0.65
+              ]
+            },
+            "obstacles_3cm": {
+              "points": -1.7500000000000002,
+              "ci95": [
+                -3.35125,
+                -0.1
+              ]
+            },
+            "forced_lift": {
+              "points": -0.8999999999999999,
+              "ci95": [
+                -2.15,
+                0.25
+              ]
+            }
+          },
+          "boxes_cleared": {
+            "boxes": 0.2625,
+            "ci95": [
+              0.1129875,
+              0.4150124999999999
+            ]
+          }
+        },
+        "16000000": {
+          "falls": {
+            "flat": {
+              "points": 0.1,
+              "ci95": [
+                -0.35000000000000003,
+                0.5499999999999999
+              ]
+            },
+            "uneven": {
+              "points": -0.1,
+              "ci95": [
+                -1.05,
+                0.8999999999999999
+              ]
+            },
+            "push_180": {
+              "points": -1.7000000000000002,
+              "ci95": [
+                -2.8000000000000003,
+                -0.5499999999999999
+              ]
+            },
+            "push_strong": {
+              "points": -4.3999999999999995,
+              "ci95": [
+                -6.75125,
+                -1.95
+              ]
+            },
+            "push_timing": {
+              "points": -1.7000000000000002,
+              "ci95": [
+                -3.05,
+                -0.4
+              ]
+            },
+            "obstacles_3cm": {
+              "points": -2.4,
+              "ci95": [
+                -4.15,
+                -0.6
+              ]
+            },
+            "forced_lift": {
+              "points": -1.4500000000000002,
+              "ci95": [
+                -2.6,
+                -0.35000000000000003
+              ]
+            }
+          },
+          "boxes_cleared": {
+            "boxes": 0.361,
+            "ci95": [
+              0.2034875,
+              0.5225
+            ]
+          }
+        }
+      }
+    },
+    "course_pooled": {
+      "v23": {
+        "mean_boxes_cleared": 2.9025,
+        "mean_displacement": 4.9153438305916834,
+        "terminal_locations": {
+          "between_boxes": 527,
+          "before_clear": 3064,
+          "time_limit": 396,
+          "before_first_box": 13
+        },
+        "boxes": [
+          {
+            "reached": 3987,
+            "cleared": 3205,
+            "fell_before_clear": 779,
+            "fell_before_clear_with_front_contact": 671,
+            "fell_between_boxes": 160
+          },
+          {
+            "reached": 3048,
+            "cleared": 2204,
+            "fell_between_boxes": 119,
+            "fell_before_clear": 843,
+            "fell_before_clear_with_front_contact": 663
+          },
+          {
+            "reached": 2086,
+            "cleared": 1594,
+            "fell_before_clear": 490,
+            "fell_before_clear_with_front_contact": 389,
+            "fell_between_boxes": 85
+          },
+          {
+            "reached": 1511,
+            "cleared": 1181,
+            "fell_before_clear": 329,
+            "fell_before_clear_with_front_contact": 253,
+            "fell_between_boxes": 40
+          },
+          {
+            "reached": 1142,
+            "fell_before_clear": 216,
+            "cleared": 926,
+            "fell_before_clear_with_front_contact": 168,
+            "fell_between_boxes": 38,
+            "cleared_without_overlap": 2
+          },
+          {
+            "reached": 888,
+            "cleared": 751,
+            "fell_before_clear": 136,
+            "fell_before_clear_with_front_contact": 109,
+            "fell_between_boxes": 27,
+            "cleared_without_overlap": 4
+          },
+          {
+            "reached": 725,
+            "cleared": 618,
+            "fell_before_clear": 106,
+            "fell_before_clear_with_front_contact": 81,
+            "fell_between_boxes": 23,
+            "cleared_without_overlap": 10
+          },
+          {
+            "reached": 595,
+            "cleared": 513,
+            "fell_before_clear": 81,
+            "fell_before_clear_with_front_contact": 55,
+            "fell_between_boxes": 20,
+            "cleared_without_overlap": 16
+          },
+          {
+            "reached": 489,
+            "fell_before_clear": 52,
+            "fell_before_clear_with_front_contact": 39,
+            "cleared": 418,
+            "fell_between_boxes": 14,
+            "cleared_without_overlap": 19
+          },
+          {
+            "reached": 354,
+            "cleared": 186,
+            "fell_before_clear": 30,
+            "fell_before_clear_with_front_contact": 25,
+            "cleared_without_overlap": 12,
+            "fell_between_boxes": 1
+          },
+          {
+            "reached": 71,
+            "cleared": 14,
+            "fell_before_clear": 2,
+            "fell_before_clear_with_front_contact": 2
+          },
+          {
+            "reached": 1
+          },
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {}
+        ]
+      },
+      "v24": {
+        "mean_boxes_cleared": 3.21425,
+        "mean_displacement": 5.282159430405954,
+        "terminal_locations": {
+          "between_boxes": 457,
+          "before_clear": 3054,
+          "time_limit": 479,
+          "before_first_box": 10
+        },
+        "boxes": [
+          {
+            "reached": 3990,
+            "cleared": 3212,
+            "fell_before_clear": 777,
+            "fell_before_clear_with_front_contact": 666,
+            "fell_between_boxes": 129
+          },
+          {
+            "reached": 3084,
+            "cleared": 2349,
+            "fell_between_boxes": 89,
+            "fell_before_clear": 735,
+            "fell_before_clear_with_front_contact": 607
+          },
+          {
+            "reached": 2260,
+            "fell_before_clear": 449,
+            "fell_before_clear_with_front_contact": 349,
+            "cleared": 1810,
+            "fell_between_boxes": 56
+          },
+          {
+            "reached": 1755,
+            "fell_before_clear": 352,
+            "fell_before_clear_with_front_contact": 269,
+            "cleared": 1403,
+            "fell_between_boxes": 55
+          },
+          {
+            "reached": 1348,
+            "cleared": 1103,
+            "fell_before_clear": 245,
+            "fell_before_clear_with_front_contact": 187,
+            "fell_between_boxes": 40,
+            "cleared_without_overlap": 1
+          },
+          {
+            "reached": 1063,
+            "cleared": 896,
+            "fell_before_clear": 167,
+            "fell_before_clear_with_front_contact": 138,
+            "fell_between_boxes": 25,
+            "cleared_without_overlap": 6
+          },
+          {
+            "reached": 871,
+            "cleared": 736,
+            "fell_between_boxes": 24,
+            "fell_before_clear": 134,
+            "fell_before_clear_with_front_contact": 106,
+            "cleared_without_overlap": 8
+          },
+          {
+            "reached": 713,
+            "cleared": 617,
+            "fell_before_clear": 95,
+            "fell_before_clear_with_front_contact": 73,
+            "fell_between_boxes": 28,
+            "cleared_without_overlap": 17
+          },
+          {
+            "reached": 583,
+            "fell_before_clear": 75,
+            "fell_before_clear_with_front_contact": 54,
+            "cleared": 476,
+            "cleared_without_overlap": 24,
+            "fell_between_boxes": 8
+          },
+          {
+            "reached": 396,
+            "cleared": 236,
+            "fell_before_clear": 23,
+            "fell_before_clear_with_front_contact": 18,
+            "fell_between_boxes": 3,
+            "cleared_without_overlap": 17
+          },
+          {
+            "reached": 91,
+            "fell_before_clear": 2,
+            "fell_before_clear_with_front_contact": 1,
+            "cleared": 19,
+            "cleared_without_overlap": 4
+          },
+          {
+            "reached": 2
+          },
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {}
+        ]
+      },
+      "v25": {
+        "mean_boxes_cleared": 3.25475,
+        "mean_displacement": 5.335629105046894,
+        "terminal_locations": {
+          "before_clear": 3059,
+          "between_boxes": 379,
+          "time_limit": 535,
+          "before_first_box": 27
+        },
+        "boxes": [
+          {
+            "reached": 3973,
+            "cleared": 3202,
+            "fell_before_clear": 769,
+            "fell_before_clear_with_front_contact": 713,
+            "fell_between_boxes": 84
+          },
+          {
+            "reached": 3120,
+            "fell_before_clear": 762,
+            "fell_before_clear_with_front_contact": 653,
+            "cleared": 2358,
+            "fell_between_boxes": 82
+          },
+          {
+            "reached": 2276,
+            "cleared": 1796,
+            "fell_before_clear": 480,
+            "fell_before_clear_with_front_contact": 401,
+            "fell_between_boxes": 69
+          },
+          {
+            "reached": 1727,
+            "cleared": 1380,
+            "fell_before_clear": 346,
+            "fell_before_clear_with_front_contact": 271,
+            "fell_between_boxes": 45
+          },
+          {
+            "reached": 1336,
+            "cleared": 1119,
+            "fell_before_clear": 217,
+            "fell_before_clear_with_front_contact": 169,
+            "fell_between_boxes": 34
+          },
+          {
+            "reached": 1085,
+            "fell_before_clear": 160,
+            "fell_before_clear_with_front_contact": 138,
+            "cleared": 925,
+            "fell_between_boxes": 21,
+            "cleared_without_overlap": 1
+          },
+          {
+            "reached": 904,
+            "cleared": 776,
+            "fell_before_clear": 126,
+            "fell_before_clear_with_front_contact": 97,
+            "fell_between_boxes": 14,
+            "cleared_without_overlap": 3
+          },
+          {
+            "reached": 763,
+            "cleared": 657,
+            "fell_before_clear": 103,
+            "fell_before_clear_with_front_contact": 74,
+            "fell_between_boxes": 15,
+            "cleared_without_overlap": 4
+          },
+          {
+            "reached": 639,
+            "cleared": 544,
+            "fell_before_clear": 67,
+            "fell_before_clear_with_front_contact": 54,
+            "fell_between_boxes": 12,
+            "cleared_without_overlap": 7
+          },
+          {
+            "reached": 432,
+            "cleared": 242,
+            "fell_between_boxes": 3,
+            "fell_before_clear": 26,
+            "fell_before_clear_with_front_contact": 21,
+            "cleared_without_overlap": 8
+          },
+          {
+            "reached": 91,
+            "cleared": 20,
+            "fell_before_clear": 3,
+            "fell_before_clear_with_front_contact": 3,
+            "cleared_without_overlap": 2
+          },
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {}
+        ]
+      }
+    }
+  },
+  "per_seed": {
+    "21": {
+      "v23": {
+        "flat": {
+          "falls": 10,
+          "ci95": [
+            0.006803696557058474,
+            0.022855707816629958
+          ],
+          "displacement": 14.754354632191792
+        },
+        "uneven": {
+          "falls": 23,
+          "ci95": [
+            0.01923283299099852,
+            0.042771257903566964
+          ]
+        },
+        "push_180": {
+          "falls": 69,
+          "ci95": [
+            0.0687198953690996,
+            0.10773462475318464
+          ]
+        },
+        "push_strong": {
+          "falls": 272,
+          "ci95": [
+            0.3080084836584854,
+            0.3735207567513405
+          ]
+        },
+        "push_timing": {
+          "falls": 84,
+          "ci95": [
+            0.08561189188731295,
+            0.12816342037444484
+          ]
+        },
+        "obstacles_3cm": {
+          "falls": 764,
+          "ci95": [
+            0.9383307786124713,
+            0.9673204439720859
+          ],
+          "mean_boxes_cleared": 2.90625,
+          "mean_displacement": 4.997960578062895,
+          "terminal_locations": {
+            "between_boxes": 76,
+            "before_clear": 686,
+            "time_limit": 36,
+            "before_first_box": 2
+          },
+          "boxes": [
+            {
+              "reached": 798,
+              "cleared": 694,
+              "fell_before_clear": 104,
+              "fell_before_clear_with_front_contact": 96,
+              "fell_between_boxes": 17
+            },
+            {
+              "reached": 677,
+              "cleared": 497,
+              "fell_between_boxes": 22,
+              "fell_before_clear": 180,
+              "fell_before_clear_with_front_contact": 165
+            },
+            {
+              "reached": 475,
+              "cleared": 349,
+              "fell_before_clear": 126,
+              "fell_before_clear_with_front_contact": 108,
+              "fell_between_boxes": 7
+            },
+            {
+              "reached": 342,
+              "cleared": 247,
+              "fell_before_clear": 95,
+              "fell_before_clear_with_front_contact": 82,
+              "fell_between_boxes": 9
+            },
+            {
+              "reached": 238,
+              "fell_before_clear": 55,
+              "cleared": 183,
+              "fell_before_clear_with_front_contact": 49,
+              "fell_between_boxes": 10
+            },
+            {
+              "reached": 173,
+              "cleared": 128,
+              "fell_before_clear": 45,
+              "fell_before_clear_with_front_contact": 39,
+              "fell_between_boxes": 6
+            },
+            {
+              "reached": 122,
+              "cleared": 88,
+              "fell_before_clear": 34,
+              "fell_before_clear_with_front_contact": 31,
+              "fell_between_boxes": 3
+            },
+            {
+              "reached": 85,
+              "cleared": 65,
+              "fell_before_clear": 20,
+              "fell_before_clear_with_front_contact": 19,
+              "fell_between_boxes": 2
+            },
+            {
+              "reached": 63,
+              "fell_before_clear": 16,
+              "fell_before_clear_with_front_contact": 15,
+              "cleared": 46
+            },
+            {
+              "reached": 45,
+              "cleared": 25,
+              "fell_before_clear": 11,
+              "fell_before_clear_with_front_contact": 9
+            },
+            {
+              "reached": 15,
+              "cleared": 3
+            },
+            {
+              "reached": 1
+            },
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {}
+          ]
+        },
+        "forced_lift": {
+          "falls": 52,
+          "ci95": [
+            0.049910303329333036,
+            0.08424731903488124
+          ]
+        }
+      },
+      "v24": {
+        "flat": {
+          "falls": 5,
+          "ci95": [
+            0.002672494009746229,
+            0.014546646317451027
+          ],
+          "displacement": 14.643589641364597
+        },
+        "uneven": {
+          "falls": 19,
+          "ci95": [
+            0.015256416679145983,
+            0.036795462978226556
+          ]
+        },
+        "push_180": {
+          "falls": 37,
+          "ci95": [
+            0.03373840363287846,
+            0.06309842659186231
+          ]
+        },
+        "push_strong": {
+          "falls": 228,
+          "ci95": [
+            0.25480453116946367,
+            0.31725038563123986
+          ]
+        },
+        "push_timing": {
+          "falls": 56,
+          "ci95": [
+            0.054297452766338225,
+            0.089812380835069
+          ]
+        },
+        "obstacles_3cm": {
+          "falls": 748,
+          "ci95": [
+            0.9157526809651187,
+            0.950089696670667
+          ],
+          "mean_boxes_cleared": 3.24,
+          "mean_displacement": 5.349385057557441,
+          "terminal_locations": {
+            "between_boxes": 76,
+            "before_clear": 670,
+            "time_limit": 52,
+            "before_first_box": 2
+          },
+          "boxes": [
+            {
+              "reached": 798,
+              "cleared": 703,
+              "fell_before_clear": 95,
+              "fell_before_clear_with_front_contact": 86,
+              "fell_between_boxes": 18
+            },
+            {
+              "reached": 685,
+              "cleared": 532,
+              "fell_between_boxes": 14,
+              "fell_before_clear": 153,
+              "fell_before_clear_with_front_contact": 142
+            },
+            {
+              "reached": 518,
+              "fell_before_clear": 123,
+              "fell_before_clear_with_front_contact": 104,
+              "cleared": 395,
+              "fell_between_boxes": 11
+            },
+            {
+              "reached": 384,
+              "fell_before_clear": 100,
+              "fell_before_clear_with_front_contact": 84,
+              "cleared": 284,
+              "fell_between_boxes": 12
+            },
+            {
+              "reached": 272,
+              "cleared": 212,
+              "fell_before_clear": 60,
+              "fell_before_clear_with_front_contact": 51,
+              "fell_between_boxes": 6
+            },
+            {
+              "reached": 206,
+              "cleared": 159,
+              "fell_before_clear": 47,
+              "fell_before_clear_with_front_contact": 43,
+              "fell_between_boxes": 1
+            },
+            {
+              "reached": 158,
+              "cleared": 118,
+              "fell_between_boxes": 6,
+              "fell_before_clear": 40,
+              "fell_before_clear_with_front_contact": 36
+            },
+            {
+              "reached": 112,
+              "cleared": 90,
+              "fell_before_clear": 22,
+              "fell_before_clear_with_front_contact": 21,
+              "fell_between_boxes": 7
+            },
+            {
+              "reached": 83,
+              "fell_before_clear": 21,
+              "fell_before_clear_with_front_contact": 18,
+              "cleared": 61
+            },
+            {
+              "reached": 54,
+              "cleared": 35,
+              "fell_before_clear": 7,
+              "fell_before_clear_with_front_contact": 7,
+              "fell_between_boxes": 1
+            },
+            {
+              "reached": 13,
+              "fell_before_clear": 2,
+              "fell_before_clear_with_front_contact": 1,
+              "cleared": 3
+            },
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {}
+          ]
+        },
+        "forced_lift": {
+          "falls": 19,
+          "ci95": [
+            0.015256416679145983,
+            0.036795462978226556
+          ]
+        }
+      },
+      "v25": {
+        "flat": {
+          "falls": 11,
+          "ci95": [
+            0.007694841008418161,
+            0.024452616174568495
+          ],
+          "displacement": 14.517831736983299
+        },
+        "uneven": {
+          "falls": 17,
+          "ci95": [
+            0.013309124305453265,
+            0.03376664973332281
+          ]
+        },
+        "push_180": {
+          "falls": 46,
+          "ci95": [
+            0.04338329474853671,
+            0.07584601075988817
+          ]
+        },
+        "push_strong": {
+          "falls": 179,
+          "ci95": [
+            0.1962298032448926,
+            0.2539105259001975
+          ]
+        },
+        "push_timing": {
+          "falls": 46,
+          "ci95": [
+            0.04338329474853671,
+            0.07584601075988817
+          ]
+        },
+        "obstacles_3cm": {
+          "falls": 754,
+          "ci95": [
+            0.9241539892401117,
+            0.9566167052514633
+          ],
+          "mean_boxes_cleared": 2.9925,
+          "mean_displacement": 5.08452591049855,
+          "terminal_locations": {
+            "before_clear": 674,
+            "between_boxes": 70,
+            "time_limit": 46,
+            "before_first_box": 10
+          },
+          "boxes": [
+            {
+              "reached": 790,
+              "cleared": 682,
+              "fell_before_clear": 108,
+              "fell_before_clear_with_front_contact": 102,
+              "fell_between_boxes": 13
+            },
+            {
+              "reached": 669,
+              "fell_before_clear": 162,
+              "fell_before_clear_with_front_contact": 149,
+              "cleared": 507,
+              "fell_between_boxes": 14
+            },
+            {
+              "reached": 493,
+              "cleared": 373,
+              "fell_before_clear": 120,
+              "fell_before_clear_with_front_contact": 114,
+              "fell_between_boxes": 15
+            },
+            {
+              "reached": 358,
+              "cleared": 264,
+              "fell_before_clear": 93,
+              "fell_before_clear_with_front_contact": 82,
+              "fell_between_boxes": 9
+            },
+            {
+              "reached": 256,
+              "cleared": 182,
+              "fell_before_clear": 74,
+              "fell_before_clear_with_front_contact": 67,
+              "fell_between_boxes": 7
+            },
+            {
+              "reached": 175,
+              "fell_before_clear": 47,
+              "fell_before_clear_with_front_contact": 45,
+              "cleared": 128,
+              "fell_between_boxes": 3
+            },
+            {
+              "reached": 125,
+              "cleared": 95,
+              "fell_before_clear": 30,
+              "fell_before_clear_with_front_contact": 25,
+              "fell_between_boxes": 2
+            },
+            {
+              "reached": 93,
+              "cleared": 75,
+              "fell_before_clear": 18,
+              "fell_before_clear_with_front_contact": 15,
+              "fell_between_boxes": 4
+            },
+            {
+              "reached": 71,
+              "cleared": 58,
+              "fell_before_clear": 12,
+              "fell_before_clear_with_front_contact": 11,
+              "fell_between_boxes": 1
+            },
+            {
+              "reached": 53,
+              "cleared": 28,
+              "fell_between_boxes": 2,
+              "fell_before_clear": 9,
+              "fell_before_clear_with_front_contact": 8
+            },
+            {
+              "reached": 10,
+              "cleared": 2,
+              "fell_before_clear": 1,
+              "fell_before_clear_with_front_contact": 1
+            },
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {}
+          ]
+        },
+        "forced_lift": {
+          "falls": 27,
+          "ci95": [
+            0.023297130094257202,
+            0.048659172037501225
+          ]
+        }
+      }
+    },
+    "22": {
+      "v23": {
+        "flat": {
+          "falls": 0,
+          "ci95": [
+            0.0,
+            0.004778876280706083
+          ],
+          "displacement": 15.028546216542065
+        },
+        "uneven": {
+          "falls": 7,
+          "ci95": [
+            0.0042448411754214925,
+            0.017950404770372234
+          ]
+        },
+        "push_180": {
+          "falls": 38,
+          "ci95": [
+            0.0348000582276636,
+            0.06452482480637539
+          ]
+        },
+        "push_strong": {
+          "falls": 267,
+          "ci95": [
+            0.30193671883991186,
+            0.3671522575234228
+          ]
+        },
+        "push_timing": {
+          "falls": 54,
+          "ci95": [
+            0.052100544383294964,
+            0.08703318359951577
+          ]
+        },
+        "obstacles_3cm": {
+          "falls": 529,
+          "ci95": [
+            0.6277524351408529,
+            0.6932063772586193
+          ],
+          "mean_boxes_cleared": 5.79875,
+          "mean_displacement": 8.151733405527812,
+          "terminal_locations": {
+            "before_clear": 370,
+            "time_limit": 271,
+            "between_boxes": 159
+          },
+          "boxes": [
+            {
+              "reached": 800,
+              "cleared": 767,
+              "fell_between_boxes": 23,
+              "fell_before_clear": 33,
+              "fell_before_clear_with_front_contact": 25
+            },
+            {
+              "reached": 744,
+              "cleared": 678,
+              "fell_before_clear": 66,
+              "fell_before_clear_with_front_contact": 38,
+              "fell_between_boxes": 20
+            },
+            {
+              "reached": 658,
+              "cleared": 606,
+              "fell_before_clear": 52,
+              "fell_before_clear_with_front_contact": 32,
+              "fell_between_boxes": 27
+            },
+            {
+              "reached": 579,
+              "cleared": 524,
+              "fell_before_clear": 55,
+              "fell_before_clear_with_front_contact": 37,
+              "fell_between_boxes": 14
+            },
+            {
+              "reached": 510,
+              "cleared": 476,
+              "fell_before_clear": 34,
+              "fell_before_clear_with_front_contact": 25,
+              "fell_between_boxes": 14
+            },
+            {
+              "reached": 462,
+              "cleared": 429,
+              "fell_before_clear": 33,
+              "fell_before_clear_with_front_contact": 22,
+              "fell_between_boxes": 15,
+              "cleared_without_overlap": 1
+            },
+            {
+              "reached": 414,
+              "fell_before_clear": 34,
+              "fell_before_clear_with_front_contact": 22,
+              "cleared": 379,
+              "fell_between_boxes": 16,
+              "cleared_without_overlap": 6
+            },
+            {
+              "reached": 363,
+              "cleared": 336,
+              "fell_before_clear": 27,
+              "cleared_without_overlap": 11,
+              "fell_between_boxes": 17,
+              "fell_before_clear_with_front_contact": 15
+            },
+            {
+              "reached": 316,
+              "cleared": 289,
+              "fell_between_boxes": 12,
+              "cleared_without_overlap": 14,
+              "fell_before_clear": 21,
+              "fell_before_clear_with_front_contact": 14
+            },
+            {
+              "reached": 253,
+              "fell_before_clear": 14,
+              "fell_before_clear_with_front_contact": 12,
+              "cleared": 144,
+              "cleared_without_overlap": 9,
+              "fell_between_boxes": 1
+            },
+            {
+              "reached": 51,
+              "cleared": 11,
+              "fell_before_clear": 1,
+              "fell_before_clear_with_front_contact": 1
+            },
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {}
+          ]
+        },
+        "forced_lift": {
+          "falls": 41,
+          "ci95": [
+            0.03800087394663757,
+            0.06878816751529614
+          ]
+        }
+      },
+      "v24": {
+        "flat": {
+          "falls": 0,
+          "ci95": [
+            0.0,
+            0.004778876280706083
+          ],
+          "displacement": 14.923154794043084
+        },
+        "uneven": {
+          "falls": 4,
+          "ci95": [
+            0.0019460689899319676,
+            0.012785018527967054
+          ]
+        },
+        "push_180": {
+          "falls": 38,
+          "ci95": [
+            0.0348000582276636,
+            0.06452482480637539
+          ]
+        },
+        "push_strong": {
+          "falls": 249,
+          "ci95": [
+            0.28013205407617486,
+            0.3441719717197917
+          ]
+        },
+        "push_timing": {
+          "falls": 51,
+          "ci95": [
+            0.04881779213543175,
+            0.0828517774194843
+          ]
+        },
+        "obstacles_3cm": {
+          "falls": 496,
+          "ci95": [
+            0.5858671529387646,
+            0.652985916753866
+          ],
+          "mean_boxes_cleared": 5.96375,
+          "mean_displacement": 8.338179076380952,
+          "terminal_locations": {
+            "time_limit": 304,
+            "before_clear": 352,
+            "between_boxes": 144
+          },
+          "boxes": [
+            {
+              "reached": 800,
+              "cleared": 749,
+              "fell_before_clear": 51,
+              "fell_between_boxes": 26,
+              "fell_before_clear_with_front_contact": 37
+            },
+            {
+              "reached": 723,
+              "cleared": 673,
+              "fell_before_clear": 50,
+              "fell_between_boxes": 22,
+              "fell_before_clear_with_front_contact": 33
+            },
+            {
+              "reached": 651,
+              "cleared": 611,
+              "fell_before_clear": 40,
+              "fell_before_clear_with_front_contact": 22,
+              "fell_between_boxes": 16
+            },
+            {
+              "reached": 595,
+              "cleared": 545,
+              "fell_before_clear": 50,
+              "fell_before_clear_with_front_contact": 36,
+              "fell_between_boxes": 17
+            },
+            {
+              "reached": 528,
+              "cleared": 490,
+              "fell_between_boxes": 17,
+              "fell_before_clear": 38,
+              "fell_before_clear_with_front_contact": 26,
+              "cleared_without_overlap": 1
+            },
+            {
+              "reached": 473,
+              "cleared": 442,
+              "cleared_without_overlap": 6,
+              "fell_before_clear": 31,
+              "fell_before_clear_with_front_contact": 25,
+              "fell_between_boxes": 13
+            },
+            {
+              "reached": 429,
+              "cleared": 397,
+              "cleared_without_overlap": 7,
+              "fell_before_clear": 32,
+              "fell_before_clear_with_front_contact": 21,
+              "fell_between_boxes": 11
+            },
+            {
+              "reached": 386,
+              "cleared": 359,
+              "fell_before_clear": 27,
+              "fell_before_clear_with_front_contact": 19,
+              "cleared_without_overlap": 15,
+              "fell_between_boxes": 13
+            },
+            {
+              "reached": 342,
+              "cleared": 308,
+              "cleared_without_overlap": 22,
+              "fell_between_boxes": 7,
+              "fell_before_clear": 23,
+              "fell_before_clear_with_front_contact": 12
+            },
+            {
+              "reached": 270,
+              "cleared": 181,
+              "cleared_without_overlap": 16,
+              "fell_before_clear": 10,
+              "fell_between_boxes": 2,
+              "fell_before_clear_with_front_contact": 6
+            },
+            {
+              "reached": 73,
+              "cleared": 16,
+              "cleared_without_overlap": 4
+            },
+            {
+              "reached": 2
+            },
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {}
+          ]
+        },
+        "forced_lift": {
+          "falls": 52,
+          "ci95": [
+            0.049910303329333036,
+            0.08424731903488124
+          ]
+        }
+      },
+      "v25": {
+        "flat": {
+          "falls": 1,
+          "ci95": [
+            0.0002206897803895937,
+            0.007046239309614724
+          ],
+          "displacement": 14.85048130327005
+        },
+        "uneven": {
+          "falls": 1,
+          "ci95": [
+            0.0002206897803895937,
+            0.007046239309614724
+          ]
+        },
+        "push_180": {
+          "falls": 46,
+          "ci95": [
+            0.04338329474853671,
+            0.07584601075988817
+          ]
+        },
+        "push_strong": {
+          "falls": 283,
+          "ci95": [
+            0.32138848321123825,
+            0.3875093381008682
+          ]
+        },
+        "push_timing": {
+          "falls": 55,
+          "ci95": [
+            0.05319818600114205,
+            0.08842359479096694
+          ]
+        },
+        "obstacles_3cm": {
+          "falls": 419,
+          "ci95": [
+            0.489110622016105,
+            0.5581623813605616
+          ],
+          "mean_boxes_cleared": 6.67375,
+          "mean_displacement": 9.145926717771001,
+          "terminal_locations": {
+            "before_clear": 320,
+            "time_limit": 381,
+            "between_boxes": 99
+          },
+          "boxes": [
+            {
+              "reached": 800,
+              "cleared": 764,
+              "fell_before_clear": 36,
+              "fell_before_clear_with_front_contact": 33,
+              "fell_between_boxes": 14
+            },
+            {
+              "reached": 750,
+              "cleared": 695,
+              "fell_before_clear": 55,
+              "fell_before_clear_with_front_contact": 38,
+              "fell_between_boxes": 14
+            },
+            {
+              "reached": 681,
+              "cleared": 651,
+              "fell_between_boxes": 13,
+              "fell_before_clear": 30,
+              "fell_before_clear_with_front_contact": 24
+            },
+            {
+              "reached": 638,
+              "fell_before_clear": 33,
+              "fell_before_clear_with_front_contact": 23,
+              "cleared": 605,
+              "fell_between_boxes": 12
+            },
+            {
+              "reached": 593,
+              "cleared": 564,
+              "fell_before_clear": 29,
+              "fell_before_clear_with_front_contact": 19,
+              "fell_between_boxes": 12
+            },
+            {
+              "reached": 552,
+              "cleared": 528,
+              "fell_between_boxes": 7,
+              "fell_before_clear": 24,
+              "fell_before_clear_with_front_contact": 18,
+              "cleared_without_overlap": 1
+            },
+            {
+              "reached": 521,
+              "cleared": 484,
+              "fell_before_clear": 37,
+              "fell_before_clear_with_front_contact": 27,
+              "fell_between_boxes": 10,
+              "cleared_without_overlap": 3
+            },
+            {
+              "reached": 473,
+              "cleared": 443,
+              "fell_before_clear": 28,
+              "fell_before_clear_with_front_contact": 18,
+              "fell_between_boxes": 7,
+              "cleared_without_overlap": 4
+            },
+            {
+              "reached": 433,
+              "cleared": 389,
+              "fell_before_clear": 32,
+              "fell_before_clear_with_front_contact": 25,
+              "fell_between_boxes": 9,
+              "cleared_without_overlap": 6
+            },
+            {
+              "reached": 319,
+              "cleared": 199,
+              "fell_before_clear": 14,
+              "fell_before_clear_with_front_contact": 11,
+              "cleared_without_overlap": 7,
+              "fell_between_boxes": 1
+            },
+            {
+              "reached": 77,
+              "cleared": 17,
+              "fell_before_clear": 2,
+              "fell_before_clear_with_front_contact": 2,
+              "cleared_without_overlap": 1
+            },
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {}
+          ]
+        },
+        "forced_lift": {
+          "falls": 43,
+          "ci95": [
+            0.04014707234907758,
+            0.0716180747314526
+          ]
+        }
+      }
+    },
+    "23": {
+      "v23": {
+        "flat": {
+          "falls": 2,
+          "ci95": [
+            0.0006858581006669419,
+            0.009069123798635611
+          ],
+          "displacement": 14.006591427952992
+        },
+        "uneven": {
+          "falls": 4,
+          "ci95": [
+            0.0019460689899319676,
+            0.012785018527967054
+          ]
+        },
+        "push_180": {
+          "falls": 21,
+          "ci95": [
+            0.01723222767871467,
+            0.03979575759725434
+          ]
+        },
+        "push_strong": {
+          "falls": 218,
+          "ci95": [
+            0.2427884225238624,
+            0.3043859661838589
+          ]
+        },
+        "push_timing": {
+          "falls": 37,
+          "ci95": [
+            0.03373840363287846,
+            0.06309842659186231
+          ]
+        },
+        "obstacles_3cm": {
+          "falls": 720,
+          "ci95": [
+            0.8772617144909747,
+            0.9189151844844605
+          ],
+          "mean_boxes_cleared": 3.25875,
+          "mean_displacement": 5.346343462381239,
+          "terminal_locations": {
+            "before_clear": 620,
+            "between_boxes": 97,
+            "before_first_box": 3,
+            "time_limit": 80
+          },
+          "boxes": [
+            {
+              "reached": 797,
+              "cleared": 700,
+              "fell_before_clear": 95,
+              "fell_before_clear_with_front_contact": 75,
+              "fell_between_boxes": 31
+            },
+            {
+              "reached": 671,
+              "cleared": 524,
+              "fell_before_clear": 147,
+              "fell_before_clear_with_front_contact": 111,
+              "fell_between_boxes": 21
+            },
+            {
+              "reached": 503,
+              "cleared": 395,
+              "fell_between_boxes": 21,
+              "fell_before_clear": 106,
+              "fell_before_clear_with_front_contact": 92
+            },
+            {
+              "reached": 376,
+              "cleared": 289,
+              "fell_before_clear": 86,
+              "fell_before_clear_with_front_contact": 63,
+              "fell_between_boxes": 7
+            },
+            {
+              "reached": 283,
+              "cleared": 210,
+              "fell_before_clear": 73,
+              "fell_before_clear_with_front_contact": 56,
+              "fell_between_boxes": 8
+            },
+            {
+              "reached": 202,
+              "fell_before_clear": 41,
+              "cleared": 161,
+              "fell_before_clear_with_front_contact": 33,
+              "fell_between_boxes": 3
+            },
+            {
+              "reached": 158,
+              "fell_before_clear": 26,
+              "fell_before_clear_with_front_contact": 20,
+              "cleared": 132,
+              "fell_between_boxes": 3
+            },
+            {
+              "reached": 129,
+              "cleared": 104,
+              "fell_before_clear": 25,
+              "fell_before_clear_with_front_contact": 15,
+              "fell_between_boxes": 1
+            },
+            {
+              "reached": 102,
+              "cleared": 78,
+              "fell_before_clear": 15,
+              "fell_before_clear_with_front_contact": 10,
+              "fell_between_boxes": 2
+            },
+            {
+              "reached": 52,
+              "cleared": 14,
+              "fell_before_clear": 5,
+              "fell_before_clear_with_front_contact": 4
+            },
+            {
+              "reached": 5,
+              "fell_before_clear": 1,
+              "fell_before_clear_with_front_contact": 1
+            },
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {}
+          ]
+        },
+        "forced_lift": {
+          "falls": 19,
+          "ci95": [
+            0.015256416679145983,
+            0.036795462978226556
+          ]
+        }
+      },
+      "v24": {
+        "flat": {
+          "falls": 1,
+          "ci95": [
+            0.0002206897803895937,
+            0.007046239309614724
+          ],
+          "displacement": 14.250903852712966
+        },
+        "uneven": {
+          "falls": 0,
+          "ci95": [
+            0.0,
+            0.004778876280706083
+          ]
+        },
+        "push_180": {
+          "falls": 14,
+          "ci95": [
+            0.010452543472224105,
+            0.029159072138657264
+          ]
+        },
+        "push_strong": {
+          "falls": 145,
+          "ci95": [
+            0.15609934481468893,
+            0.2094471888142612
+          ]
+        },
+        "push_timing": {
+          "falls": 20,
+          "ci95": [
+            0.016241010886490718,
+            0.038298921580180056
+          ]
+        },
+        "obstacles_3cm": {
+          "falls": 691,
+          "ci95": [
+            0.838232947902004,
+            0.8857904196037824
+          ],
+          "mean_boxes_cleared": 3.98875,
+          "mean_displacement": 6.216297459880715,
+          "terminal_locations": {
+            "before_clear": 608,
+            "time_limit": 109,
+            "between_boxes": 82,
+            "before_first_box": 1
+          },
+          "boxes": [
+            {
+              "reached": 799,
+              "cleared": 721,
+              "fell_before_clear": 78,
+              "fell_before_clear_with_front_contact": 62,
+              "fell_between_boxes": 13
+            },
+            {
+              "reached": 708,
+              "fell_before_clear": 119,
+              "cleared": 589,
+              "fell_before_clear_with_front_contact": 100,
+              "fell_between_boxes": 19
+            },
+            {
+              "reached": 570,
+              "cleared": 477,
+              "fell_before_clear": 92,
+              "fell_before_clear_with_front_contact": 70,
+              "fell_between_boxes": 10
+            },
+            {
+              "reached": 468,
+              "cleared": 390,
+              "fell_before_clear": 78,
+              "fell_before_clear_with_front_contact": 58,
+              "fell_between_boxes": 12
+            },
+            {
+              "reached": 378,
+              "cleared": 302,
+              "fell_before_clear": 76,
+              "fell_before_clear_with_front_contact": 58,
+              "fell_between_boxes": 8
+            },
+            {
+              "reached": 294,
+              "cleared": 245,
+              "fell_before_clear": 49,
+              "fell_before_clear_with_front_contact": 36,
+              "fell_between_boxes": 7
+            },
+            {
+              "reached": 238,
+              "cleared": 193,
+              "fell_before_clear": 45,
+              "fell_before_clear_with_front_contact": 36,
+              "fell_between_boxes": 5
+            },
+            {
+              "reached": 188,
+              "fell_before_clear": 35,
+              "fell_before_clear_with_front_contact": 27,
+              "cleared": 153,
+              "fell_between_boxes": 7
+            },
+            {
+              "reached": 144,
+              "cleared": 102,
+              "fell_before_clear": 30,
+              "fell_before_clear_with_front_contact": 23,
+              "fell_between_boxes": 1
+            },
+            {
+              "reached": 69,
+              "cleared": 19,
+              "fell_before_clear": 6,
+              "fell_before_clear_with_front_contact": 5
+            },
+            {
+              "reached": 4
+            },
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {}
+          ]
+        },
+        "forced_lift": {
+          "falls": 6,
+          "ci95": [
+            0.0034417187527732897,
+            0.016265474383722202
+          ]
+        }
+      },
+      "v25": {
+        "flat": {
+          "falls": 4,
+          "ci95": [
+            0.0019460689899319676,
+            0.012785018527967054
+          ],
+          "displacement": 14.098129668627388
+        },
+        "uneven": {
+          "falls": 6,
+          "ci95": [
+            0.0034417187527732897,
+            0.016265474383722202
+          ]
+        },
+        "push_180": {
+          "falls": 36,
+          "ci95": [
+            0.03267955602791396,
+            0.06166922138752856
+          ]
+        },
+        "push_strong": {
+          "falls": 203,
+          "ci95": [
+            0.22482169328659,
+            0.28503190328165756
+          ]
+        },
+        "push_timing": {
+          "falls": 52,
+          "ci95": [
+            0.049910303329333036,
+            0.08424731903488124
+          ]
+        },
+        "obstacles_3cm": {
+          "falls": 704,
+          "ci95": [
+            0.8556463453860907,
+            0.9007217086405725
+          ],
+          "mean_boxes_cleared": 3.595,
+          "mean_displacement": 5.7530101141924925,
+          "terminal_locations": {
+            "before_clear": 626,
+            "time_limit": 96,
+            "between_boxes": 76,
+            "before_first_box": 2
+          },
+          "boxes": [
+            {
+              "reached": 798,
+              "fell_before_clear": 80,
+              "fell_before_clear_with_front_contact": 72,
+              "cleared": 717,
+              "fell_between_boxes": 15
+            },
+            {
+              "reached": 703,
+              "cleared": 548,
+              "fell_before_clear": 155,
+              "fell_before_clear_with_front_contact": 126,
+              "fell_between_boxes": 15
+            },
+            {
+              "reached": 533,
+              "cleared": 433,
+              "fell_before_clear": 100,
+              "fell_before_clear_with_front_contact": 83,
+              "fell_between_boxes": 20
+            },
+            {
+              "reached": 413,
+              "cleared": 328,
+              "fell_before_clear": 85,
+              "fell_before_clear_with_front_contact": 64,
+              "fell_between_boxes": 7
+            },
+            {
+              "reached": 321,
+              "cleared": 261,
+              "fell_before_clear": 60,
+              "fell_before_clear_with_front_contact": 45,
+              "fell_between_boxes": 8
+            },
+            {
+              "reached": 253,
+              "cleared": 202,
+              "fell_before_clear": 51,
+              "fell_before_clear_with_front_contact": 41,
+              "fell_between_boxes": 6
+            },
+            {
+              "reached": 196,
+              "cleared": 155,
+              "fell_before_clear": 40,
+              "fell_before_clear_with_front_contact": 33,
+              "fell_between_boxes": 1
+            },
+            {
+              "reached": 155,
+              "cleared": 124,
+              "fell_before_clear": 31,
+              "fell_before_clear_with_front_contact": 23,
+              "fell_between_boxes": 3
+            },
+            {
+              "reached": 121,
+              "cleared": 94,
+              "fell_between_boxes": 1,
+              "fell_before_clear": 21,
+              "fell_before_clear_with_front_contact": 17
+            },
+            {
+              "reached": 59,
+              "cleared": 14,
+              "fell_before_clear": 3,
+              "fell_before_clear_with_front_contact": 2
+            },
+            {
+              "reached": 3
+            },
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {}
+          ]
+        },
+        "forced_lift": {
+          "falls": 27,
+          "ci95": [
+            0.023297130094257202,
+            0.048659172037501225
+          ]
+        }
+      }
+    },
+    "24": {
+      "v23": {
+        "flat": {
+          "falls": 9,
+          "ci95": [
+            0.005929768717176658,
+            0.021241582847213537
+          ],
+          "displacement": 15.140027403000941
+        },
+        "uneven": {
+          "falls": 88,
+          "ci95": [
+            0.09015372730132368,
+            0.13357379619762705
+          ]
+        },
+        "push_180": {
+          "falls": 31,
+          "ci95": [
+            0.027431519461813665,
+            0.05447699390713769
+          ]
+        },
+        "push_strong": {
+          "falls": 113,
+          "ci95": [
+            0.11882711737267714,
+            0.16710172635872944
+          ]
+        },
+        "push_timing": {
+          "falls": 38,
+          "ci95": [
+            0.0348000582276636,
+            0.06452482480637539
+          ]
+        },
+        "obstacles_3cm": {
+          "falls": 794,
+          "ci95": [
+            0.9837345256162778,
+            0.9965582812472268
+          ],
+          "mean_boxes_cleared": 1.095,
+          "mean_displacement": 2.8475375239923695,
+          "terminal_locations": {
+            "before_clear": 728,
+            "between_boxes": 59,
+            "time_limit": 6,
+            "before_first_box": 7
+          },
+          "boxes": [
+            {
+              "reached": 793,
+              "cleared": 451,
+              "fell_before_clear": 342,
+              "fell_before_clear_with_front_contact": 305,
+              "fell_between_boxes": 30
+            },
+            {
+              "reached": 421,
+              "fell_before_clear": 206,
+              "fell_before_clear_with_front_contact": 170,
+              "cleared": 215,
+              "fell_between_boxes": 17
+            },
+            {
+              "reached": 198,
+              "fell_before_clear": 98,
+              "fell_before_clear_with_front_contact": 77,
+              "cleared": 100,
+              "fell_between_boxes": 8
+            },
+            {
+              "reached": 92,
+              "cleared": 49,
+              "fell_before_clear": 43,
+              "fell_before_clear_with_front_contact": 36,
+              "fell_between_boxes": 3
+            },
+            {
+              "reached": 46,
+              "cleared": 24,
+              "fell_before_clear": 22,
+              "fell_before_clear_with_front_contact": 19,
+              "fell_between_boxes": 1,
+              "cleared_without_overlap": 2
+            },
+            {
+              "reached": 23,
+              "cleared": 14,
+              "cleared_without_overlap": 3,
+              "fell_before_clear": 8,
+              "fell_before_clear_with_front_contact": 6
+            },
+            {
+              "reached": 15,
+              "cleared": 9,
+              "cleared_without_overlap": 4,
+              "fell_before_clear": 6,
+              "fell_before_clear_with_front_contact": 4
+            },
+            {
+              "reached": 9,
+              "fell_before_clear": 3,
+              "fell_before_clear_with_front_contact": 3,
+              "cleared": 6,
+              "cleared_without_overlap": 5
+            },
+            {
+              "reached": 6,
+              "cleared": 5,
+              "cleared_without_overlap": 5
+            },
+            {
+              "reached": 4,
+              "cleared": 3,
+              "cleared_without_overlap": 3
+            },
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {}
+          ]
+        },
+        "forced_lift": {
+          "falls": 37,
+          "ci95": [
+            0.03373840363287846,
+            0.06309842659186231
+          ]
+        }
+      },
+      "v24": {
+        "flat": {
+          "falls": 17,
+          "ci95": [
+            0.013309124305453265,
+            0.03376664973332281
+          ],
+          "displacement": 15.010477719017999
+        },
+        "uneven": {
+          "falls": 101,
+          "ci95": [
+            0.105006721739239,
+            0.15106548828058877
+          ]
+        },
+        "push_180": {
+          "falls": 23,
+          "ci95": [
+            0.01923283299099852,
+            0.042771257903566964
+          ]
+        },
+        "push_strong": {
+          "falls": 78,
+          "ci95": [
+            0.07882711238568235,
+            0.12001988302028602
+          ]
+        },
+        "push_timing": {
+          "falls": 20,
+          "ci95": [
+            0.016241010886490718,
+            0.038298921580180056
+          ]
+        },
+        "obstacles_3cm": {
+          "falls": 797,
+          "ci95": [
+            0.9890331057081746,
+            0.9987238595832245
+          ],
+          "mean_boxes_cleared": 0.98,
+          "mean_displacement": 2.7464844453641843,
+          "terminal_locations": {
+            "before_clear": 745,
+            "before_first_box": 7,
+            "between_boxes": 45,
+            "time_limit": 3
+          },
+          "boxes": [
+            {
+              "reached": 793,
+              "fell_before_clear": 387,
+              "fell_before_clear_with_front_contact": 340,
+              "cleared": 405,
+              "fell_between_boxes": 25
+            },
+            {
+              "reached": 381,
+              "cleared": 197,
+              "fell_before_clear": 184,
+              "fell_before_clear_with_front_contact": 157,
+              "fell_between_boxes": 10
+            },
+            {
+              "reached": 187,
+              "fell_before_clear": 97,
+              "fell_before_clear_with_front_contact": 78,
+              "cleared": 90,
+              "fell_between_boxes": 5
+            },
+            {
+              "reached": 85,
+              "cleared": 45,
+              "fell_before_clear": 40,
+              "fell_before_clear_with_front_contact": 32,
+              "fell_between_boxes": 1
+            },
+            {
+              "reached": 44,
+              "fell_before_clear": 19,
+              "fell_before_clear_with_front_contact": 14,
+              "cleared": 25,
+              "fell_between_boxes": 2
+            },
+            {
+              "reached": 23,
+              "cleared": 10,
+              "fell_before_clear": 13,
+              "fell_before_clear_with_front_contact": 11,
+              "fell_between_boxes": 2
+            },
+            {
+              "reached": 8,
+              "cleared": 5,
+              "cleared_without_overlap": 1,
+              "fell_before_clear": 3,
+              "fell_before_clear_with_front_contact": 2
+            },
+            {
+              "reached": 5,
+              "cleared": 3,
+              "cleared_without_overlap": 2,
+              "fell_before_clear": 2,
+              "fell_before_clear_with_front_contact": 2
+            },
+            {
+              "reached": 3,
+              "cleared": 3,
+              "cleared_without_overlap": 2
+            },
+            {
+              "reached": 3,
+              "cleared": 1,
+              "cleared_without_overlap": 1
+            },
+            {
+              "reached": 1
+            },
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {}
+          ]
+        },
+        "forced_lift": {
+          "falls": 13,
+          "ci95": [
+            0.009520810723444708,
+            0.027602752078138424
+          ]
+        }
+      },
+      "v25": {
+        "flat": {
+          "falls": 20,
+          "ci95": [
+            0.016241010886490718,
+            0.038298921580180056
+          ],
+          "displacement": 14.858857393381658
+        },
+        "uneven": {
+          "falls": 80,
+          "ci95": [
+            0.08108481551553955,
+            0.12273828550902531
+          ]
+        },
+        "push_180": {
+          "falls": 39,
+          "ci95": [
+            0.03586441771497333,
+            0.06594851812836391
+          ]
+        },
+        "push_strong": {
+          "falls": 95,
+          "ci95": [
+            0.09813489184817689,
+            0.14300900131586144
+          ]
+        },
+        "push_timing": {
+          "falls": 42,
+          "ci95": [
+            0.039072795922146554,
+            0.07020429834908537
+          ]
+        },
+        "obstacles_3cm": {
+          "falls": 799,
+          "ci95": [
+            0.9929537606903852,
+            0.9997793102196103
+          ],
+          "mean_boxes_cleared": 1.18125,
+          "mean_displacement": 2.979660958776657,
+          "terminal_locations": {
+            "before_clear": 737,
+            "before_first_box": 14,
+            "between_boxes": 48,
+            "time_limit": 1
+          },
+          "boxes": [
+            {
+              "reached": 786,
+              "cleared": 453,
+              "fell_before_clear": 332,
+              "fell_before_clear_with_front_contact": 308,
+              "fell_between_boxes": 22
+            },
+            {
+              "reached": 432,
+              "cleared": 234,
+              "fell_before_clear": 198,
+              "fell_before_clear_with_front_contact": 178,
+              "fell_between_boxes": 12
+            },
+            {
+              "reached": 222,
+              "cleared": 128,
+              "fell_before_clear": 94,
+              "fell_before_clear_with_front_contact": 84,
+              "fell_between_boxes": 8
+            },
+            {
+              "reached": 120,
+              "cleared": 62,
+              "fell_before_clear": 58,
+              "fell_before_clear_with_front_contact": 48,
+              "fell_between_boxes": 4
+            },
+            {
+              "reached": 58,
+              "cleared": 37,
+              "fell_before_clear": 21,
+              "fell_before_clear_with_front_contact": 18,
+              "fell_between_boxes": 1
+            },
+            {
+              "reached": 36,
+              "cleared": 17,
+              "fell_before_clear": 19,
+              "fell_before_clear_with_front_contact": 17
+            },
+            {
+              "reached": 17,
+              "fell_before_clear": 7,
+              "fell_before_clear_with_front_contact": 5,
+              "cleared": 9,
+              "fell_between_boxes": 1
+            },
+            {
+              "reached": 9,
+              "fell_before_clear": 7,
+              "fell_before_clear_with_front_contact": 4,
+              "cleared": 2
+            },
+            {
+              "reached": 2,
+              "fell_before_clear": 1,
+              "cleared": 1,
+              "cleared_without_overlap": 1
+            },
+            {
+              "reached": 1,
+              "cleared": 1,
+              "cleared_without_overlap": 1
+            },
+            {
+              "reached": 1,
+              "cleared": 1,
+              "cleared_without_overlap": 1
+            },
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {}
+          ]
+        },
+        "forced_lift": {
+          "falls": 21,
+          "ci95": [
+            0.01723222767871467,
+            0.03979575759725434
+          ]
+        }
+      }
+    },
+    "25": {
+      "v23": {
+        "flat": {
+          "falls": 1,
+          "ci95": [
+            0.0002206897803895937,
+            0.007046239309614724
+          ],
+          "displacement": 14.165491221586217
+        },
+        "uneven": {
+          "falls": 9,
+          "ci95": [
+            0.005929768717176658,
+            0.021241582847213537
+          ]
+        },
+        "push_180": {
+          "falls": 8,
+          "ci95": [
+            0.005075687845418818,
+            0.019607610909673143
+          ]
+        },
+        "push_strong": {
+          "falls": 40,
+          "ci95": [
+            0.03693138629788638,
+            0.06736960235474909
+          ]
+        },
+        "push_timing": {
+          "falls": 16,
+          "ci95": [
+            0.012347616518513968,
+            0.03224010471096387
+          ]
+        },
+        "obstacles_3cm": {
+          "falls": 797,
+          "ci95": [
+            0.9890331057081746,
+            0.9987238595832245
+          ],
+          "mean_boxes_cleared": 1.45375,
+          "mean_displacement": 3.2331441829941046,
+          "terminal_locations": {
+            "before_clear": 660,
+            "between_boxes": 136,
+            "time_limit": 3,
+            "before_first_box": 1
+          },
+          "boxes": [
+            {
+              "reached": 799,
+              "cleared": 593,
+              "fell_before_clear": 205,
+              "fell_before_clear_with_front_contact": 170,
+              "fell_between_boxes": 59
+            },
+            {
+              "reached": 535,
+              "fell_before_clear": 244,
+              "fell_before_clear_with_front_contact": 179,
+              "cleared": 290,
+              "fell_between_boxes": 39
+            },
+            {
+              "reached": 252,
+              "fell_before_clear": 108,
+              "fell_before_clear_with_front_contact": 80,
+              "cleared": 144,
+              "fell_between_boxes": 22
+            },
+            {
+              "reached": 122,
+              "cleared": 72,
+              "fell_before_clear": 50,
+              "fell_before_clear_with_front_contact": 35,
+              "fell_between_boxes": 7
+            },
+            {
+              "reached": 65,
+              "cleared": 33,
+              "fell_between_boxes": 5,
+              "fell_before_clear": 32,
+              "fell_before_clear_with_front_contact": 19
+            },
+            {
+              "reached": 28,
+              "cleared": 19,
+              "fell_between_boxes": 3,
+              "fell_before_clear": 9,
+              "fell_before_clear_with_front_contact": 9
+            },
+            {
+              "reached": 16,
+              "fell_before_clear": 6,
+              "fell_before_clear_with_front_contact": 4,
+              "cleared": 10,
+              "fell_between_boxes": 1
+            },
+            {
+              "reached": 9,
+              "fell_before_clear": 6,
+              "fell_before_clear_with_front_contact": 3,
+              "cleared": 2
+            },
+            {
+              "reached": 2
+            },
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {}
+          ]
+        },
+        "forced_lift": {
+          "falls": 11,
+          "ci95": [
+            0.007694841008418161,
+            0.024452616174568495
+          ]
+        }
+      },
+      "v24": {
+        "flat": {
+          "falls": 1,
+          "ci95": [
+            0.0002206897803895937,
+            0.007046239309614724
+          ],
+          "displacement": 14.186221577220975
+        },
+        "uneven": {
+          "falls": 4,
+          "ci95": [
+            0.0019460689899319676,
+            0.012785018527967054
+          ]
+        },
+        "push_180": {
+          "falls": 7,
+          "ci95": [
+            0.0042448411754214925,
+            0.017950404770372234
+          ]
+        },
+        "push_strong": {
+          "falls": 53,
+          "ci95": [
+            0.05100456912301944,
+            0.08564110605049306
+          ]
+        },
+        "push_timing": {
+          "falls": 8,
+          "ci95": [
+            0.005075687845418818,
+            0.019607610909673143
+          ]
+        },
+        "obstacles_3cm": {
+          "falls": 789,
+          "ci95": [
+            0.9755473838254315,
+            0.9923051589915818
+          ],
+          "mean_boxes_cleared": 1.89875,
+          "mean_displacement": 3.7604511128464755,
+          "terminal_locations": {
+            "before_clear": 679,
+            "between_boxes": 110,
+            "time_limit": 11
+          },
+          "boxes": [
+            {
+              "reached": 800,
+              "cleared": 634,
+              "fell_before_clear": 166,
+              "fell_before_clear_with_front_contact": 141,
+              "fell_between_boxes": 47
+            },
+            {
+              "reached": 587,
+              "fell_before_clear": 229,
+              "fell_before_clear_with_front_contact": 175,
+              "cleared": 358,
+              "fell_between_boxes": 24
+            },
+            {
+              "reached": 334,
+              "fell_before_clear": 97,
+              "fell_before_clear_with_front_contact": 75,
+              "cleared": 237,
+              "fell_between_boxes": 14
+            },
+            {
+              "reached": 223,
+              "cleared": 139,
+              "fell_before_clear": 84,
+              "fell_before_clear_with_front_contact": 59,
+              "fell_between_boxes": 13
+            },
+            {
+              "reached": 126,
+              "cleared": 74,
+              "fell_between_boxes": 7,
+              "fell_before_clear": 52,
+              "fell_before_clear_with_front_contact": 38
+            },
+            {
+              "reached": 67,
+              "cleared": 40,
+              "fell_before_clear": 27,
+              "fell_before_clear_with_front_contact": 23,
+              "fell_between_boxes": 2
+            },
+            {
+              "reached": 38,
+              "cleared": 23,
+              "fell_before_clear": 14,
+              "fell_before_clear_with_front_contact": 11,
+              "fell_between_boxes": 2
+            },
+            {
+              "reached": 22,
+              "cleared": 12,
+              "fell_before_clear": 9,
+              "fell_before_clear_with_front_contact": 4,
+              "fell_between_boxes": 1
+            },
+            {
+              "reached": 11,
+              "cleared": 2,
+              "fell_before_clear": 1,
+              "fell_before_clear_with_front_contact": 1
+            },
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {}
+          ]
+        },
+        "forced_lift": {
+          "falls": 23,
+          "ci95": [
+            0.01923283299099852,
+            0.042771257903566964
+          ]
+        }
+      },
+      "v25": {
+        "flat": {
+          "falls": 0,
+          "ci95": [
+            0.0,
+            0.004778876280706083
+          ],
+          "displacement": 14.087585992373285
+        },
+        "uneven": {
+          "falls": 8,
+          "ci95": [
+            0.005075687845418818,
+            0.019607610909673143
+          ]
+        },
+        "push_180": {
+          "falls": 7,
+          "ci95": [
+            0.0042448411754214925,
+            0.017950404770372234
+          ]
+        },
+        "push_strong": {
+          "falls": 62,
+          "ci95": [
+            0.0609250855848325,
+            0.0981130648723641
+          ]
+        },
+        "push_timing": {
+          "falls": 9,
+          "ci95": [
+            0.005929768717176658,
+            0.021241582847213537
+          ]
+        },
+        "obstacles_3cm": {
+          "falls": 789,
+          "ci95": [
+            0.9755473838254315,
+            0.9923051589915818
+          ],
+          "mean_boxes_cleared": 1.83125,
+          "mean_displacement": 3.715021823995767,
+          "terminal_locations": {
+            "before_clear": 702,
+            "between_boxes": 86,
+            "time_limit": 11,
+            "before_first_box": 1
+          },
+          "boxes": [
+            {
+              "reached": 799,
+              "fell_before_clear": 213,
+              "fell_before_clear_with_front_contact": 198,
+              "cleared": 586,
+              "fell_between_boxes": 20
+            },
+            {
+              "reached": 566,
+              "cleared": 374,
+              "fell_before_clear": 192,
+              "fell_before_clear_with_front_contact": 162,
+              "fell_between_boxes": 27
+            },
+            {
+              "reached": 347,
+              "cleared": 211,
+              "fell_before_clear": 136,
+              "fell_before_clear_with_front_contact": 96,
+              "fell_between_boxes": 13
+            },
+            {
+              "reached": 198,
+              "fell_before_clear": 77,
+              "fell_before_clear_with_front_contact": 54,
+              "cleared": 121,
+              "fell_between_boxes": 13
+            },
+            {
+              "reached": 108,
+              "cleared": 75,
+              "fell_between_boxes": 6,
+              "fell_before_clear": 33,
+              "fell_before_clear_with_front_contact": 20
+            },
+            {
+              "reached": 69,
+              "cleared": 50,
+              "fell_before_clear": 19,
+              "fell_before_clear_with_front_contact": 17,
+              "fell_between_boxes": 5
+            },
+            {
+              "reached": 45,
+              "fell_before_clear": 12,
+              "fell_before_clear_with_front_contact": 7,
+              "cleared": 33
+            },
+            {
+              "reached": 33,
+              "cleared": 13,
+              "fell_between_boxes": 1,
+              "fell_before_clear": 19,
+              "fell_before_clear_with_front_contact": 14
+            },
+            {
+              "reached": 12,
+              "fell_before_clear": 1,
+              "fell_before_clear_with_front_contact": 1,
+              "cleared": 2,
+              "fell_between_boxes": 1
+            },
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {}
+          ]
+        },
+        "forced_lift": {
+          "falls": 15,
+          "ci95": [
+            0.01139514136335963,
+            0.030704527056819968
+          ]
+        }
+      }
+    }
+  }
+}
