@@ -32,8 +32,8 @@ experiment configs through one CLI, with a Flask GUI for experiment management.
   recovery window even though all regained forward speed.
 - [Phase 4 promotion gates](experiments/phase4_promotion/README.md) require
   obstacle gains and per-seed 450 N survival. V24 passed the obstacle gate
-  on the archived panel. No family cleared the push gate, so v23 remains
-  the incumbent.
+  on the archived panel and on a fresh one (2026-12-29); v25 did not. No
+  family has cleared the push gate, so v23 remains the incumbent.
 - **Per-episode terrain sampling** via `terrain.mix` (added 2026-08-11); the
   drawn terrain is reported in `info["terrain_preset"]`.
 - **Terrain rebuilt 2026-11-14** after an audit found three defects (see the
@@ -237,8 +237,8 @@ v24's design with 4 of the 8 uneven workers moved to the 3 cm course (8 push /
 than v23, 3/5 seeds win, none loses, and every retention check passes. The new
 mix is **not** credited: v25 − v24 is +0.04 [−0.07, +0.15]. v24 meets the same
 numeric gate on these episodes and falls slightly less than v25 under pushes
-(reported, not scored). v25 has not been run on the Phase 4 gates, where v23
-remains the incumbent. No next experiment is registered. Evidence is in
+(reported, not scored). On a fresh Phase 4 panel v25 **failed both promotion
+gates**, so v23 remains the incumbent there. No next experiment is registered. Evidence is in
 `docs/experiments/v25_obstacle_half/`.
 
 Research decisions the 2026-11-14 review raised and left to the owner: whether

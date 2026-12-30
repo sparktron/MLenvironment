@@ -7326,3 +7326,20 @@ The [gate report](experiments/phase4_promotion/gate_report.json) preserves
 all per-seed decisions and source report hashes. This application used
 previously observed episodes. A future promotion should use a fresh reserved
 evaluation seed panel with the frozen thresholds.
+
+### 2026-12-29 — v25 on a fresh panel: not promoted
+
+[Registered before the runs](experiments/phase4_promotion/v25_2026-12-29/README.md)
+on evaluation seeds 32001–32008, with v23 as incumbent and v24 reported only.
+**v25 fails both gates and v23 stays the incumbent.** v25 travels farther than
+v23 in 2/5 training seeds (four needed), with 72 ladder passes against 67. At
+450 N it has 19/40 survivors against 22/40, misses the floor in seeds 22 and
+23, and loses survivors to v23 in seeds 22, 24 and 25.
+
+The ~65% prior on the obstacle gate was wrong: v25's gain on the 3 cm course
+did not carry over to this ladder. The two tests differ in action sampling,
+box heights, spacing and episode count, and which one matters was not tested.
+v24 passes the obstacle gate again (4/5 wins, 80 passes) but fails the push
+gate. v25 stays the training base under its own registered rule. Together
+with the lack of mix credit, this weakens the case that v25 is a better
+walker than v24.

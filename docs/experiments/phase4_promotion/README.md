@@ -34,6 +34,10 @@ The scorer checks the evaluation panel, protocol conditions, and checkpoint
 and normalizer provenance before scoring. It records the source plan and
 report hashes alongside the per-training-seed decisions.
 
+## Decisions on fresh panels
+
+- [v25, 2026-12-29](v25_2026-12-29/README.md): fails both gates. V23 stays.
+
 ## Retrospective application
 
 The [machine-readable gate report](gate_report.json) covers all 15 archived

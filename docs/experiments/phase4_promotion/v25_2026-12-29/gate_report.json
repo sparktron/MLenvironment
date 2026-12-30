@@ -1,0 +1,341 @@
+{
+  "gate_version": 1,
+  "benchmark_protocol": 2,
+  "benchmark_code_commit": "384bd59aa7104c418ee87212c019a1bc9dcd2649",
+  "run_plan_sha256": "9b39a2dfdc2946b5890862f14ec8526aad15004163dad3ed014c4e7c44b880e0",
+  "report_sha256": {
+    "v23_seed21.json.gz": "ed4ce27e9aacd1fe4493426793d99f0d6e1d80d64324428c0858e04e771a25cd",
+    "v24_seed21.json.gz": "a6e429524f2604941fe33c2f853ddeed2d6738e193c1c8e528be9fdbdcabe6d3",
+    "v25_seed21.json.gz": "178532de6ba1c7d552e05eb17b38e7b58a55b143cbd77f318ba25ded19147982",
+    "v23_seed22.json.gz": "4b20dfe09c65768d4f7a2ebe41b5830aaf43076038949b9fbc58866f7c921d93",
+    "v24_seed22.json.gz": "e453378b906f467f2a1bee150a872e793b43c530dc5d7a4459211ec8fbc4a3c4",
+    "v25_seed22.json.gz": "03f366e7184605e2a38184d3f423031a62fc2fe3ad901f20ff03377704a56ccd",
+    "v23_seed23.json.gz": "1795a75ea5b0fdef563c07656efc189e1cbc439025f0d57bc54603954574fa48",
+    "v24_seed23.json.gz": "20135c5dbebf6da45c7e750a3a8eb331c12a02959ca0d605c6fe46c78fa4c1af",
+    "v25_seed23.json.gz": "cb4f9d70ad74e0658784b5f5f8c6fbaef9ca9822ab6558da39040df30db36778",
+    "v23_seed24.json.gz": "14bf771e80cb57bf1383578e47d086fefa7cc07aea00f622d42c966d195dd94c",
+    "v24_seed24.json.gz": "f6f25602bfe681983596ce461de41b401b7518b8404cfe49c25942b09f798633",
+    "v25_seed24.json.gz": "f7e1fe24cef71d5bb28d7a05ed9b5cd59e0552999bb221125c562ff0ba9158f8",
+    "v23_seed25.json.gz": "4c06693931244e02737dede7fec419107eb58b120ade46dd249086e6d83c7191",
+    "v24_seed25.json.gz": "20a7623d67c8fa340db3f2cc64dc9c9f699642283491e27d8875feb4baccbb6e",
+    "v25_seed25.json.gz": "a84d08ee41bf1078b82d85bef20c87f786d1f3e10d4d8b95b4ab1370f4e7b80e"
+  },
+  "incumbent": "v23",
+  "training_seeds": [
+    21,
+    22,
+    23,
+    24,
+    25
+  ],
+  "evaluation_seeds": [
+    32001,
+    32002,
+    32003,
+    32004,
+    32005,
+    32006,
+    32007,
+    32008
+  ],
+  "thresholds": {
+    "obstacles_min_training_seed_distance_wins": 4,
+    "obstacles_max_loss_in_pooled_passes_vs_incumbent": 0,
+    "push_min_survivors_per_training_seed": 4,
+    "push_survival_window_steps": 60,
+    "push_max_loss_per_training_seed_vs_incumbent": 0
+  },
+  "families": {
+    "v23": {
+      "obstacles": {
+        "training_seed_distance_wins": 0,
+        "walking_screen_passes": 67,
+        "incumbent_walking_screen_passes": 67,
+        "passed": false
+      },
+      "push_450_n": {
+        "survivors": 22,
+        "training_seeds_below_floor": [
+          21,
+          23
+        ],
+        "training_seeds_below_incumbent": [],
+        "passed": false
+      },
+      "passes_both_gates": false,
+      "by_training_seed": {
+        "21": {
+          "mean_obstacle_distance_m": 8.805575214841323,
+          "obstacle_passes": 14,
+          "obstacle_passes_by_case": {
+            "obstacles_15mm": 7,
+            "obstacles_20mm": 4,
+            "obstacles": 1,
+            "obstacles_30mm": 2,
+            "obstacles_40mm": 0
+          },
+          "push_exposed": 8,
+          "push_survivors": 2,
+          "obstacle_distance_delta_m": 0.0,
+          "push_survivor_delta": 0
+        },
+        "22": {
+          "mean_obstacle_distance_m": 9.598788307787155,
+          "obstacle_passes": 22,
+          "obstacle_passes_by_case": {
+            "obstacles_15mm": 7,
+            "obstacles_20mm": 7,
+            "obstacles": 5,
+            "obstacles_30mm": 3,
+            "obstacles_40mm": 0
+          },
+          "push_exposed": 8,
+          "push_survivors": 5,
+          "obstacle_distance_delta_m": 0.0,
+          "push_survivor_delta": 0
+        },
+        "23": {
+          "mean_obstacle_distance_m": 8.968918497452789,
+          "obstacle_passes": 20,
+          "obstacle_passes_by_case": {
+            "obstacles_15mm": 8,
+            "obstacles_20mm": 7,
+            "obstacles": 3,
+            "obstacles_30mm": 2,
+            "obstacles_40mm": 0
+          },
+          "push_exposed": 8,
+          "push_survivors": 1,
+          "obstacle_distance_delta_m": 0.0,
+          "push_survivor_delta": 0
+        },
+        "24": {
+          "mean_obstacle_distance_m": 4.961206835883901,
+          "obstacle_passes": 5,
+          "obstacle_passes_by_case": {
+            "obstacles_15mm": 3,
+            "obstacles_20mm": 1,
+            "obstacles": 1,
+            "obstacles_30mm": 0,
+            "obstacles_40mm": 0
+          },
+          "push_exposed": 8,
+          "push_survivors": 6,
+          "obstacle_distance_delta_m": 0.0,
+          "push_survivor_delta": 0
+        },
+        "25": {
+          "mean_obstacle_distance_m": 5.333540212807078,
+          "obstacle_passes": 6,
+          "obstacle_passes_by_case": {
+            "obstacles_15mm": 3,
+            "obstacles_20mm": 3,
+            "obstacles": 0,
+            "obstacles_30mm": 0,
+            "obstacles_40mm": 0
+          },
+          "push_exposed": 8,
+          "push_survivors": 8,
+          "obstacle_distance_delta_m": 0.0,
+          "push_survivor_delta": 0
+        }
+      }
+    },
+    "v24": {
+      "obstacles": {
+        "training_seed_distance_wins": 4,
+        "walking_screen_passes": 80,
+        "incumbent_walking_screen_passes": 67,
+        "passed": true
+      },
+      "push_450_n": {
+        "survivors": 22,
+        "training_seeds_below_floor": [
+          23
+        ],
+        "training_seeds_below_incumbent": [
+          22,
+          25
+        ],
+        "passed": false
+      },
+      "passes_both_gates": false,
+      "by_training_seed": {
+        "21": {
+          "mean_obstacle_distance_m": 9.27096259572707,
+          "obstacle_passes": 20,
+          "obstacle_passes_by_case": {
+            "obstacles_15mm": 8,
+            "obstacles_20mm": 7,
+            "obstacles": 5,
+            "obstacles_30mm": 0,
+            "obstacles_40mm": 0
+          },
+          "push_exposed": 8,
+          "push_survivors": 4,
+          "obstacle_distance_delta_m": 0.4653873808857476,
+          "push_survivor_delta": 2
+        },
+        "22": {
+          "mean_obstacle_distance_m": 9.914730926758374,
+          "obstacle_passes": 22,
+          "obstacle_passes_by_case": {
+            "obstacles_15mm": 7,
+            "obstacles_20mm": 6,
+            "obstacles": 7,
+            "obstacles_30mm": 2,
+            "obstacles_40mm": 0
+          },
+          "push_exposed": 8,
+          "push_survivors": 4,
+          "obstacle_distance_delta_m": 0.3159426189712189,
+          "push_survivor_delta": -1
+        },
+        "23": {
+          "mean_obstacle_distance_m": 8.7163072710945,
+          "obstacle_passes": 21,
+          "obstacle_passes_by_case": {
+            "obstacles_15mm": 8,
+            "obstacles_20mm": 7,
+            "obstacles": 5,
+            "obstacles_30mm": 1,
+            "obstacles_40mm": 0
+          },
+          "push_exposed": 8,
+          "push_survivors": 1,
+          "obstacle_distance_delta_m": -0.2526112263582885,
+          "push_survivor_delta": 0
+        },
+        "24": {
+          "mean_obstacle_distance_m": 6.845167885055563,
+          "obstacle_passes": 9,
+          "obstacle_passes_by_case": {
+            "obstacles_15mm": 5,
+            "obstacles_20mm": 3,
+            "obstacles": 1,
+            "obstacles_30mm": 0,
+            "obstacles_40mm": 0
+          },
+          "push_exposed": 8,
+          "push_survivors": 7,
+          "obstacle_distance_delta_m": 1.8839610491716616,
+          "push_survivor_delta": 1
+        },
+        "25": {
+          "mean_obstacle_distance_m": 5.867018920982752,
+          "obstacle_passes": 8,
+          "obstacle_passes_by_case": {
+            "obstacles_15mm": 5,
+            "obstacles_20mm": 1,
+            "obstacles": 2,
+            "obstacles_30mm": 0,
+            "obstacles_40mm": 0
+          },
+          "push_exposed": 8,
+          "push_survivors": 6,
+          "obstacle_distance_delta_m": 0.5334787081756742,
+          "push_survivor_delta": -2
+        }
+      }
+    },
+    "v25": {
+      "obstacles": {
+        "training_seed_distance_wins": 2,
+        "walking_screen_passes": 72,
+        "incumbent_walking_screen_passes": 67,
+        "passed": false
+      },
+      "push_450_n": {
+        "survivors": 19,
+        "training_seeds_below_floor": [
+          22,
+          23
+        ],
+        "training_seeds_below_incumbent": [
+          22,
+          24,
+          25
+        ],
+        "passed": false
+      },
+      "passes_both_gates": false,
+      "by_training_seed": {
+        "21": {
+          "mean_obstacle_distance_m": 7.748250049273796,
+          "obstacle_passes": 15,
+          "obstacle_passes_by_case": {
+            "obstacles_15mm": 8,
+            "obstacles_20mm": 4,
+            "obstacles": 3,
+            "obstacles_30mm": 0,
+            "obstacles_40mm": 0
+          },
+          "push_exposed": 8,
+          "push_survivors": 5,
+          "obstacle_distance_delta_m": -1.0573251655675264,
+          "push_survivor_delta": 3
+        },
+        "22": {
+          "mean_obstacle_distance_m": 10.199468848324093,
+          "obstacle_passes": 26,
+          "obstacle_passes_by_case": {
+            "obstacles_15mm": 7,
+            "obstacles_20mm": 6,
+            "obstacles": 7,
+            "obstacles_30mm": 6,
+            "obstacles_40mm": 0
+          },
+          "push_exposed": 8,
+          "push_survivors": 1,
+          "obstacle_distance_delta_m": 0.6006805405369384,
+          "push_survivor_delta": -4
+        },
+        "23": {
+          "mean_obstacle_distance_m": 8.205635038497324,
+          "obstacle_passes": 19,
+          "obstacle_passes_by_case": {
+            "obstacles_15mm": 8,
+            "obstacles_20mm": 6,
+            "obstacles": 2,
+            "obstacles_30mm": 3,
+            "obstacles_40mm": 0
+          },
+          "push_exposed": 8,
+          "push_survivors": 1,
+          "obstacle_distance_delta_m": -0.7632834589554651,
+          "push_survivor_delta": 0
+        },
+        "24": {
+          "mean_obstacle_distance_m": 4.516181648651859,
+          "obstacle_passes": 5,
+          "obstacle_passes_by_case": {
+            "obstacles_15mm": 3,
+            "obstacles_20mm": 2,
+            "obstacles": 0,
+            "obstacles_30mm": 0,
+            "obstacles_40mm": 0
+          },
+          "push_exposed": 7,
+          "push_survivors": 5,
+          "obstacle_distance_delta_m": -0.44502518723204254,
+          "push_survivor_delta": -1
+        },
+        "25": {
+          "mean_obstacle_distance_m": 5.657160010321582,
+          "obstacle_passes": 7,
+          "obstacle_passes_by_case": {
+            "obstacles_15mm": 4,
+            "obstacles_20mm": 2,
+            "obstacles": 1,
+            "obstacles_30mm": 0,
+            "obstacles_40mm": 0
+          },
+          "push_exposed": 8,
+          "push_survivors": 7,
+          "obstacle_distance_delta_m": 0.3236197975145041,
+          "push_survivor_delta": -1
+        }
+      }
+    }
+  }
+}
