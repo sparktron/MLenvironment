@@ -178,8 +178,9 @@ def test_followup_scores_both_pushes_against_same_seed_flat(
 
     monkeypatch.setitem(globals_, "_walker_episode", episode)
     cfg = {"environment": {"type": "walker_bullet"}, "experiment_name": "test"}
-    result = benchmark.run_benchmark(cfg, checkpoint, protocol=2)
+    result = benchmark.run_benchmark(cfg, checkpoint, protocol=2, seeds=(32001,))
     assert result["protocol_version"] == 2
+    assert result["seeds"] == (32001,)
     for name, offset in (("push", 0.18), ("push_strong", 0.45)):
         push = result["walker"][name]["checkpoint"]["summary"]["push"]
         assert push["exposed"] == push["complete_lateral_pairs"] == 1

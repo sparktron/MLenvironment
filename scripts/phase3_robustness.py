@@ -288,9 +288,14 @@ def _checkpoint_hashes(path: Path) -> dict[str, str | None]:
 
 
 def run_benchmark(
-    cfg: dict[str, Any], checkpoint: Path, *, protocol: int = PROTOCOL_VERSION
+    cfg: dict[str, Any],
+    checkpoint: Path,
+    *,
+    protocol: int = PROTOCOL_VERSION,
+    seeds: tuple[int, ...] | None = None,
 ) -> dict[str, Any]:
     """Run one policy alongside the fixed negative and positive controls."""
+    seeds = seeds or SEEDS
     if cfg["environment"]["type"] != "walker_bullet":
         raise ValueError("The Phase 3 checkpoint must use walker_bullet")
     terrains = WALKER_PROTOCOLS[protocol]
@@ -325,7 +330,7 @@ def run_benchmark(
             results[scenario] = {}
             for name, policy in policies.items():
                 rows = []
-                for seed in SEEDS:
+                for seed in seeds:
                     lateral = (
                         []
                         if name == "checkpoint" and (scenario == "flat" or force_steps)
@@ -358,7 +363,7 @@ def run_benchmark(
         "experiment_name": cfg["experiment_name"],
         "checkpoint": str(path),
         "provenance": hashes,
-        "seeds": SEEDS,
+        "seeds": seeds,
         "episode_steps": EPISODE_STEPS,
         "control_timestep_s": sim.control_timestep,
         "recovery_protocol": {
@@ -380,11 +385,18 @@ def main() -> None:
     parser.add_argument(
         "--protocol", type=int, choices=WALKER_PROTOCOLS, default=PROTOCOL_VERSION
     )
+    parser.add_argument(
+        "--first-seed",
+        type=int,
+        default=SEEDS[0],
+        help="first of eight consecutive evaluation seeds",
+    )
     parser.add_argument("--checkpoint", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
     cfg = to_container(load_config(args.config_name, str(DEFAULT_CONFIG_DIR)))
-    result = run_benchmark(cfg, args.checkpoint, protocol=args.protocol)
+    seeds = tuple(range(args.first_seed, args.first_seed + len(SEEDS)))
+    result = run_benchmark(cfg, args.checkpoint, protocol=args.protocol, seeds=seeds)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
     print(f"Wrote {args.output}")
