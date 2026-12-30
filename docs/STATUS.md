@@ -238,8 +238,12 @@ than v23, 3/5 seeds win, none loses, and every retention check passes. The new
 mix is **not** credited: v25 − v24 is +0.04 [−0.07, +0.15]. v24 meets the same
 numeric gate on these episodes and falls slightly less than v25 under pushes
 (reported, not scored). On a fresh Phase 4 panel v25 **failed both promotion
-gates**, so v23 remains the incumbent there. No next experiment is registered. Evidence is in
+gates**, so v23 remains the incumbent there. Evidence is in
 `docs/experiments/v25_obstacle_half/`.
+
+**v26 pre-registered (2026-12-30), not built or trained.** From v25, four
+workers move from obstacles to 375 N pushes, with a matched control at 180 N.
+The primary is survival at 450 N, which stays out of training.
 
 Research decisions the 2026-11-14 review raised and left to the owner: whether
 lateral push recovery is in scope (the robot has no hip roll; v14 assumes yes

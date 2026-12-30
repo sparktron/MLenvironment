@@ -7343,3 +7343,142 @@ v24 passes the obstacle gate again (4/5 wins, 80 passes) but fails the push
 gate. v25 stays the training base under its own registered rule. Together
 with the lack of mix credit, this weakens the case that v25 is a better
 walker than v24.
+
+## 2026-12-30 — v26: stronger pushes for four workers (pre-registration)
+
+**Question.** No family has passed the Phase 4 push gate at 450 N, and training
+has only used 180 N pushes. Does training four workers on 375 N pushes raise
+450 N survival, without losing the obstacle course or other skills?
+
+**Disclosure.** Designed after seeing every v25 result, both Phase 4 panels and
+the pilot below. 450 N is the known failure, so this targets a measured gate.
+450 N itself stays out of training.
+
+**Pilot (exploratory, existing v25 checkpoints, no training).** One push after
+400 steps, 16 deterministic episodes per seed and force. Survivors of the
+60-step recovery window:
+
+| Seed | 300 N | 375 N | 450 N (Phase 4 panel, 8 episodes) |
+|---|---|---|---|
+| 21 | 15/16 | 10/16 | 5/8 |
+| 22 | 9/16 | 4/16 | 1/8 |
+| 23 | 12/16 | 6/16 | 1/8 |
+| 24 | 16/16 | 11/16 | 5/8 |
+| 25 | 15/16 | 9/16 | 7/8 |
+| All | 67/80 | 40/80 | 19/40 |
+
+On the training schedule (a push every 120 steps) at 450 N, all 40 stochastic
+episodes fell, after 143–307 steps on average by seed. A wider pilot with more
+forces and families was stopped by a time limit while other jobs held the CPU.
+It saved no results. Rows and script: `docs/experiments/v26_strong_push/pilot/`.
+
+**Why 375 N.** v25 survives it about half the time, so both outcomes are common
+and there is something to learn. At 300 N three seeds have almost nothing left
+to gain. Training at 450 N would put the gate's own condition in training.
+
+**Design.** Two new arms, seeds 21–25, both resumed from the seed-matched v25
+final model and normalizer for 5M requested steps (5,001,216 actual):
+
+| Workers | v25 | v26 | v26 control |
+|---|---|---|---|
+| 180 N push, v18 teacher | 8 | 8 | 8 |
+| Push, no teacher | – | 4 at **375 N** | 4 at 180 N |
+| Uneven | 4 | 4 | 4 |
+| Repeated 3 cm boxes | 12 | 8 | 8 |
+
+Names are `walker_reward_v26_strong_push` and
+`walker_reward_v26_strong_push_control`. The arms differ only in that force.
+The new pushes keep the 180 N schedule (start step 60, every 120 steps, 0.1 s).
+Each four-worker group is 833,536 transitions per seed. Teacher strength,
+reward, PPO settings and the other terrain specs are v25's. Only final
+checkpoints count, and the control cannot be adopted.
+
+- The teacher does not act on the 375 N workers. v18 was trained at 180 N, so
+  matching it there could hold the student to a policy that falls.
+- The four workers come from obstacles. Extra obstacle workers showed no
+  measurable benefit twice, and 8 is v24's count.
+- The control exists because v24 and v25 could not separate a mix change from
+  5M more steps without a matched arm.
+
+**Evaluation.** Policies v25, v26 control and v26, all from one commit with
+clean `src/` and `scripts/`.
+
+- *450 N survival:* the Phase 3 `push_strong` case unchanged (flat, one 450 N
+  push after 400 steps, deterministic), 200 episodes per policy and seed on
+  evaluation seeds 40001–40200. An episode that falls before the push counts as
+  not surviving, as in the Phase 4 gate.
+- *Everything else:* v25's conditions and protocol on two fresh blocks,
+  `17_000_000 + 1000 * seed` and `18_000_000 + 1000 * seed`, 400 stochastic
+  episodes per policy, seed, condition and block.
+
+**Decision rules.** Intervals are 95% from 2,000 paired bootstrap draws within
+seed (RNG seed 0).
+
+- **Primary: 450 N survival, v26 − v25.** A seed wins when its interval is
+  entirely above 0 and loses when entirely below 0.
+  - *Refuted:* 0–1 seeds win, or the pooled difference is ≤ 0. Checked first.
+  - *Holds:* at least 3/5 seeds win, none loses, and the pooled difference is
+    at least +15 points.
+  - *Inconclusive:* anything else.
+- **Force credit: 450 N survival, v26 − control.** Credited if the pooled
+  interval is entirely above 0 and at least 4/5 seeds are positive. Otherwise a
+  gain is not attributed to the force. This does not affect adoption.
+- **Retention, against v25.** v25's checks unchanged: for push_180,
+  push_strong (240 N), push_timing, uneven, forced lift and course falls, the
+  pooled paired fall difference has an upper end of at most +5 points and no
+  seed's Wilson interval lies entirely above v25's. For flat, at least 4/5
+  seeds have falls within +10 points and displacement at least 90% of v25's.
+- **Course retention, new.** Boxes cleared on the 3 cm course, v26 − v25: the
+  lower end of the pooled interval must be at least −0.3 boxes. Course falls
+  alone would miss a loss, because v25 already falls in 87% of those episodes.
+- **Adoption.** v26 replaces v25 as the training base only if the primary holds
+  and every retention check passes.
+
+**Power.** Simulated with v25's panel survival per seed as the baseline and
+survival capped at 97%, a true +20 points in every seed passes the primary 98%
+of the time, +15 passes 44% and +10 about 1%. This counts episode noise only,
+not run-to-run training variation.
+
+**Phase 4 promotion is separate.** If v26 is adopted, it is run once against
+v23 on a fresh panel, evaluation seeds 33001–33008, under the version 1 gates.
+That gate is hard to pass on eight episodes: with v23 at its two-panel survival
+rates, a policy surviving 80% in every seed passes the push gate about 31% of
+the time, and 90% about 62%. A failed gate would not undo adoption.
+
+**Confounds, stated in advance.**
+
+- v26 − v25 changes force, push share, obstacle share and steps together. Only
+  v26 − control isolates force.
+- Each arm is one training run per seed. Credit covers episode noise, not how
+  much a rerun would vary.
+- Workers at 375 N fall more, so they hold more early-episode data.
+- PPO shares minibatches across workers, so 375 N gradients can affect every
+  skill.
+- The robot has no hip roll, which may limit lateral recovery. Seeds 24 and 25
+  often survive 450 N already, so the limit is not absolute.
+
+**Priors, stated before any v26 checkpoint exists:**
+
+| Prediction | Prior |
+|---|---|
+| Primary holds | ~45% |
+| Primary refuted | ~30% |
+| Force credited over control | ~60% |
+| 180 N, 240 N and timing retention all pass | ~85% |
+| Course falls and boxes-cleared retention pass | ~60% |
+| Uneven, forced lift and flat retention all pass | ~75% |
+| v26 adopted | ~25% |
+| v26 passes both Phase 4 gates, if adopted | ~10% |
+
+**What follows each outcome.** *Adopted and credited:* v26 becomes the base and
+goes to the Phase 4 panel. *Adopted, not credited:* the same, with the gain put
+down to push share, steps or run variation. *Primary holds but retention
+fails:* v25 stays, and the next question is protecting the lost skill.
+*Refuted:* push force in training is not the limit at this exposure, and the
+next look is at the falls themselves, including the missing hip roll.
+*Inconclusive:* v25 stays, with no seeds or episodes added.
+
+**Next.** Build the two configs, launcher, evaluator and scorer with tests and
+a smoke run, then freeze them in one commit. The teacher callback must accept
+the fourth worker group. No v26 training starts before that. Nothing has been
+built or trained yet.
