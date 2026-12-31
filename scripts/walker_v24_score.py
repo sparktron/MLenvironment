@@ -105,7 +105,9 @@ def merge(blocks):
     return {
         seed: {
             policy: {
-                cond: [r for block in blocks.values() for r in block[seed][policy][cond]]
+                cond: [
+                    r for block in blocks.values() for r in block[seed][policy][cond]
+                ]
                 for cond in CONDITIONS
             }
             for policy in next(iter(blocks.values()))[seed]
@@ -137,13 +139,13 @@ def box_difference(records, candidate, reference, seeds=SEEDS):
     }
 
 
-def gate_verdict(wins, losses, pooled, by_block):
+def gate_verdict(wins, losses, pooled, by_block=(), minimum=MIN_BOXES):
     if len(wins) <= 1 or pooled <= 0:
         return "refuted"
     if (
         len(wins) >= MIN_SEED_WINS
         and not losses
-        and pooled >= MIN_BOXES
+        and pooled >= minimum
         and all(value > 0 for value in by_block)
     ):
         return "holds"
@@ -168,10 +170,10 @@ def course_gate(blocks, records, candidate=CANDIDATE):
     }
 
 
-def retention_checks(records, per_seed, candidate=CANDIDATE):
+def retention_checks(records, per_seed, candidate=CANDIDATE, reference=REFERENCE):
     flat_passes = []
     for seed, scores in per_seed.items():
-        flat, ref = scores[candidate]["flat"], scores[REFERENCE]["flat"]
+        flat, ref = scores[candidate]["flat"], scores[reference]["flat"]
         episodes = len(records[seed][candidate]["flat"])
         if (
             100 * (flat["falls"] - ref["falls"]) / episodes <= 10
@@ -180,12 +182,12 @@ def retention_checks(records, per_seed, candidate=CANDIDATE):
             flat_passes.append(seed)
     checks = {"flat": {"passes": len(flat_passes) >= 4, "passing_seeds": flat_passes}}
     for condition in RETENTION:
-        pooled = difference(records, condition, candidate, REFERENCE)
+        pooled = difference(records, condition, candidate, reference)
         regressed = [
             seed
             for seed, scores in per_seed.items()
             if scores[candidate][condition]["ci95"][0]
-            > scores[REFERENCE][condition]["ci95"][1]
+            > scores[reference][condition]["ci95"][1]
         ]
         checks[condition] = {
             "passes": pooled["ci95"][1] <= MAX_FALL_INCREASE and not regressed,

@@ -29,18 +29,18 @@ TRAINING_CODE = ("src", "scripts/walker_train_obstacle_teacher.py")
 CONFIG_FILE = f"src/rl_framework/configs/experiments/{CONFIG}.yaml"
 
 
-def check_training_code():
-    """Refuse training code that differs from v24's, other than v25's config."""
+def check_training_code(commit=V24_COMMIT, allowed=(CONFIG_FILE,)):
+    """Refuse training code that differs from `commit`, other than `allowed`."""
     changed = subprocess.run(
-        ["git", "diff", "--name-only", V24_COMMIT, "--", *TRAINING_CODE],
+        ["git", "diff", "--name-only", commit, "--", *TRAINING_CODE],
         cwd=ROOT,
         check=True,
         capture_output=True,
         text=True,
     ).stdout.split()
-    changed = [name for name in changed if name != CONFIG_FILE]
+    changed = [name for name in changed if name not in allowed]
     if changed:
-        raise RuntimeError(f"Training code changed since v24: {changed}")
+        raise RuntimeError(f"Training code changed since {commit}: {changed}")
 
 
 def main():

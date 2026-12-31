@@ -86,6 +86,12 @@ def _synchronous_pulse(obs: np.ndarray, step: int) -> np.ndarray:
     return action
 
 
+def _force_steps(terrain: dict[str, Any], sim: SimConfig) -> int:
+    """Control steps the push force spans."""
+    ticks = max(1, round(terrain["push_recovery"]["duration_s"] / sim.timestep))
+    return (ticks + max(1, sim.frame_skip) - 1) // max(1, sim.frame_skip)
+
+
 def _recovery(
     velocity: list[float], push_index: int | None, force_steps: int, fell: bool
 ) -> dict[str, Any]:
@@ -323,8 +329,7 @@ def run_benchmark(
             )
         force_steps = 0
         if terrain["preset"] == "push_recovery":
-            ticks = max(1, round(terrain["push_recovery"]["duration_s"] / sim.timestep))
-            force_steps = (ticks + max(1, sim.frame_skip) - 1) // max(1, sim.frame_skip)
+            force_steps = _force_steps(terrain, sim)
         env = diagnostics._evaluation_env(cfg, path, 1)
         try:
             results[scenario] = {}
