@@ -241,9 +241,13 @@ numeric gate on these episodes and falls slightly less than v25 under pushes
 gates**, so v23 remains the incumbent there. Evidence is in
 `docs/experiments/v25_obstacle_half/`.
 
-**v26 pre-registered (2026-12-30), tools frozen at `cfcd711`, both arms trained at `373df73`, not evaluated.** From v25, four
-workers move from obstacles to 375 N pushes, with a matched control at 180 N.
-The primary is survival at 450 N, which stays out of training.
+**v26 result (2026-12-31): not adopted; v25 stays the training base.** From
+v25, four workers moved from obstacles to 375 N pushes, with a matched control
+at 180 N. Survival at 450 N rose by only +3.4 points [+0.7, +6.3] over v25, with
+2/5 seeds winning, against a registered floor of +15: inconclusive by rule. The
+push force **is** credited, +5.5 [+2.9, +8.2] over the control. Retention failed
+in seed 22 (push timing and 3 cm course falls). Evidence is in
+`docs/experiments/v26_strong_push/`.
 
 Research decisions the 2026-11-14 review raised and left to the owner: whether
 lateral push recovery is in scope (the robot has no hip roll; v14 assumes yes

@@ -7497,3 +7497,67 @@ are those registered above. Checks before freezing:
   old behaviour; re-scoring v24 and v25 gave byte-identical results.
 - The teacher's per-worker check sees the terrain name, not the force, so a
   test checks that the workers are built with 180 N and 375 N (or 180 N).
+
+### 2026-12-31 — v26: result (addendum)
+
+**The primary is inconclusive and two retention checks fail: v26 is not adopted
+and v25 stays the training base. The push force is credited.** All ten runs
+trained at 373df73 from 40,009,728 to 45,010,944 steps, with finite weights. All
+45 evaluation outputs ran at fe03159 (same `src/` and `scripts/` as the frozen
+tools) and passed the scorer's provenance and seed checks. A separate count
+from the raw episodes matches the survivor, fall and boxes-cleared totals.
+
+**Primary, 450 N survivors of 200 (differences in points).**
+
+| Seed | v25 | control | v26 | v26 − v25 [95%] | Win | v26 − control [95%] |
+|---|---|---|---|---|---|---|
+| 21 | 55 | 46 | 62 | +3.5 [−4.0, +10.5] | no | +8.0 [+1.0, +15.0] |
+| 22 | 44 | 33 | 52 | +4.0 [−3.0, +11.0] | no | +9.5 [+2.0, +16.5] |
+| 23 | 2 | 3 | 14 | +6.0 [+2.5, +9.5] | yes | +5.5 [+1.5, +9.5] |
+| 24 | 81 | 71 | 75 | −3.0 [−10.0, +3.5] | no | +2.0 [−5.5, +9.0] |
+| 25 | 93 | 101 | 106 | +6.5 [+2.0, +11.0] | yes | +2.5 [−2.0, +6.5] |
+| Pooled | 27.5% | 25.4% | 30.9% | +3.4 [+0.7, +6.3] | | +5.5 [+2.9, +8.2] |
+
+Two seeds win and none loses, so the rule gives inconclusive, not refuted. The
+size is not in doubt, though: the upper bound of +6.3 is far below the +15
+floor. Seed 23 still survives only 7% of 450 N pushes.
+
+**Force credit: yes.** The pooled interval is above 0 and all five seeds are
+positive. Part of the gap is the control sitting below v25 (−2.1 [−4.7, +0.6],
+not clear of 0), so the credited +5.5 is not the gain over v25.
+
+**Fall differences** (points, both blocks; only v26 − v25 was scored):
+
+| Condition | v26 − v25 | v26 − control | control − v25 | Check |
+|---|---|---|---|---|
+| flat | −0.5 [−0.9, −0.1] | −0.3 [−0.6, +0.1] | −0.2 [−0.6, +0.2] | pass (5/5) |
+| uneven | −0.9 [−1.5, −0.2] | −0.8 [−1.5, −0.1] | −0.1 [−0.8, +0.7] | pass |
+| push_180 | −0.5 [−1.4, +0.4] | +0.1 [−0.7, +0.9] | −0.6 [−1.4, +0.2] | pass |
+| push_strong (240 N) | −2.6 [−4.3, −0.9] | −2.3 [−4.0, −0.6] | −0.3 [−2.0, +1.5] | pass |
+| push_timing | −0.3 [−1.3, +0.6] | −0.2 [−1.2, +0.8] | −0.1 [−1.1, +0.8] | **fail**, seed 22 |
+| forced lift | −1.1 [−1.9, −0.4] | −0.2 [−0.9, +0.5] | −0.9 [−1.7, −0.1] | pass |
+| course falls | +2.0 [+0.7, +3.3] | +0.9 [−0.4, +2.2] | +1.2 [−0.0, +2.4] | **fail**, seed 22 |
+
+Boxes cleared: 3.27 (v25), 3.19 (control), 3.11 (v26). v26 − v25 is −0.16
+[−0.27, −0.05], inside the −0.3 limit, so that check passes.
+
+**Both failures are seed 22.** Every pooled fall limit is met. Seed 22's Wilson
+intervals sit entirely above v25's: push timing 98 falls of 800 against 54, and
+course falls 492 against 415. The control did not clearly regress there (61
+and 452). With one run per arm and seed, this cannot separate the push force
+from run variation. Neither failure affects the primary, so v26 would not have
+been adopted without them.
+
+**Priors.** Primary holds (~45%): no; refuted (~30%): no. Force credited
+(~60%): yes. All push retention (~85%): failed, on push timing. Course retention
+(~60%): failed. Uneven, lift and flat (~75%): passed. Adopted (~25%): no. The
+45% on the primary was too high: the pilot showed v25 surviving about half of
+375 N pushes, but training on them moved 450 N survival very little.
+
+**What follows, as registered.** v25 stays, with no seeds or episodes added. No
+Phase 4 panel was run, since it was conditional on adoption. Four workers at
+375 N give a real but small effect, and this result does not say whether more
+exposure, more force or the missing hip roll is the limit. Evidence is in
+`docs/experiments/v26_strong_push/` (`scores.json`; manifest sha256 5ced1d0c…).
+Final models of both arms are backed up with SHA256SUMS under
+`~/checkpoint_backups/MLenvironment/`.
