@@ -7482,3 +7482,18 @@ next look is at the falls themselves, including the missing hip roll.
 a smoke run, then freeze them in one commit. The teacher callback must accept
 the fourth worker group. No v26 training starts before that. Nothing has been
 built or trained yet.
+
+**Tools frozen, 2026-12-30, at `cfcd711`.** No full v26 run exists yet. The
+launcher is `scripts/walker_train_v26.py --arm strong|control`, the evaluator
+`scripts/walker_v26_evaluation.py` (`--survival` for the 450 N primary,
+`--block` for the rest) and the scorer `scripts/walker_v26_score.py`. The rules
+are those registered above. Checks before freezing:
+
+- Both arms completed a two-rollout smoke run on seed 21, and each evaluation
+  mode a two-episode smoke run off the registered seeds.
+- On Phase 4's seeds 32001–32008, the 450 N evaluator reproduced the recorded
+  v25 seed 21 rows exactly.
+- The v24 scorer and v25 launcher gained parameters whose defaults keep their
+  old behaviour; re-scoring v24 and v25 gave byte-identical results.
+- The teacher's per-worker check sees the terrain name, not the force, so a
+  test checks that the workers are built with 180 N and 375 N (or 180 N).

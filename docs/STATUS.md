@@ -241,7 +241,7 @@ numeric gate on these episodes and falls slightly less than v25 under pushes
 gates**, so v23 remains the incumbent there. Evidence is in
 `docs/experiments/v25_obstacle_half/`.
 
-**v26 pre-registered (2026-12-30), not built or trained.** From v25, four
+**v26 pre-registered (2026-12-30), tools frozen at `cfcd711`, not trained.** From v25, four
 workers move from obstacles to 375 N pushes, with a matched control at 180 N.
 The primary is survival at 450 N, which stays out of training.
 
