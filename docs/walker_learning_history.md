@@ -7561,3 +7561,77 @@ exposure, more force or the missing hip roll is the limit. Evidence is in
 `docs/experiments/v26_strong_push/` (`scores.json`; manifest sha256 5ced1d0c…).
 Final models of both arms are backed up with SHA256SUMS under
 `~/checkpoint_backups/MLenvironment/`.
+
+## 2026-12-31 — Why v25 and v26 fall at 450 N (diagnostic, exploratory)
+
+No training. The question from the v26 result: is the limit too little
+strong-push training, too little force, or the missing hip roll? These episodes
+had already been scored, so nothing here is a registered test.
+
+**Method.** `diagnostic.py` replays the first 100 of the registered 450 N
+episodes per seed for v25 and v26 (999 usable; one fell before the push) and
+changes one thing at the push. `phase.py` then repeats 450 N pushes at nine
+start steps (401 to 433, every 4) in both directions, 20 episodes per seed, and
+runs the policy reflected left-to-right (10 episodes per seed). Replays match
+the registered survival outcome in every usable episode.
+
+**Findings**
+
+1. **The registered 450 N case tests one moment of the gait.** The gait clock
+   starts at zero and the push always comes at step 401, so it always lands at
+   phase ~0.5, in right stance or flight. There, pushes toward −y are survived
+   53.7% of the time and pushes toward +y 2.7% (pooled v25 and v26). The
+   headline score is mostly the −y half.
+2. **Direction and timing both matter.** Over all nine timings, −y against +y
+   is 36% against 16% for v25 and 40% against 19% for v26. Pooled survival for
+   +y ranges from 2.5% to 37.5% with timing.
+3. **The left-right gap is learned, not physical.** The body is mirror
+   symmetric. Reflecting the whole policy swaps the sides: v25 goes from
+   +y 16 / −y 36 to +y 34 / −y 16, and v26 from 19 / 40 to 39 / 19. The clearest
+   case is v26 seed 25, which survives 93% of −y pushes and 16% of +y pushes;
+   reflected, it survives 91% of +y and 15% of −y. This body, without hip roll,
+   can therefore survive 450 N from either side.
+4. **Training exposure does not explain the gap.** Training pushes choose
+   either side with equal probability, and their schedule (every 120 steps
+   against an 18.6-step cycle) spreads over the gait cycle. Why each policy
+   settles on a strong side is unknown.
+5. **Recovery skill differs by seed.** At the push, handing the same state to
+   seed 25's network lifts seed 23 from 1% to 50% (v25) and from 4% to 55%
+   (v26). Seed 23's network drops every other seed to 2–18%. Seed 23's weakness
+   is mainly in its response, not in the state it is pushed in.
+6. **What survivors do.** Within a policy and seed, survivors step their foot
+   outward in the push direction: 0.16 m against 0.04 m for fallers 0.4 s after
+   the push (AUC 0.90). Every fall is toward the push. This is a description of
+   survival, not a proven cause.
+7. **Survival falls steeply with force.** At the registered timing, +y survival
+   is 96 / 69 / 26 / 2.7% at 225 / 300 / 375 / 450 N; −y is
+   99.6 / 97 / 84 / 54%.
+
+**Ruled out or weakened**
+
+- *Missing hip roll as the limit at 450 N:* refuted for the sampled timings by
+  finding 3. Hip roll might still help; it is not required.
+- *A rigid-tipping limit near 340–350 N* (my estimate before the runs): refuted
+  by the same result. Stepping makes the estimate inapplicable.
+- *Nothing could save the +y falls:* at the registered timing only 26% of +y
+  episodes are survived by the policy, by any of 8 noisy draws or by any other
+  seed's network, against 98.5% for −y. That first looked like a body limit.
+  It reflects that all ten policies share the weak side at that moment.
+
+**What reflection cannot do.** Switching to the reflected policy only when the
+push lands is weaker than reflecting the whole episode: v26 seed 25 reaches 60%
+on its weak side, not 91%, and seeds 22 and 23 gain little. It is not a
+deployable fix. Seeds 22 and 23 are weak on both sides (at most 17%), so
+symmetry alone would not repair them.
+
+**Limits.** Ten policies from five seeds, and v26 descends from v25. Reflected
+runs start the gait clock half a cycle off and lose 2.7% of episodes before the
+push. A planned zero-action standing control was dropped: the body falls
+without a push.
+
+**Recommendation for v27 (not registered).** Train for left-right symmetry,
+for example by adding reflected samples to each PPO update, before trying more
+force or a hip-roll joint. It changes neither the body nor checkpoint
+compatibility. Score both push directions over several gait phases, because the
+step-401 case hides most of the weakness. Evidence and scripts are in
+`docs/experiments/v26_450N_fall_diagnostic_2026-12-31/`.

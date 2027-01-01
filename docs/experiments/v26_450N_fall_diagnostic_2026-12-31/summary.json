@@ -1,0 +1,393 @@
+{
+ "v25_21": {
+  "episodes": 100,
+  "own": 33.0,
+  "sagittal": 56.0,
+  "force_225": 99.0,
+  "force_300": 82.0,
+  "force_375": 57.0,
+  "noisy_mean": 30.2,
+  "handover": {
+   "22": 29.0,
+   "23": 2.0,
+   "24": 49.0,
+   "25": 48.0
+  },
+  "falls": 67,
+  "falls_saved_by_noise": 20,
+  "falls_saved_by_handover": 34,
+  "falls_saved_by_either": 34
+ },
+ "v25_22": {
+  "episodes": 100,
+  "own": 23.0,
+  "sagittal": 69.0,
+  "force_225": 98.0,
+  "force_300": 67.0,
+  "force_375": 46.0,
+  "noisy_mean": 19.6,
+  "handover": {
+   "21": 29.0,
+   "23": 4.0,
+   "24": 33.0,
+   "25": 49.0
+  },
+  "falls": 77,
+  "falls_saved_by_noise": 26,
+  "falls_saved_by_handover": 35,
+  "falls_saved_by_either": 35
+ },
+ "v25_23": {
+  "episodes": 100,
+  "own": 1.0,
+  "sagittal": 56.0,
+  "force_225": 96.0,
+  "force_300": 80.0,
+  "force_375": 31.0,
+  "noisy_mean": 3.2,
+  "handover": {
+   "21": 30.0,
+   "22": 18.0,
+   "24": 24.0,
+   "25": 50.0
+  },
+  "falls": 99,
+  "falls_saved_by_noise": 13,
+  "falls_saved_by_handover": 60,
+  "falls_saved_by_either": 61
+ },
+ "v25_24": {
+  "episodes": 99,
+  "own": 40.4,
+  "sagittal": 71.7,
+  "force_225": 100.0,
+  "force_300": 96.0,
+  "force_375": 68.7,
+  "noisy_mean": 41.5,
+  "handover": {
+   "21": 43.4,
+   "22": 41.4,
+   "23": 13.1,
+   "25": 51.5
+  },
+  "falls": 59,
+  "falls_saved_by_noise": 32,
+  "falls_saved_by_handover": 15,
+  "falls_saved_by_either": 32
+ },
+ "v25_25": {
+  "episodes": 100,
+  "own": 52.0,
+  "sagittal": 74.0,
+  "force_225": 100.0,
+  "force_300": 97.0,
+  "force_375": 72.0,
+  "noisy_mean": 50.4,
+  "handover": {
+   "21": 33.0,
+   "22": 47.0,
+   "23": 3.0,
+   "24": 39.0
+  },
+  "falls": 48,
+  "falls_saved_by_noise": 6,
+  "falls_saved_by_handover": 6,
+  "falls_saved_by_either": 8
+ },
+ "v26_21": {
+  "episodes": 100,
+  "own": 34.0,
+  "sagittal": 55.0,
+  "force_225": 93.0,
+  "force_300": 74.0,
+  "force_375": 50.0,
+  "noisy_mean": 27.6,
+  "handover": {
+   "22": 33.0,
+   "23": 4.0,
+   "24": 38.0,
+   "25": 51.0
+  },
+  "falls": 66,
+  "falls_saved_by_noise": 14,
+  "falls_saved_by_handover": 23,
+  "falls_saved_by_either": 25
+ },
+ "v26_22": {
+  "episodes": 100,
+  "own": 20.0,
+  "sagittal": 62.0,
+  "force_225": 97.0,
+  "force_300": 71.0,
+  "force_375": 50.0,
+  "noisy_mean": 20.4,
+  "handover": {
+   "21": 24.0,
+   "23": 2.0,
+   "24": 35.0,
+   "25": 52.0
+  },
+  "falls": 80,
+  "falls_saved_by_noise": 33,
+  "falls_saved_by_handover": 45,
+  "falls_saved_by_either": 46
+ },
+ "v26_23": {
+  "episodes": 100,
+  "own": 4.0,
+  "sagittal": 61.0,
+  "force_225": 99.0,
+  "force_300": 83.0,
+  "force_375": 41.0,
+  "noisy_mean": 4.9,
+  "handover": {
+   "21": 31.0,
+   "22": 17.0,
+   "24": 26.0,
+   "25": 55.0
+  },
+  "falls": 96,
+  "falls_saved_by_noise": 18,
+  "falls_saved_by_handover": 62,
+  "falls_saved_by_either": 64
+ },
+ "v26_24": {
+  "episodes": 100,
+  "own": 42.0,
+  "sagittal": 69.0,
+  "force_225": 100.0,
+  "force_300": 98.0,
+  "force_375": 78.0,
+  "noisy_mean": 39.4,
+  "handover": {
+   "21": 41.0,
+   "22": 42.0,
+   "23": 18.0,
+   "25": 53.0
+  },
+  "falls": 58,
+  "falls_saved_by_noise": 30,
+  "falls_saved_by_handover": 16,
+  "falls_saved_by_either": 30
+ },
+ "v26_25": {
+  "episodes": 100,
+  "own": 58.0,
+  "sagittal": 81.0,
+  "force_225": 100.0,
+  "force_300": 96.0,
+  "force_375": 85.0,
+  "noisy_mean": 55.0,
+  "handover": {
+   "21": 37.0,
+   "22": 44.0,
+   "23": 6.0,
+   "24": 38.0
+  },
+  "falls": 42,
+  "falls_saved_by_noise": 8,
+  "falls_saved_by_handover": 7,
+  "falls_saved_by_either": 15
+ },
+ "mechanics": {
+  "v_before": {
+   "survived": -0.134,
+   "fell": 0.045,
+   "auc": 0.13
+  },
+  "dv": {
+   "survived": 0.758,
+   "fell": 0.65,
+   "auc": 0.79
+  },
+  "v_end": {
+   "survived": 0.624,
+   "fell": 0.695,
+   "auc": 0.35
+  },
+  "capture_past_near_foot": {
+   "survived": 0.023,
+   "fell": 0.054,
+   "auc": 0.17
+  },
+  "foot_reach": {
+   "survived": 0.07,
+   "fell": 0.056,
+   "auc": 0.84
+  },
+  "tilt_end": {
+   "survived": 0.04,
+   "fell": 0.064,
+   "auc": 0.12
+  },
+  "mass": {
+   "survived": 66.4,
+   "fell": 65.924,
+   "auc": 0.59
+  },
+  "yaw_30": {
+   "survived": 0.508,
+   "fell": 0.727,
+   "auc": 0.28
+  },
+  "tilt_30": {
+   "survived": 0.135,
+   "fell": 0.376,
+   "auc": 0.05
+  },
+  "foot_step": {
+   "survived": 0.163,
+   "fell": 0.04,
+   "auc": 0.9
+  },
+  "spread_30": {
+   "survived": 0.222,
+   "fell": 0.122,
+   "auc": 0.84
+  },
+  "support": {
+   "double": [
+    0,
+    1
+   ],
+   "flight": [
+    54,
+    201
+   ],
+   "near": [
+    243,
+    435
+   ],
+   "far": [
+    10,
+    362
+   ]
+  },
+  "side": {
+   "v25_21": {
+    "1": [
+     2,
+     45
+    ],
+    "-1": [
+     31,
+     55
+    ]
+   },
+   "v25_22": {
+    "1": [
+     0,
+     45
+    ],
+    "-1": [
+     23,
+     55
+    ]
+   },
+   "v25_23": {
+    "1": [
+     0,
+     45
+    ],
+    "-1": [
+     1,
+     55
+    ]
+   },
+   "v25_24": {
+    "1": [
+     1,
+     45
+    ],
+    "-1": [
+     39,
+     54
+    ]
+   },
+   "v25_25": {
+    "1": [
+     1,
+     45
+    ],
+    "-1": [
+     51,
+     55
+    ]
+   },
+   "v26_21": {
+    "1": [
+     0,
+     45
+    ],
+    "-1": [
+     34,
+     55
+    ]
+   },
+   "v26_22": {
+    "1": [
+     1,
+     45
+    ],
+    "-1": [
+     19,
+     55
+    ]
+   },
+   "v26_23": {
+    "1": [
+     0,
+     45
+    ],
+    "-1": [
+     4,
+     55
+    ]
+   },
+   "v26_24": {
+    "1": [
+     3,
+     45
+    ],
+    "-1": [
+     39,
+     55
+    ]
+   },
+   "v26_25": {
+    "1": [
+     4,
+     45
+    ],
+    "-1": [
+     54,
+     55
+    ]
+   }
+  },
+  "fell_toward_push": 100.0,
+  "capture_past_near_foot_share": 94.3
+ },
+ "by_side": {
+  "1": {
+   "episodes": 450,
+   "own": 2.7,
+   "sagittal": 23.8,
+   "force_225": 96.4,
+   "force_300": 69.1,
+   "force_375": 26.0,
+   "handover": 4.1,
+   "own_or_any_rescue": 25.8
+  },
+  "-1": {
+   "episodes": 549,
+   "own": 53.7,
+   "sagittal": 99.6,
+   "force_225": 99.6,
+   "force_300": 96.9,
+   "force_375": 84.0,
+   "handover": 55.1,
+   "own_or_any_rescue": 98.5
+  }
+ }
+}

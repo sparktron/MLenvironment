@@ -249,6 +249,14 @@ push force **is** credited, +5.5 [+2.9, +8.2] over the control. Retention failed
 in seed 22 (push timing and 3 cm course falls). Evidence is in
 `docs/experiments/v26_strong_push/`.
 
+**450 N fall diagnostic (2026-12-31, exploratory).** The falls are mostly a
+learned left-right imbalance, not a limit of the body. v26 seed 25 survives 93%
+of pushes to one side and 16% to the other; reflected left-to-right, the same
+policy survives 91% on the weak side. Hip roll is not required at 450 N. The
+registered case also pushes at only one gait phase. Suggested v27: symmetric
+training, scored in both directions over several phases (not registered).
+Evidence is in `docs/experiments/v26_450N_fall_diagnostic_2026-12-31/`.
+
 Research decisions the 2026-11-14 review raised and left to the owner: whether
 lateral push recovery is in scope (the robot has no hip roll; v14 assumes yes
 because the owner chose the target the lateral suite measures), a multi-seed
