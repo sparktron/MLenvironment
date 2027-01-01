@@ -24,7 +24,7 @@ from walker_train_v24 import sources
 from walker_v23r_evaluation import ROOT, code_commit
 
 CONFIG = EXPERIMENT = "walker_reward_v25_obstacle_half"
-V24_COMMIT = "43faf25"  # the commit v24 trained at
+V24_COMMIT = "9726fc3"  # the commit v24 trained at
 TRAINING_CODE = ("src", "scripts/walker_train_obstacle_teacher.py")
 CONFIG_FILE = f"src/rl_framework/configs/experiments/{CONFIG}.yaml"
 

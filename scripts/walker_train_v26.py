@@ -32,7 +32,7 @@ ARMS = {
     "strong": "walker_reward_v26_strong_push",
     "control": "walker_reward_v26_strong_push_control",
 }
-V25_COMMIT = "d7a1cd8"  # the commit v25 trained at
+V25_COMMIT = "da6290f"  # the commit v25 trained at
 CONFIG_FILES = tuple(
     f"src/rl_framework/configs/experiments/{name}.yaml" for name in ARMS.values()
 )
