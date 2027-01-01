@@ -52,6 +52,17 @@ The optional `nn.` and `torch.nn.` prefixes are accepted. The existing
 mapping. Duplicate values must agree. On resume, the saved checkpoint
 provides the policy architecture and activation.
 
+## Resuming a curriculum
+
+With a curriculum enabled, keep `<model>_curriculum.json` beside its
+`.zip` when moving a checkpoint. Periodic, best, and final checkpoints each
+save their level and the cumulative curriculum overrides for that model.
+Resume applies those overrides to every training worker before the first
+reset and uses the new run's curriculum gates for any further advancement.
+The shared `curriculum.json` records the latest level reached during
+training. An older checkpoint without its own sidecar starts from the
+configured level and logs that fallback.
+
 ## Learning Quality Studies
 
 Run all three multi-seed Priority 3 matrices with their promotion-scale

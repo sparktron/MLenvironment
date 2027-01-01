@@ -29,6 +29,7 @@ from rl_framework.core.training.evaluation_workers import (
     make_seeded_vec_env,
     resolve_evaluation_workers,
 )
+from rl_framework.core.utils.checkpoint import curriculum_path_for_model
 from rl_framework.core.utils.checkpoint import (
     find_vecnormalize_path_for_model as _find_vecnormalize_path_for_model,
     validate_resume_path as _validate_resume_path,
@@ -81,17 +82,29 @@ def _algorithm_class(name: str):
         raise ValueError(f"Unsupported training.algorithm: {name!r}") from exc
 
 
-class VecNormalizeBestModelCallback(BaseCallback):
-    """Save the training normalizer beside an EvalCallback best model."""
+def _save_checkpoint_sidecars(
+    model_path: Path, vecnorm: VecNormalize | None, curriculum: CurriculumCallback | None
+) -> None:
+    if curriculum is not None:
+        curriculum.save_checkpoint(model_path)
+    else:
+        curriculum_path_for_model(model_path).unlink(missing_ok=True)
+    if vecnorm is not None:
+        vecnorm.save(str(_vecnormalize_path_for_model(model_path)))
 
-    def __init__(self, model_path: Path) -> None:
+
+class VecNormalizeBestModelCallback(BaseCallback):
+    """Save training state beside an EvalCallback best model."""
+
+    def __init__(self, model_path: Path, curriculum: CurriculumCallback | None = None) -> None:
         super().__init__(verbose=0)
         self._model_path = model_path
+        self._curriculum = curriculum
 
     def _on_step(self) -> bool:
-        vecnorm = self.model.get_vec_normalize_env()
-        if vecnorm is not None:
-            vecnorm.save(str(_vecnormalize_path_for_model(self._model_path)))
+        _save_checkpoint_sidecars(
+            self._model_path, self.model.get_vec_normalize_env(), self._curriculum
+        )
         return True
 
 
@@ -166,23 +179,31 @@ class _AdvertisedRenderModeWrapper(gym.Wrapper):
 
 
 class VecNormalizeCheckpointCallback(CheckpointCallback):
-    """Checkpoint callback that writes model-specific VecNormalize sidecars."""
+    """Periodic checkpoint callback that also saves training state."""
 
-    def __init__(self, save_freq: int, save_path: str, name_prefix: str) -> None:
+    def __init__(
+        self,
+        save_freq: int,
+        save_path: str,
+        name_prefix: str,
+        curriculum: CurriculumCallback | None = None,
+    ) -> None:
         super().__init__(
             save_freq=save_freq,
             save_path=save_path,
             name_prefix=name_prefix,
         )
+        self._curriculum = curriculum
 
     def _on_step(self) -> bool:
         should_save = self.n_calls % self.save_freq == 0
         result = super()._on_step()
         if should_save:
-            vecnorm = self.model.get_vec_normalize_env()
-            if vecnorm is not None:
-                model_path = Path(self._checkpoint_path(extension="zip"))
-                vecnorm.save(str(_vecnormalize_path_for_model(model_path)))
+            _save_checkpoint_sidecars(
+                Path(self._checkpoint_path(extension="zip")),
+                self.model.get_vec_normalize_env(),
+                self._curriculum,
+            )
         return result
 
 
@@ -370,7 +391,7 @@ def build_model(cfg, train_cfg, algorithm_name, algorithm_cls, vec_env, paths, r
 
 
 def build_callbacks(cfg, paths, spec, num_envs, algorithm_name, normalize,
-                    render_env_index, stop_event, extra_callbacks):
+                    render_env_index, stop_event, extra_callbacks, curriculum):
     train_cfg = cfg["training"]
     env_cfg = cfg["environment"]
     best_eval_env = None
@@ -381,6 +402,7 @@ def build_callbacks(cfg, paths, spec, num_envs, algorithm_name, normalize,
         ),
         save_path=str(paths.checkpoints_dir),
         name_prefix=f"{algorithm_name.lower()}_model",
+        curriculum=curriculum,
     )
     callbacks: list[BaseCallback] = [checkpoint_cb]
 
@@ -419,7 +441,7 @@ def build_callbacks(cfg, paths, spec, num_envs, algorithm_name, normalize,
         callbacks.append(
             SeededEvalCallback(
                 best_eval_env,
-                callback_on_new_best=VecNormalizeBestModelCallback(best_model_path),
+                callback_on_new_best=VecNormalizeBestModelCallback(best_model_path, curriculum),
                 n_eval_episodes=best_eval_episodes,
                 eval_freq=_callback_freq_from_timesteps(
                     int(best_model_cfg.get("eval_every", 50_000)), num_envs
@@ -443,9 +465,8 @@ def build_callbacks(cfg, paths, spec, num_envs, algorithm_name, normalize,
         callbacks.extend(spec.train_callbacks(cfg, paths, "before_curriculum"))
 
     # Curriculum learning: bump env difficulty when performance exceeds threshold.
-    curriculum_cfg = cfg.get("curriculum", {})
-    if curriculum_cfg.get("enabled", False):
-        callbacks.append(CurriculumCallback(curriculum_cfg, env_cfg, verbose=1))
+    if curriculum is not None:
+        callbacks.append(curriculum)
 
     if spec.train_callbacks:
         callbacks.extend(spec.train_callbacks(cfg, paths, "after_curriculum"))
@@ -478,6 +499,8 @@ def train(
         When provided, the model weights and optimizer state are restored and
         training continues from the saved timestep counter.  If a sibling
         ``vecnormalize.pkl`` exists, its running statistics are also restored.
+        An enabled curriculum restores its level and overrides from the
+        model-specific curriculum sidecar, when present.
     render_env_index:
         Optional rollout-worker index that alone retains the configured
         ``environment.render_mode``. The GUI uses index 0 for live frame
@@ -571,10 +594,20 @@ def train(
             cfg, train_cfg, algorithm_name, algorithm_cls, vec_env, paths, resume_from
         )
 
+        curriculum_cfg = cfg.get("curriculum", {})
+        curriculum = None
+        if curriculum_cfg.get("enabled", False):
+            curriculum = CurriculumCallback(
+                curriculum_cfg, env_cfg, verbose=1,
+                state_path=paths.checkpoints_dir / "curriculum.json",
+            )
         callbacks, best_eval_env = build_callbacks(
             cfg, paths, spec, num_envs, algorithm_name, normalize,
-            render_env_index, stop_event, extra_callbacks,
+            render_env_index, stop_event, extra_callbacks, curriculum,
         )
+        if curriculum is not None and resume_from is not None:
+            # SB3 resets the workers before its training-start callbacks run.
+            curriculum.restore_checkpoint(resume_from, vec_env)
 
         model.learn(
             total_timesteps=cfg["training"]["total_timesteps"],
@@ -583,8 +616,8 @@ def train(
         )
         final_path = paths.checkpoints_dir / "final_model"
         model.save(str(final_path))
+        _save_checkpoint_sidecars(final_path, vecnormalize_env, curriculum)
         if vecnormalize_env is not None:
-            vecnormalize_env.save(str(_vecnormalize_path_for_model(final_path)))
             vecnormalize_env.save(str(paths.checkpoints_dir / "vecnormalize.pkl"))
         registry.update_run(run_identity, status="completed", model_path=final_path)
         registry.record_artifact(

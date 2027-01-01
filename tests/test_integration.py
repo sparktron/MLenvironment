@@ -10,7 +10,11 @@ They are slower than unit tests (~5-15 s each) but still fast enough for CI.
 
 from __future__ import annotations
 
+import json
+from copy import deepcopy
 from pathlib import Path
+
+import pytest
 
 
 def _walker_cfg(
@@ -152,6 +156,87 @@ def test_walker_best_model_writes_matching_vecnorm_sidecar(tmp_path: Path) -> No
     )
     assert (checkpoints / "best_model.zip").exists()
     assert (checkpoints / "best_model_vecnormalize.pkl").exists()
+
+
+def test_walker_resume_restores_checkpoint_curriculum_before_first_reset(
+    tmp_path: Path, monkeypatch, capsys
+) -> None:
+    from rl_framework.core.training.sb3_runner import train
+    from rl_framework.physics.locomotion.walker_bullet import WalkerBulletEnv
+
+    cfg = _walker_cfg(tmp_path, timesteps=16, checkpoint_every=8)
+    cfg["training"].update(n_steps=8, batch_size=8, n_epochs=1, torch_num_threads=1)
+    cfg["environment"]["termination"]["max_steps"] = 4
+    cfg["curriculum"] = {
+        "enabled": True,
+        "level_up_threshold": -1e6,
+        "max_level": 2,
+        "level_params": {
+            1: {"terrain.preset": "uneven", "reward.target_velocity": 1.0},
+            2: {"reward.target_velocity": 1.5},
+        },
+    }
+    cfg["evaluation"]["best_model"] = {"enabled": True, "eval_every": 16, "episodes": 1}
+    final_model = train(deepcopy(cfg))
+    checkpoints = final_model.parent
+
+    def level(name: str) -> int:
+        return json.loads((checkpoints / name).read_text())["level"]
+
+    assert level("curriculum.json") == 2
+    assert level("ppo_model_8_steps_curriculum.json") == 0
+    assert level("ppo_model_16_steps_curriculum.json") == 1
+    assert level("best_model_curriculum.json") == 1
+    assert level("final_model_curriculum.json") == 2
+
+    resets = []
+    reset = WalkerBulletEnv.reset
+
+    def capture_reset(self, **kwargs):
+        obs, info = reset(self, **kwargs)
+        resets.append((self._terrain_preset, self.reward_fn.target_velocity))
+        return obs, info
+
+    monkeypatch.setattr(WalkerBulletEnv, "reset", capture_reset)
+    cases = [
+        (checkpoints / "ppo_model_16_steps.zip", "periodic", 1, "uneven", 1.0),
+        (checkpoints / "best_model", "best", 1, "uneven", 1.0),
+        (final_model, "final", 2, "uneven", 1.5),
+    ]
+    for source, variant, saved_level, terrain, speed in cases:
+        resume_cfg = deepcopy(cfg)
+        resume_cfg["output"]["run_id"] = variant
+        resume_cfg["evaluation"].pop("best_model")
+        resume_cfg["training"].update(total_timesteps=8, checkpoint_every=100)
+        resume_cfg["curriculum"]["level_up_threshold"] = 1e6
+        resets.clear()
+        train(resume_cfg, resume_from=source)
+        assert resets[0] == (terrain, speed)
+        assert resume_cfg["curriculum"]["level"] == saved_level
+        assert resume_cfg["environment"]["terrain"]["preset"] == terrain
+        assert resume_cfg["environment"]["reward"]["target_velocity"] == speed
+
+    # Simulate an older checkpoint beside newer curriculum snapshots.
+    legacy = deepcopy(resume_cfg)
+    legacy["output"]["run_id"] = "legacy"
+    legacy["curriculum"]["level"] = 1
+    legacy["environment"] = deepcopy(cfg["environment"])
+    (checkpoints / "ppo_model_8_steps_curriculum.json").unlink()
+    resets.clear()
+    train(legacy, resume_from=checkpoints / "ppo_model_8_steps")
+    assert resets[0] == ("flat", 0.5)
+    assert legacy["curriculum"]["level"] == 1
+    assert "starting from configured level 1" in capsys.readouterr().out
+
+    # An interrupted overwrite can leave a sidecar for an older model.
+    (checkpoints / "ppo_model_8_steps_curriculum.json").write_bytes(
+        (checkpoints / "final_model_curriculum.json").read_bytes()
+    )
+    legacy["output"]["run_id"] = "stale_sidecar"
+    resets.clear()
+    with pytest.raises(ValueError, match="does not match its checkpoint"):
+        train(legacy, resume_from=checkpoints / "ppo_model_8_steps")
+    assert not resets
 
 
 def _arena_cfg(tmp_path: Path, timesteps: int = 256) -> dict:

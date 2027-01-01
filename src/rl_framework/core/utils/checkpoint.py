@@ -31,6 +31,12 @@ def legacy_vecnormalize_path_for_model(model_path: str | Path) -> Path:
     return model_zip_path(model_path).with_name("vecnormalize.pkl")
 
 
+def curriculum_path_for_model(model_path: str | Path) -> Path:
+    """Return the curriculum snapshot for this exact checkpoint."""
+    path = model_zip_path(model_path)
+    return path.with_name(path.stem + "_curriculum.json")
+
+
 def find_vecnormalize_path_for_model(model_path: str | Path) -> Path | None:
     """Discover the VecNormalize file for *model_path* using a three-tier chain.
 
