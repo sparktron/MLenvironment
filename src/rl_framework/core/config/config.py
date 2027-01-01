@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import re
 import warnings
+from collections.abc import Mapping
+from copy import deepcopy
 from pathlib import Path
 from typing import Any
 
@@ -12,6 +14,23 @@ from rl_framework.core.registry import get_task, registered_tasks
 # Shipped with the package (see [tool.setuptools.package-data]); resolved from this
 # file so it works from an editable install, a wheel, or any working directory.
 DEFAULT_CONFIG_DIR = Path(__file__).resolve().parents[2] / "configs" / "experiments"
+
+_POLICY_ACTIVATIONS = frozenset(
+    {
+        "ELU",
+        "GELU",
+        "Identity",
+        "LeakyReLU",
+        "Mish",
+        "ReLU",
+        "ReLU6",
+        "SELU",
+        "SiLU",
+        "Sigmoid",
+        "Softplus",
+        "Tanh",
+    }
+)
 
 
 def load_config(config_name: str, config_dir: str | Path) -> DictConfig:
@@ -26,6 +45,53 @@ def load_config(config_name: str, config_dir: str | Path) -> DictConfig:
 
 def to_container(cfg: DictConfig) -> dict[str, Any]:
     return OmegaConf.to_container(cfg, resolve=True)  # type: ignore[return-value]
+
+
+def resolve_policy_kwargs(
+    training: Mapping[str, Any], algorithm: str
+) -> dict[str, Any]:
+    """Copy native SB3 policy options and merge the existing training shorthands."""
+    raw = training.get("policy_kwargs", {})
+    if not isinstance(raw, Mapping) or not all(isinstance(key, str) for key in raw):
+        raise ValueError("training.policy_kwargs must be a mapping with string keys")
+    kwargs = deepcopy(dict(raw))
+    if "activation_fn" in kwargs:
+        from torch import nn
+
+        activation = kwargs["activation_fn"]
+        if isinstance(activation, str):
+            name = activation.rsplit(".", 1)[-1]
+            if name in _POLICY_ACTIVATIONS and activation in (
+                name,
+                f"nn.{name}",
+                f"torch.nn.{name}",
+            ):
+                activation = getattr(nn, name)
+        if not isinstance(activation, type) or not issubclass(activation, nn.Module):
+            raise ValueError(
+                "training.policy_kwargs.activation_fn must be a Torch module class "
+                f"or one of {sorted(_POLICY_ACTIVATIONS)}, got {activation!r}"
+            )
+        kwargs["activation_fn"] = activation
+
+    shorthands: dict[str, Any] = {}
+    if algorithm == "PPO" and "log_std_init" in training:
+        shorthands["log_std_init"] = float(training["log_std_init"])
+    if training.get("net_arch") is not None:
+        layers = [int(width) for width in training["net_arch"]]
+        shorthands["net_arch"] = (
+            {"pi": layers, "vf": list(layers)} if algorithm == "PPO" else layers
+        )
+    for key, value in shorthands.items():
+        if key in kwargs and kwargs[key] != value:
+            # SB3's PPO list form specifies the same layers for both networks.
+            if key != "net_arch" or algorithm != "PPO" or kwargs[key] != value["pi"]:
+                raise ValueError(
+                    f"training.{key} conflicts with training.policy_kwargs.{key}"
+                )
+            continue
+        kwargs[key] = value
+    return kwargs
 
 
 def validate_experiment_config(cfg: dict[str, Any]) -> None:
@@ -86,6 +152,7 @@ def validate_experiment_config(cfg: dict[str, Any]) -> None:
             )
         for width in net_arch:
             _ensure_int(width, "training.net_arch[]", min_value=1)
+    resolve_policy_kwargs(cfg["training"], algorithm)
     if "target_kl" in cfg["training"]:
         if algorithm != "PPO":
             raise ValueError("training.target_kl is supported only for PPO")

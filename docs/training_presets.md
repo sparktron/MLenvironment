@@ -29,6 +29,29 @@ The bundled walker reward uses `alive_bonus: 0.25` and
 positive signal. Do not compare returns from older `alive_bonus: 5.0` runs
 directly with the rebalanced presets.
 
+## Policy architecture
+
+For a fresh PPO, SAC, or TD3 model, put Stable-Baselines3 policy options in
+`training.policy_kwargs`. The selected algorithm interprets its native
+options. This PPO example uses different actor and value networks.
+
+```yaml
+training:
+  algorithm: PPO
+  log_std_init: -0.5
+  policy_kwargs:
+    activation_fn: ELU
+    net_arch:
+      pi: [16, 8]
+      vf: [12, 8]
+```
+
+Use a supported activation name such as `ELU`, `ReLU`, or `Tanh`.
+The optional `nn.` and `torch.nn.` prefixes are accepted. The existing
+`training.net_arch` and PPO `training.log_std_init` shorthands merge with the
+mapping. Duplicate values must agree. On resume, the saved checkpoint
+provides the policy architecture and activation.
+
 ## Learning Quality Studies
 
 Run all three multi-seed Priority 3 matrices with their promotion-scale

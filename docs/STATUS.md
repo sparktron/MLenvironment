@@ -66,7 +66,9 @@ construction, and ordered task callbacks. Prompt 3 splits the quality-study
 runner into task-contributed walker and arena studies. Prompt 4 moved the
 modules into core, physics, and games and enforces their import boundaries.
 Prompt 5 makes live updates strict, allows terrain changes at reset, and
-updates gait timing when control timing changes. Prompt 6 is next.
+updates gait timing when control timing changes. Prompt 6a passes
+`training.policy_kwargs` through to fresh PPO, SAC, and TD3 policies. The
+remaining Prompt 6 items and the independent audit are open.
 
 Mixed-terrain generalisation study. Two negative results were recorded, then
 **reopened** on 2026-11-14 because both ran on defective terrain:

@@ -7635,3 +7635,15 @@ force or a hip-roll joint. It changes neither the body nor checkpoint
 compatibility. Score both push directions over several gait phases, because the
 step-401 case hides most of the weakness. Evidence and scripts are in
 `docs/experiments/v26_450N_fall_diagnostic_2026-12-31/`.
+
+## Training policy options
+
+The training-pipeline check for Prompt 6a reproduced ignored
+`training.policy_kwargs` on fresh PPO, SAC, and TD3 models. The runner now
+passes those options to Stable-Baselines3 and validates the mapping,
+activation name, and conflicts with the existing training shorthands.
+
+A CPU smoke run used `robot_walk_basic` with seed 21, one environment, and
+64 training steps through the CLI. Reloading the saved PPO checkpoint
+confirmed the YAML's ELU activation, actor layers `[16, 8]`, and value
+layers `[12, 8]`. This checks configuration and checkpoint round-tripping.

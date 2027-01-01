@@ -22,6 +22,7 @@ from stable_baselines3.common.vec_env import (
     VecNormalize,
 )
 
+from rl_framework.core.config.config import resolve_policy_kwargs
 from rl_framework.core.registry import evaluation_env_config, get_task, make_env, registered_tasks
 from rl_framework.core.training.callbacks.curriculum_callback import CurriculumCallback
 from rl_framework.core.training.evaluation_workers import (
@@ -329,16 +330,7 @@ def build_model(cfg, train_cfg, algorithm_name, algorithm_cls, vec_env, paths, r
             "device": train_cfg.get("device", "auto"),
             "verbose": 1,
         }
-        policy_kwargs: dict[str, Any] = {}
-        if algorithm_name == "PPO" and "log_std_init" in train_cfg:
-            policy_kwargs["log_std_init"] = float(train_cfg["log_std_init"])
-        if train_cfg.get("net_arch") is not None:
-            # Capacity was fixed at SB3's 64x64 default and never tested.
-            # PPO takes separate actor/critic stacks; SAC/TD3 take one list.
-            layers = [int(width) for width in train_cfg["net_arch"]]
-            policy_kwargs["net_arch"] = (
-                {"pi": layers, "vf": list(layers)} if algorithm_name == "PPO" else layers
-            )
+        policy_kwargs = resolve_policy_kwargs(train_cfg, algorithm_name)
         if policy_kwargs:
             common_kwargs["policy_kwargs"] = policy_kwargs
         if algorithm_name == "PPO":
